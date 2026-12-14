@@ -1,0 +1,722 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "Pumpkin",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/kf_pumpkin.glb",
+    "price": 82
+  },
+  {
+    "plan_slot": 2,
+    "name": "Watermelon",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/kf_watermelon.glb",
+    "price": 114
+  },
+  {
+    "plan_slot": 3,
+    "name": "Red Apple",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/kf_apple.glb",
+    "price": 133
+  },
+  {
+    "plan_slot": 4,
+    "name": "Sliced Red Apple",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/kf_apple_half.glb",
+    "price": 25
+  },
+  {
+    "plan_slot": 5,
+    "name": "Fuerte Avocado",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/kf_avocado.glb",
+    "price": 164
+  },
+  {
+    "plan_slot": 6,
+    "name": "Ripe Banana",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/kf_banana.glb",
+    "price": 49
+  },
+  {
+    "plan_slot": 7,
+    "name": "Beetroot",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/kf_beet.glb",
+    "price": 68
+  },
+  {
+    "plan_slot": 8,
+    "name": "Broccoli Crown",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/kf_broccoli.glb",
+    "price": 80
+  },
+  {
+    "plan_slot": 9,
+    "name": "Green Cabbage",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/kf_cabbage.glb",
+    "price": 99
+  },
+  {
+    "plan_slot": 10,
+    "name": "Fresh Carrot",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/kf_carrot.glb",
+    "price": 153
+  },
+  {
+    "plan_slot": 11,
+    "name": "Cauliflower",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/kf_cauliflower.glb",
+    "price": 144
+  },
+  {
+    "plan_slot": 12,
+    "name": "Celery Stick",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/kf_celery_stick.glb",
+    "price": 36
+  },
+  {
+    "plan_slot": 13,
+    "name": "Potato Crate",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/rb_crate_of_potatoes.glb",
+    "price": 34
+  },
+  {
+    "plan_slot": 14,
+    "name": "Red Potato",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/rb_potato.glb",
+    "price": 32
+  },
+  {
+    "plan_slot": 15,
+    "name": "Yukon Gold Potato",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/rb_potato_acwbozqndm.glb",
+    "price": 100
+  },
+  {
+    "plan_slot": 16,
+    "name": "Cut Potato",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/rb_potato_cut.glb",
+    "price": 84
+  },
+  {
+    "plan_slot": 17,
+    "name": "Sweet Cherries",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/kf_cherries.glb",
+    "price": 89
+  },
+  {
+    "plan_slot": 18,
+    "name": "Fresh Ginger",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/pp_ginger_root.glb",
+    "price": 101
+  },
+  {
+    "plan_slot": 19,
+    "name": "Whole Coconut",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/kf_coconut.glb",
+    "price": 106
+  },
+  {
+    "plan_slot": 20,
+    "name": "Coconut Half",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/kf_coconut_half.glb",
+    "price": 118
+  },
+  {
+    "plan_slot": 21,
+    "name": "Red Onion",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/kf_onion.glb",
+    "price": 158
+  },
+  {
+    "plan_slot": 22,
+    "name": "Yellow Onion",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/kf_onion_half.glb",
+    "price": 43
+  },
+  {
+    "plan_slot": 23,
+    "name": "Onion Crate",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/rb_crate_of_onions.glb",
+    "price": 55
+  },
+  {
+    "plan_slot": 24,
+    "name": "Corn on the Cob",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/kf_corn.glb",
+    "price": 53
+  },
+  {
+    "plan_slot": 25,
+    "name": "Brown Onion",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/rb_onion.glb",
+    "price": 100
+  },
+  {
+    "plan_slot": 26,
+    "name": "Garlic Bulb",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/pp_garlic.glb",
+    "price": 112
+  },
+  {
+    "plan_slot": 27,
+    "name": "Organic Ginger Root",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/pp_ginger_root_2.glb",
+    "price": 131
+  },
+  {
+    "plan_slot": 28,
+    "name": "Japanese Eggplant",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/kf_eggplant.glb",
+    "price": 164
+  },
+  {
+    "plan_slot": 29,
+    "name": "Roma Tomato",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/kf_tomato.glb",
+    "price": 169
+  },
+  {
+    "plan_slot": 30,
+    "name": "Sliced Tomato",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/kf_tomato_slice.glb",
+    "price": 68
+  },
+  {
+    "plan_slot": 31,
+    "name": "Tomato Crate",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/rb_crate_of_tomatoes.glb",
+    "price": 66
+  },
+  {
+    "plan_slot": 32,
+    "name": "Cut Tomatoes",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/rb_cut_tomatoes.glb",
+    "price": 99
+  },
+  {
+    "plan_slot": 33,
+    "name": "Green Bell Pepper",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/kf_pepper.glb",
+    "price": 132
+  },
+  {
+    "plan_slot": 34,
+    "name": "Red Chili Pepper",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/pp_chili_pepper_jeremy.glb",
+    "price": 137
+  },
+  {
+    "plan_slot": 35,
+    "name": "Cayenne Chili Pepper",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/pp_chili_pepper_poly_by_google.glb",
+    "price": 177
+  },
+  {
+    "plan_slot": 36,
+    "name": "Valencia Orange",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/kf_orange.glb",
+    "price": 41
+  },
+  {
+    "plan_slot": 37,
+    "name": "Thai Chili Pepper",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/pp_chili_pepper_poly_by_google_2.glb",
+    "price": 39
+  },
+  {
+    "plan_slot": 38,
+    "name": "Sweet Green Pepper",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "model_path": "./assets/rack_products/pepper_green.glb",
+    "price": 51
+  },
+  {
+    "plan_slot": 39,
+    "name": "Eggplant",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "model_path": "./assets/rack_products/eggplant.glb",
+    "price": 150
+  },
+  {
+    "plan_slot": 40,
+    "name": "Orange Carrot",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/rb_carrot.glb",
+    "price": 82
+  },
+  {
+    "plan_slot": 41,
+    "name": "Cut Carrot",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/rb_carrot_cut.glb",
+    "price": 87
+  },
+  {
+    "plan_slot": 42,
+    "name": "Purple Grapes",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/kf_grapes.glb",
+    "price": 85
+  },
+  {
+    "plan_slot": 43,
+    "name": "Red Radish",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/kf_radish.glb",
+    "price": 118
+  },
+  {
+    "plan_slot": 44,
+    "name": "Daikon Radish",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/pp_radish_jeremy.glb",
+    "price": 158
+  },
+  {
+    "plan_slot": 45,
+    "name": "Turnip",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/pp_turnip.glb",
+    "price": 119
+  },
+  {
+    "plan_slot": 46,
+    "name": "Fresh Leek",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/kf_leek.glb",
+    "price": 154
+  },
+  {
+    "plan_slot": 47,
+    "name": "Fresh Broccoli",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "model_path": "./assets/rack_products/broccoli.glb",
+    "price": 489
+  },
+  {
+    "plan_slot": 48,
+    "name": "Meyer Lemon",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/kf_lemon.glb",
+    "price": 65
+  },
+  {
+    "plan_slot": 49,
+    "name": "Lemon Half",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/kf_lemon_half.glb",
+    "price": 70
+  },
+  {
+    "plan_slot": 50,
+    "name": "Green Apple",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "model_path": "./assets/rack_products/apple_green.glb",
+    "price": 117
+  },
+  {
+    "plan_slot": 51,
+    "name": "Button Mushroom",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/kf_mushroom.glb",
+    "price": 122
+  },
+  {
+    "plan_slot": 52,
+    "name": "Sliced Mushroom",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/kf_mushroom_half.glb",
+    "price": 148
+  },
+  {
+    "plan_slot": 53,
+    "name": "Red Paprika",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/kf_paprika.glb",
+    "price": 40
+  },
+  {
+    "plan_slot": 54,
+    "name": "Lettuce Crate",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/rb_crate_lettuce.glb",
+    "price": 52
+  },
+  {
+    "plan_slot": 55,
+    "name": "Romaine Lettuce",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/rb_lettuce.glb",
+    "price": 71
+  },
+  {
+    "plan_slot": 56,
+    "name": "Sliced Paprika",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/kf_paprika_slice.glb",
+    "price": 69
+  },
+  {
+    "plan_slot": 57,
+    "name": "Anjou Pear",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/kf_pear.glb",
+    "price": 74
+  },
+  {
+    "plan_slot": 58,
+    "name": "Pear Half",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/kf_pear_half.glb",
+    "price": 100
+  },
+  {
+    "plan_slot": 59,
+    "name": "English Cucumber",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/ms_cucumber.glb",
+    "price": 154
+  },
+  {
+    "plan_slot": 60,
+    "name": "Sliced Cucumber",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/ms_sliced_cucumber.glb",
+    "price": 173
+  },
+  {
+    "plan_slot": 61,
+    "name": "Golden Pineapple",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/kf_pineapple.glb",
+    "price": 136
+  },
+  {
+    "plan_slot": 62,
+    "name": "Mini Pumpkin",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/kf_pumpkin_basic.glb",
+    "price": 35
+  },
+  {
+    "plan_slot": 63,
+    "name": "Celery Stalk",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/pp_celery.glb",
+    "price": 47
+  },
+  {
+    "plan_slot": 64,
+    "name": "Asparagus",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/pp_asparagus_jeremy.glb",
+    "price": 45
+  },
+  {
+    "plan_slot": 65,
+    "name": "Sweet Strawberry",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/kf_strawberry.glb",
+    "price": 78
+  },
+  {
+    "plan_slot": 66,
+    "name": "Reed Avocado",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/ms_avocado.glb",
+    "price": 83
+  },
+  {
+    "plan_slot": 67,
+    "name": "Fresh Wasabi",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/ms_wasabi.glb",
+    "price": 102
+  },
+  {
+    "plan_slot": 68,
+    "name": "Green Asparagus",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/pp_asaparagus_poly_by_google.glb",
+    "price": 86
+  },
+  {
+    "plan_slot": 69,
+    "name": "Sugar Beet",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "model_path": "./assets/rack_a_produce/pp_beet.glb",
+    "price": 147
+  },
+  {
+    "plan_slot": 70,
+    "name": "Wild Blueberries",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/pp_blueberry.glb",
+    "price": 46
+  },
+  {
+    "plan_slot": 71,
+    "name": "Garden Cucumber",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/pp_cucumber_poly_by_google.glb",
+    "price": 72
+  },
+  {
+    "plan_slot": 72,
+    "name": "Fiddlehead Fern",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/pp_fiddlehead.glb",
+    "price": 98
+  },
+  {
+    "plan_slot": 73,
+    "name": "Ruby Grapefruit",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "model_path": "./assets/rack_a_produce/pp_grapefruit.glb",
+    "price": 131
+  },
+  {
+    "plan_slot": 74,
+    "name": "Queen Pineapple",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "model_path": "./assets/rack_a_produce/pp_pineapple.glb",
+    "price": 87
+  },
+  {
+    "plan_slot": 75,
+    "name": "Green Jalapeno",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "model_path": "./assets/rack_a_produce/pp_jalapeno.glb",
+    "price": 162
+  },
+  {
+    "plan_slot": 76,
+    "name": "Spicy Jalapeno",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "model_path": "./assets/rack_a_produce/pp_jalapeno_2.glb",
+    "price": 167
+  },
+  {
+    "plan_slot": 77,
+    "name": "Cavendish Banana",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "model_path": "./assets/rack_products/banana.glb",
+    "price": 31
+  },
+  {
+    "plan_slot": 78,
+    "name": "Green Kiwi",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "model_path": "./assets/rack_a_produce/pp_kiwi_jarlan_perez.glb",
+    "price": 163
+  },
+  {
+    "plan_slot": 79,
+    "name": "Golden Kiwi",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "model_path": "./assets/rack_a_produce/pp_kiwi_poly_by_google.glb",
+    "price": 168
+  },
+  {
+    "plan_slot": 80,
+    "name": "Bartlett Pear",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "model_path": "./assets/rack_a_produce/pp_pear.glb",
+    "price": 67
+  }
+]

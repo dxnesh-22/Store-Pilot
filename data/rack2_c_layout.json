@@ -1,0 +1,962 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "Pro Big Spoon",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_big_spoon_sq7hmbcwna.glb",
+    "price": 289
+  },
+  {
+    "plan_slot": 2,
+    "name": "Pro Big Spoon Tool",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_big_spoon.glb",
+    "price": 421
+  },
+  {
+    "plan_slot": 3,
+    "name": "Pro Blender",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_blender.glb",
+    "price": 397
+  },
+  {
+    "plan_slot": 4,
+    "name": "Pro Boning Knife",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_boning_knife.glb",
+    "price": 529
+  },
+  {
+    "plan_slot": 5,
+    "name": "Pro Bottle Opener",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_bottle_opener.glb",
+    "price": 609
+  },
+  {
+    "plan_slot": 6,
+    "name": "Pro Box Grater",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_box_grater.glb",
+    "price": 637
+  },
+  {
+    "plan_slot": 7,
+    "name": "Pro Bread Knife",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_bread_knife.glb",
+    "price": 717
+  },
+  {
+    "plan_slot": 8,
+    "name": "Pro Bullet Blender",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_bullet_blender.glb",
+    "price": 823
+  },
+  {
+    "plan_slot": 9,
+    "name": "Pro Butter Knife",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_butter_knife_bknbhbosy0.glb",
+    "price": 864
+  },
+  {
+    "plan_slot": 10,
+    "name": "Pro Butter Knife Tool",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_butter_knife.glb",
+    "price": 996
+  },
+  {
+    "plan_slot": 11,
+    "name": "Pro Can Opener",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_can_opener.glb",
+    "price": 972
+  },
+  {
+    "plan_slot": 12,
+    "name": "Pro Casserole Pot",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_casserole_pot.glb",
+    "price": 1078
+  },
+  {
+    "plan_slot": 13,
+    "name": "Pro Cast Iron Skillet",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_cast_iron_skillet.glb",
+    "price": 1197
+  },
+  {
+    "plan_slot": 14,
+    "name": "Pro Ceramic Pot Large",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_ceramic_pot_large.glb",
+    "price": 1264
+  },
+  {
+    "plan_slot": 15,
+    "name": "Pro Charcuterie Board",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_charcuterie_board.glb",
+    "price": 1331
+  },
+  {
+    "plan_slot": 16,
+    "name": "Pro Chef Knife",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_chef_knife.glb",
+    "price": 1307
+  },
+  {
+    "plan_slot": 17,
+    "name": "Pro Chopsticks",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_chopsticks.glb",
+    "price": 1374
+  },
+  {
+    "plan_slot": 18,
+    "name": "Pro Cloche",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_cloche.glb",
+    "price": 1389
+  },
+  {
+    "plan_slot": 19,
+    "name": "Pro Cutensils Asian Turn",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_cutensils_asian_turn.glb",
+    "price": 308
+  },
+  {
+    "plan_slot": 20,
+    "name": "Pro Cutting Board",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_cutting_board_eygrmzeg0c.glb",
+    "price": 284
+  },
+  {
+    "plan_slot": 21,
+    "name": "Pro Cutting Board Tool",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_cutting_board_ini21gcs8e.glb",
+    "price": 416
+  },
+  {
+    "plan_slot": 22,
+    "name": "Pro Cutting Board Tool #22",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_cutting_board.glb",
+    "price": 535
+  },
+  {
+    "plan_slot": 23,
+    "name": "Pro Dutch Oven",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_dutch_oven.glb",
+    "price": 446
+  },
+  {
+    "plan_slot": 24,
+    "name": "Pro Electric Oven",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_electric_oven.glb",
+    "price": 552
+  },
+  {
+    "plan_slot": 25,
+    "name": "Pro Filleting Knife",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_filleting_knife.glb",
+    "price": 645
+  },
+  {
+    "plan_slot": 26,
+    "name": "Pro Food Thermometer",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_food_thermometer.glb",
+    "price": 725
+  },
+  {
+    "plan_slot": 27,
+    "name": "Pro Fork",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_fork.glb",
+    "price": 636
+  },
+  {
+    "plan_slot": 28,
+    "name": "Pro Frying Pan",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_frying_pan.glb",
+    "price": 781
+  },
+  {
+    "plan_slot": 29,
+    "name": "Pro Funnel",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_funnel.glb",
+    "price": 796
+  },
+  {
+    "plan_slot": 30,
+    "name": "Pro Grater",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_grater.glb",
+    "price": 863
+  },
+  {
+    "plan_slot": 31,
+    "name": "Pro Immersion Blender",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_immersion_blender.glb",
+    "price": 1073
+  },
+  {
+    "plan_slot": 32,
+    "name": "Pro Juicer",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_juicer_u163yy9vc1.glb",
+    "price": 997
+  },
+  {
+    "plan_slot": 33,
+    "name": "Pro Juicer Tool",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_juicer.glb",
+    "price": 1129
+  },
+  {
+    "plan_slot": 34,
+    "name": "Pro Kettle",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_kettle.glb",
+    "price": 1131
+  },
+  {
+    "plan_slot": 35,
+    "name": "Pro Laddle",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_laddle_m4obyfc7tv.glb",
+    "price": 1198
+  },
+  {
+    "plan_slot": 36,
+    "name": "Pro Laddle Tool",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_laddle.glb",
+    "price": 1330
+  },
+  {
+    "plan_slot": 37,
+    "name": "Pro Loaf Pan",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_loaf_pan.glb",
+    "price": 1358
+  },
+  {
+    "plan_slot": 38,
+    "name": "Pro Measuring Cup",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_cup_q6i3xl52ge.glb",
+    "price": 160
+  },
+  {
+    "plan_slot": 39,
+    "name": "Pro Measuring Cup Tool",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_cup.glb",
+    "price": 292
+  },
+  {
+    "plan_slot": 40,
+    "name": "Pro Measuring Spoon",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoon_qivylzpgyp.glb",
+    "price": 320
+  },
+  {
+    "plan_slot": 41,
+    "name": "Pro Measuring Spoon Tool",
+    "side": "front",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoon_zqxvjbnhzt.glb",
+    "price": 452
+  },
+  {
+    "plan_slot": 42,
+    "name": "Pro Measuring Spoon Tool #42",
+    "side": "front",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoon_jswx1srkly.glb",
+    "price": 571
+  },
+  {
+    "plan_slot": 43,
+    "name": "Pro Measuring Spoon Tool #43",
+    "side": "front",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoon.glb",
+    "price": 638
+  },
+  {
+    "plan_slot": 44,
+    "name": "Pro Measuring Spoons",
+    "side": "front",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoons_32oypfumux.glb",
+    "price": 601
+  },
+  {
+    "plan_slot": 45,
+    "name": "Pro Measuring Spoons Tool",
+    "side": "front",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoons_cydutjpibg.glb",
+    "price": 733
+  },
+  {
+    "plan_slot": 46,
+    "name": "Pro Measuring Spoons Tool #46",
+    "side": "front",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoons_ifac3pniso.glb",
+    "price": 852
+  },
+  {
+    "plan_slot": 47,
+    "name": "Pro Measuring Spoons Tool #47",
+    "side": "front",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_measuring_spoons.glb",
+    "price": 919
+  },
+  {
+    "plan_slot": 48,
+    "name": "Pro Meat Mallet",
+    "side": "front",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_meat_mallet.glb",
+    "price": 804
+  },
+  {
+    "plan_slot": 49,
+    "name": "Pro Melon Baller",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_melon_baller.glb",
+    "price": 884
+  },
+  {
+    "plan_slot": 50,
+    "name": "Pro Mesh Strainer",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_mesh_strainer.glb",
+    "price": 964
+  },
+  {
+    "plan_slot": 51,
+    "name": "Pro Microwave",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_microwave.glb",
+    "price": 979
+  },
+  {
+    "plan_slot": 52,
+    "name": "Pro Misc Ice Tray",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_misc_ice_tray.glb",
+    "price": 1098
+  },
+  {
+    "plan_slot": 53,
+    "name": "Pro Muffin Tray",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_muffin_tray.glb",
+    "price": 1139
+  },
+  {
+    "plan_slot": 54,
+    "name": "Pro Naikiri Knife",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_naikiri_knife.glb",
+    "price": 1232
+  },
+  {
+    "plan_slot": 55,
+    "name": "Pro Oven Mitts",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_oven_mitts.glb",
+    "price": 1260
+  },
+  {
+    "plan_slot": 56,
+    "name": "Pro Pan Saute Pan",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_pan_saute_pan.glb",
+    "price": 1366
+  },
+  {
+    "plan_slot": 57,
+    "name": "Pro Pan Skillet",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_pan_skillet.glb",
+    "price": 1407
+  },
+  {
+    "plan_slot": 58,
+    "name": "Pro Pan Wok",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_pan_wok.glb",
+    "price": 1422
+  },
+  {
+    "plan_slot": 59,
+    "name": "Pro Pan",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_pan.glb",
+    "price": 1437
+  },
+  {
+    "plan_slot": 60,
+    "name": "Pro Paring Knife",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_paring_knife.glb",
+    "price": 291
+  },
+  {
+    "plan_slot": 61,
+    "name": "Pro Peeler",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_peeler.glb",
+    "price": 280
+  },
+  {
+    "plan_slot": 62,
+    "name": "Pro Peeling Knife",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_peeling_knife_swx8v2epgo.glb",
+    "price": 438
+  },
+  {
+    "plan_slot": 63,
+    "name": "Pro Peeling Knife Tool",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_peeling_knife_hrjjozkys2.glb",
+    "price": 570
+  },
+  {
+    "plan_slot": 64,
+    "name": "Pro Peeling Knife Tool #64",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_peeling_knife.glb",
+    "price": 689
+  },
+  {
+    "plan_slot": 65,
+    "name": "Pro Plate Oval",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_plate_oval_06whcscuaf.glb",
+    "price": 600
+  },
+  {
+    "plan_slot": 66,
+    "name": "Pro Plate Oval Tool",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_plate_oval.glb",
+    "price": 732
+  },
+  {
+    "plan_slot": 67,
+    "name": "Pro Plate Rectangle",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_plate_rectangle.glb",
+    "price": 799
+  },
+  {
+    "plan_slot": 68,
+    "name": "Pro Pot Holder",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_pot_holder.glb",
+    "price": 801
+  },
+  {
+    "plan_slot": 69,
+    "name": "Pro Rolling Pin",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_rolling_pin.glb",
+    "price": 881
+  },
+  {
+    "plan_slot": 70,
+    "name": "Pro Rubber Spatula",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_rubber_spatula.glb",
+    "price": 987
+  },
+  {
+    "plan_slot": 71,
+    "name": "Pro Salmon Knife",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_salmon_knife.glb",
+    "price": 1028
+  },
+  {
+    "plan_slot": 72,
+    "name": "Pro Santoku Knife",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_santoku_knife.glb",
+    "price": 1108
+  },
+  {
+    "plan_slot": 73,
+    "name": "Pro Skimmer",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_skimmer.glb",
+    "price": 1097
+  },
+  {
+    "plan_slot": 74,
+    "name": "Pro Spatula",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_spatula_7dtbkkz9pe.glb",
+    "price": 1164
+  },
+  {
+    "plan_slot": 75,
+    "name": "Pro Spatula Tool",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_spatula.glb",
+    "price": 1296
+  },
+  {
+    "plan_slot": 76,
+    "name": "Pro Spoon",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_spoon.glb",
+    "price": 1272
+  },
+  {
+    "plan_slot": 77,
+    "name": "Pro Steak Knife",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_steak_knife.glb",
+    "price": 1417
+  },
+  {
+    "plan_slot": 78,
+    "name": "Pro Stock Pot",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_stock_pot.glb",
+    "price": 128
+  },
+  {
+    "plan_slot": 79,
+    "name": "Pro Strainer",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_strainer.glb",
+    "price": 182
+  },
+  {
+    "plan_slot": 80,
+    "name": "Pro Toaster Oven",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_toaster_oven.glb",
+    "price": 301
+  },
+  {
+    "plan_slot": 81,
+    "name": "Pro Toaster",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_toaster.glb",
+    "price": 303
+  },
+  {
+    "plan_slot": 82,
+    "name": "Pro Tomato Knife",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_tomato_knife.glb",
+    "price": 435
+  },
+  {
+    "plan_slot": 83,
+    "name": "Pro Tongs",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_tongs_zqfzf9omga.glb",
+    "price": 411
+  },
+  {
+    "plan_slot": 84,
+    "name": "Pro Tongs Tool",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_tongs.glb",
+    "price": 543
+  },
+  {
+    "plan_slot": 85,
+    "name": "Pro Utility Knife",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_utility_knife.glb",
+    "price": 649
+  },
+  {
+    "plan_slot": 86,
+    "name": "Pro Whisk",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_whisk.glb",
+    "price": 612
+  },
+  {
+    "plan_slot": 87,
+    "name": "Pro Wooden Spoon",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ca_wooden_spoon.glb",
+    "price": 770
+  },
+  {
+    "plan_slot": 88,
+    "name": "Home Cutting Board",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_cutting_board.glb",
+    "price": 863
+  },
+  {
+    "plan_slot": 89,
+    "name": "Home Dishrack Plates",
+    "side": "back",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_dishrack_plates.glb",
+    "price": 956
+  },
+  {
+    "plan_slot": 90,
+    "name": "Home Dishrack",
+    "side": "back",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_dishrack.glb",
+    "price": 932
+  },
+  {
+    "plan_slot": 91,
+    "name": "Home Kettle",
+    "side": "back",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_kettle.glb",
+    "price": 973
+  },
+  {
+    "plan_slot": 92,
+    "name": "Home Kitchen Knife",
+    "side": "back",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_kitchen_knife.glb",
+    "price": 1131
+  },
+  {
+    "plan_slot": 93,
+    "name": "Home Lid",
+    "side": "back",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_lid.glb",
+    "price": 1068
+  },
+  {
+    "plan_slot": 94,
+    "name": "Home Oven Glove",
+    "side": "back",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_oven_glove.glb",
+    "price": 1226
+  },
+  {
+    "plan_slot": 95,
+    "name": "Home Pan",
+    "side": "back",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_pan.glb",
+    "price": 1202
+  },
+  {
+    "plan_slot": 96,
+    "name": "Home Papertowel Holder",
+    "side": "back",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_c_cookware/ck_papertowel_holder.glb",
+    "price": 121
+  }
+]

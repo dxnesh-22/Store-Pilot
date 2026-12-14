@@ -1,0 +1,962 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "Classic Tomato Ketchup",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_classic_tomato_ketchup.glb",
+    "price": 194
+  },
+  {
+    "plan_slot": 2,
+    "name": "Heinz Style Ketchup",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_heinz_style_ketchup.glb",
+    "price": 196
+  },
+  {
+    "plan_slot": 3,
+    "name": "Yellow Mustard Bottle",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_yellow_mustard_bottle.glb",
+    "price": 233
+  },
+  {
+    "plan_slot": 4,
+    "name": "Tangy Ketchup Squeeze",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_tangy_ketchup_squeeze.glb",
+    "price": 256
+  },
+  {
+    "plan_slot": 5,
+    "name": "Gourmet Sauce Bottle",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_gourmet_sauce_bottle.glb",
+    "price": 272
+  },
+  {
+    "plan_slot": 6,
+    "name": "Dark Soy Sauce",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_dark_soy_sauce.glb",
+    "price": 253
+  },
+  {
+    "plan_slot": 7,
+    "name": "Dijon Mustard",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_dijon_mustard.glb",
+    "price": 269
+  },
+  {
+    "plan_slot": 8,
+    "name": "Rich Ketchup Bottle",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_rich_ketchup_bottle.glb",
+    "price": 334
+  },
+  {
+    "plan_slot": 9,
+    "name": "Chef Ketchup",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_chef_ketchup.glb",
+    "price": 308
+  },
+  {
+    "plan_slot": 10,
+    "name": "Sushi Sauces Pack",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_sushi_sauces_pack.glb",
+    "price": 366
+  },
+  {
+    "plan_slot": 11,
+    "name": "Salt and Pepper Set",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_salt_and_pepper_set.glb",
+    "price": 63
+  },
+  {
+    "plan_slot": 12,
+    "name": "Seasoning Shakers",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_seasoning_shakers.glb",
+    "price": 72
+  },
+  {
+    "plan_slot": 13,
+    "name": "Fine Table Salt",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_fine_table_salt.glb",
+    "price": 81
+  },
+  {
+    "plan_slot": 14,
+    "name": "Iodized Salt Shaker",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_iodized_salt_shaker.glb",
+    "price": 132
+  },
+  {
+    "plan_slot": 15,
+    "name": "Black Pepper Mill",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_black_pepper_mill.glb",
+    "price": 141
+  },
+  {
+    "plan_slot": 16,
+    "name": "Cinnamon Sticks",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_cinnamon_sticks.glb",
+    "price": 150
+  },
+  {
+    "plan_slot": 17,
+    "name": "Pantry Glass Jar",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_pantry_glass_jar.glb",
+    "price": 180
+  },
+  {
+    "plan_slot": 18,
+    "name": "Mason Spice Jar",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_mason_spice_jar.glb",
+    "price": 196
+  },
+  {
+    "plan_slot": 19,
+    "name": "Dry Goods Jar",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_dry_goods_jar.glb",
+    "price": 205
+  },
+  {
+    "plan_slot": 20,
+    "name": "Herb Jars Set",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_herb_jars_set.glb",
+    "price": 228
+  },
+  {
+    "plan_slot": 21,
+    "name": "Dill Pickle Jar",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_dill_pickle_jar.glb",
+    "price": 265
+  },
+  {
+    "plan_slot": 22,
+    "name": "Strawberry Jam Jar",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_strawberry_jam_jar.glb",
+    "price": 309
+  },
+  {
+    "plan_slot": 23,
+    "name": "Mixed Fruit Jam",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_mixed_fruit_jam.glb",
+    "price": 311
+  },
+  {
+    "plan_slot": 24,
+    "name": "Berry Jam Jar",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_berry_jam_jar.glb",
+    "price": 320
+  },
+  {
+    "plan_slot": 25,
+    "name": "Wildflower Honey",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_wildflower_honey.glb",
+    "price": 364
+  },
+  {
+    "plan_slot": 26,
+    "name": "Pure Maple Syrup",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_pure_maple_syrup.glb",
+    "price": 47
+  },
+  {
+    "plan_slot": 27,
+    "name": "PB&J Spread Jar",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_pb_j_spread_jar.glb",
+    "price": 63
+  },
+  {
+    "plan_slot": 28,
+    "name": "Protein Powder Tub",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_protein_powder_tub.glb",
+    "price": 107
+  },
+  {
+    "plan_slot": 29,
+    "name": "Spaghetti Pasta Bowl",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_spaghetti_pasta_bowl.glb",
+    "price": 144
+  },
+  {
+    "plan_slot": 30,
+    "name": "Penne Pasta Pack",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_penne_pasta_pack.glb",
+    "price": 139
+  },
+  {
+    "plan_slot": 31,
+    "name": "Fusilli Pasta",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_fusilli_pasta.glb",
+    "price": 141
+  },
+  {
+    "plan_slot": 32,
+    "name": "Basmati Rice Bowl",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_basmati_rice_bowl.glb",
+    "price": 192
+  },
+  {
+    "plan_slot": 33,
+    "name": "Jasmine Rice Bowl",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_jasmine_rice_bowl.glb",
+    "price": 215
+  },
+  {
+    "plan_slot": 34,
+    "name": "Steamed Rice Bowl",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_steamed_rice_bowl.glb",
+    "price": 238
+  },
+  {
+    "plan_slot": 35,
+    "name": "Sushi Rice Pack",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_sushi_rice_pack.glb",
+    "price": 247
+  },
+  {
+    "plan_slot": 36,
+    "name": "White Rice Bowl",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_white_rice_bowl.glb",
+    "price": 270
+  },
+  {
+    "plan_slot": 37,
+    "name": "Cornflakes Cereal",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_cornflakes_cereal.glb",
+    "price": 307
+  },
+  {
+    "plan_slot": 38,
+    "name": "Oat Cereal Pack",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_oat_cereal_pack.glb",
+    "price": 316
+  },
+  {
+    "plan_slot": 39,
+    "name": "Choco Cereal Pack",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_choco_cereal_pack.glb",
+    "price": 353
+  },
+  {
+    "plan_slot": 40,
+    "name": "Crispy Cereal",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_crispy_cereal.glb",
+    "price": 348
+  },
+  {
+    "plan_slot": 41,
+    "name": "Honey Oat Cheerios",
+    "side": "front",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_honey_oat_cheerios.glb",
+    "price": 66
+  },
+  {
+    "plan_slot": 42,
+    "name": "5kg Grain Sack",
+    "side": "front",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_5kg_grain_sack.glb",
+    "price": 61
+  },
+  {
+    "plan_slot": 43,
+    "name": "Golden Wheat",
+    "side": "front",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_golden_wheat.glb",
+    "price": 70
+  },
+  {
+    "plan_slot": 44,
+    "name": "Whole Wheat Grain",
+    "side": "front",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/pp_whole_wheat_grain.glb",
+    "price": 128
+  },
+  {
+    "plan_slot": 45,
+    "name": "Select Bag Flat",
+    "side": "front",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_bag_flat.glb",
+    "price": 137
+  },
+  {
+    "plan_slot": 46,
+    "name": "Select Bag",
+    "side": "front",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_bag.glb",
+    "price": 125
+  },
+  {
+    "plan_slot": 47,
+    "name": "Select Barrel",
+    "side": "front",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_barrel.glb",
+    "price": 169
+  },
+  {
+    "plan_slot": 48,
+    "name": "Select Bottle Ketchup",
+    "side": "front",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_bottle_ketchup.glb",
+    "price": 248
+  },
+  {
+    "plan_slot": 49,
+    "name": "Select Bottle Musterd",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_bottle_musterd.glb",
+    "price": 271
+  },
+  {
+    "plan_slot": 50,
+    "name": "Select Bottle Oil",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_bottle_oil.glb",
+    "price": 266
+  },
+  {
+    "plan_slot": 51,
+    "name": "Select Bowl Cereal",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_bowl_cereal.glb",
+    "price": 296
+  },
+  {
+    "plan_slot": 52,
+    "name": "Select Bowl",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_bowl.glb",
+    "price": 270
+  },
+  {
+    "plan_slot": 53,
+    "name": "Select Cup Saucer",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_cup_saucer.glb",
+    "price": 335
+  },
+  {
+    "plan_slot": 54,
+    "name": "Select Honey",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_honey.glb",
+    "price": 323
+  },
+  {
+    "plan_slot": 55,
+    "name": "Select Mortar Pestle",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_mortar_pestle.glb",
+    "price": 62
+  },
+  {
+    "plan_slot": 56,
+    "name": "Select Mortar",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_mortar.glb",
+    "price": 376
+  },
+  {
+    "plan_slot": 57,
+    "name": "Select Pepper Mill",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_pepper_mill.glb",
+    "price": 94
+  },
+  {
+    "plan_slot": 58,
+    "name": "Select Shaker Pepper",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_shaker_pepper.glb",
+    "price": 131
+  },
+  {
+    "plan_slot": 59,
+    "name": "Select Shaker Salt",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_shaker_salt.glb",
+    "price": 140
+  },
+  {
+    "plan_slot": 60,
+    "name": "Select Soy",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kk_soy.glb",
+    "price": 107
+  },
+  {
+    "plan_slot": 61,
+    "name": "Fresh Bag Flat",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kf_bag_flat.glb",
+    "price": 158
+  },
+  {
+    "plan_slot": 62,
+    "name": "Fresh Bag",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kf_bag.glb",
+    "price": 146
+  },
+  {
+    "plan_slot": 63,
+    "name": "Fresh Barrel",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kf_barrel.glb",
+    "price": 190
+  },
+  {
+    "plan_slot": 64,
+    "name": "Fresh Cabbage",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kf_cabbage.glb",
+    "price": 220
+  },
+  {
+    "plan_slot": 65,
+    "name": "Fresh Pepper",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/kf_pepper.glb",
+    "price": 236
+  },
+  {
+    "plan_slot": 66,
+    "name": "Pantry Container Kitchen A",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ck_container_kitchen_a_rmxoslpzxc.glb",
+    "price": 357
+  },
+  {
+    "plan_slot": 67,
+    "name": "Pantry Container Kitchen A Staple",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ck_container_kitchen_a_qli5d097uw.glb",
+    "price": 89
+  },
+  {
+    "plan_slot": 68,
+    "name": "Pantry Container Kitchen A Staple #68",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ck_container_kitchen_a.glb",
+    "price": 140
+  },
+  {
+    "plan_slot": 69,
+    "name": "Pantry Container Kitchen B",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ck_container_kitchen_b_eko6volqzd.glb",
+    "price": 86
+  },
+  {
+    "plan_slot": 70,
+    "name": "Pantry Container Kitchen B Staple",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ck_container_kitchen_b_ryyfojovt9.glb",
+    "price": 158
+  },
+  {
+    "plan_slot": 71,
+    "name": "Pantry Container Kitchen B Staple #71",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ck_container_kitchen_b.glb",
+    "price": 209
+  },
+  {
+    "plan_slot": 72,
+    "name": "Kitchen Bowl Small",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/rb_bowl_small.glb",
+    "price": 99
+  },
+  {
+    "plan_slot": 73,
+    "name": "Kitchen Bowl",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/rb_bowl.glb",
+    "price": 80
+  },
+  {
+    "plan_slot": 74,
+    "name": "Kitchen Crate",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/rb_crate.glb",
+    "price": 110
+  },
+  {
+    "plan_slot": 75,
+    "name": "Kitchen Mustard Bottle",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/rb_mustard_bottle.glb",
+    "price": 196
+  },
+  {
+    "plan_slot": 76,
+    "name": "Kitchen Stew Bowl",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/rb_stew_bowl.glb",
+    "price": 184
+  },
+  {
+    "plan_slot": 77,
+    "name": "Chef Mixing Bowl",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_mixing_bowl.glb",
+    "price": 200
+  },
+  {
+    "plan_slot": 78,
+    "name": "Chef Mortar And Pestle",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_mortar_and_pestle.glb",
+    "price": 265
+  },
+  {
+    "plan_slot": 79,
+    "name": "Chef Pasta Spoon",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_pasta_spoon.glb",
+    "price": 246
+  },
+  {
+    "plan_slot": 80,
+    "name": "Chef Pepper Grinder",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_pepper_grinder.glb",
+    "price": 290
+  },
+  {
+    "plan_slot": 81,
+    "name": "Chef Rice Cooker",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_rice_cooker.glb",
+    "price": 292
+  },
+  {
+    "plan_slot": 82,
+    "name": "Chef Rice Paddle",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_rice_paddle.glb",
+    "price": 315
+  },
+  {
+    "plan_slot": 83,
+    "name": "Chef Sauce Pan",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_sauce_pan_4omimfy6l5.glb",
+    "price": 324
+  },
+  {
+    "plan_slot": 84,
+    "name": "Chef Sauce Pan Staple",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_sauce_pan.glb",
+    "price": 56
+  },
+  {
+    "plan_slot": 85,
+    "name": "Chef Serving Bowl",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_serving_bowl_3t563uwrc2.glb",
+    "price": 51
+  },
+  {
+    "plan_slot": 86,
+    "name": "Chef Serving Bowl Staple",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_serving_bowl_u03bguqibi.glb",
+    "price": 123
+  },
+  {
+    "plan_slot": 87,
+    "name": "Chef Serving Bowl Staple #87",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ca_serving_bowl.glb",
+    "price": 174
+  },
+  {
+    "plan_slot": 88,
+    "name": "Asian Bowl",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ms_bowl.glb",
+    "price": 71
+  },
+  {
+    "plan_slot": 89,
+    "name": "Asian Ramen",
+    "side": "back",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ms_ramen.glb",
+    "price": 101
+  },
+  {
+    "plan_slot": 90,
+    "name": "Asian Udon",
+    "side": "back",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/ms_udon.glb",
+    "price": 117
+  },
+  {
+    "plan_slot": 91,
+    "name": "Bulk Bag Open",
+    "side": "back",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/dn_bag_open.glb",
+    "price": 161
+  },
+  {
+    "plan_slot": 92,
+    "name": "Bulk Bag",
+    "side": "back",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/dn_bag.glb",
+    "price": 149
+  },
+  {
+    "plan_slot": 93,
+    "name": "Bulk Barrel",
+    "side": "back",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/dn_barrel.glb",
+    "price": 193
+  },
+  {
+    "plan_slot": 94,
+    "name": "Bulk Container Green",
+    "side": "back",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/dn_container_green.glb",
+    "price": 279
+  },
+  {
+    "plan_slot": 95,
+    "name": "Bulk Container Red",
+    "side": "back",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/dn_container_red.glb",
+    "price": 288
+  },
+  {
+    "plan_slot": 96,
+    "name": "Bulk Crate",
+    "side": "back",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_a_groceries/dn_crate.glb",
+    "price": 255
+  }
+]

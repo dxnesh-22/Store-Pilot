@@ -1,0 +1,962 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "French Baguette Loaf",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_loaf_baguette.glb",
+    "price": 184
+  },
+  {
+    "plan_slot": 2,
+    "name": "Multigrain Loaf",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_loaf_round.glb",
+    "price": 198
+  },
+  {
+    "plan_slot": 3,
+    "name": "Half Baguette",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_baguette_half.glb",
+    "price": 221
+  },
+  {
+    "plan_slot": 4,
+    "name": "Half Bread Loaf",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_bread_half.glb",
+    "price": 190
+  },
+  {
+    "plan_slot": 5,
+    "name": "Brioche Loaf",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_loaf.glb",
+    "price": 240
+  },
+  {
+    "plan_slot": 6,
+    "name": "Crusty Bread Roll",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_bread_roll.glb",
+    "price": 73
+  },
+  {
+    "plan_slot": 7,
+    "name": "Sliced White Bread",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_bread_slice.glb",
+    "price": 268
+  },
+  {
+    "plan_slot": 8,
+    "name": "Artisan Baguette Loaf",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_loaf_baguette.glb",
+    "price": 65
+  },
+  {
+    "plan_slot": 9,
+    "name": "Birthday Cake (Cut)",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_birthday_cut.glb",
+    "price": 124
+  },
+  {
+    "plan_slot": 10,
+    "name": "Birthday Cake Slice",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_birthday_slice.glb",
+    "price": 138
+  },
+  {
+    "plan_slot": 11,
+    "name": "Whole Birthday Cake",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_birthday.glb",
+    "price": 125
+  },
+  {
+    "plan_slot": 12,
+    "name": "Chocolate Cake (Cut)",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_chocolate_cut.glb",
+    "price": 166
+  },
+  {
+    "plan_slot": 13,
+    "name": "Chocolate Cake Slice",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_chocolate_slice.glb",
+    "price": 216
+  },
+  {
+    "plan_slot": 14,
+    "name": "Baguette Slices",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_baguette_slice.glb",
+    "price": 149
+  },
+  {
+    "plan_slot": 15,
+    "name": "French Baguette",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_baguette.glb",
+    "price": 190
+  },
+  {
+    "plan_slot": 16,
+    "name": "Apple Pie (Cut)",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_pie_apple_cut.glb",
+    "price": 186
+  },
+  {
+    "plan_slot": 17,
+    "name": "Apple Pie Slice",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_pie_apple_slice.glb",
+    "price": 218
+  },
+  {
+    "plan_slot": 18,
+    "name": "Whole Apple Pie",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_pie_apple.glb",
+    "price": 232
+  },
+  {
+    "plan_slot": 19,
+    "name": "Cherry Pie (Cut)",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_pie_cherry_cut.glb",
+    "price": 273
+  },
+  {
+    "plan_slot": 20,
+    "name": "Classic White Bread",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_bread.glb",
+    "price": 305
+  },
+  {
+    "plan_slot": 21,
+    "name": "Whole Chocolate Cake",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_chocolate.glb",
+    "price": 75
+  },
+  {
+    "plan_slot": 22,
+    "name": "Strawberry Cake (Cut)",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_strawberry_cut.glb",
+    "price": 116
+  },
+  {
+    "plan_slot": 23,
+    "name": "Strawberry Cake Slice",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_strawberry_slic.glb",
+    "price": 58
+  },
+  {
+    "plan_slot": 24,
+    "name": "Strawberry Shortcake",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cake_strawberry.glb",
+    "price": 81
+  },
+  {
+    "plan_slot": 25,
+    "name": "Cinnamon Roll",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cinnamon_roll.glb",
+    "price": 140
+  },
+  {
+    "plan_slot": 26,
+    "name": "Burger Buns Crate",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/rb_crate_of_buns.glb",
+    "price": 154
+  },
+  {
+    "plan_slot": 27,
+    "name": "Dairy Creamer",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/ch_time_hotel_5_18_creamer.glb",
+    "price": 186
+  },
+  {
+    "plan_slot": 28,
+    "name": "Butter Cookie",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_cookie.glb",
+    "price": 173
+  },
+  {
+    "plan_slot": 29,
+    "name": "Country Bread Loaf",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_bread.glb",
+    "price": 214
+  },
+  {
+    "plan_slot": 30,
+    "name": "Butter Croissant",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_croissant.glb",
+    "price": 273
+  },
+  {
+    "plan_slot": 31,
+    "name": "Chocolate Glazed Donut",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_donut_chocolate.glb",
+    "price": 296
+  },
+  {
+    "plan_slot": 32,
+    "name": "Strawberry Frosted Donut",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_donut_pink.glb",
+    "price": 48
+  },
+  {
+    "plan_slot": 33,
+    "name": "Classic Glazed Donut",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_donut.glb",
+    "price": 315
+  },
+  {
+    "plan_slot": 34,
+    "name": "Golden Muffin",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_muffin.glb",
+    "price": 67
+  },
+  {
+    "plan_slot": 35,
+    "name": "Cherry Pie Slice",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_pie_cherry_slice.glb",
+    "price": 126
+  },
+  {
+    "plan_slot": 36,
+    "name": "Whole Cherry Pie",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_pie_cherry.glb",
+    "price": 104
+  },
+  {
+    "plan_slot": 37,
+    "name": "Belgian Waffle Stack",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_waffle_stacked.glb",
+    "price": 127
+  },
+  {
+    "plan_slot": 38,
+    "name": "Golden Waffle",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/bg_waffle.glb",
+    "price": 123
+  },
+  {
+    "plan_slot": 39,
+    "name": "Confetti Birthday Cake",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_cake_birthday.glb",
+    "price": 236
+  },
+  {
+    "plan_slot": 40,
+    "name": "Vanilla Sponge Cake",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_cake.glb",
+    "price": 187
+  },
+  {
+    "plan_slot": 41,
+    "name": "Skim Milk",
+    "side": "front",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_carton_small.glb",
+    "price": 201
+  },
+  {
+    "plan_slot": 42,
+    "name": "Toned Milk",
+    "side": "front",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_carton.glb",
+    "price": 233
+  },
+  {
+    "plan_slot": 43,
+    "name": "Cut Cheddar Wedge",
+    "side": "front",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_cheese_cut.glb",
+    "price": 319
+  },
+  {
+    "plan_slot": 44,
+    "name": "Double Chocolate Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_cookie_chocolate.glb",
+    "price": 279
+  },
+  {
+    "plan_slot": 45,
+    "name": "Sugar Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_cookie.glb",
+    "price": 311
+  },
+  {
+    "plan_slot": 46,
+    "name": "Flaky Croissant",
+    "side": "front",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_croissant.glb",
+    "price": 63
+  },
+  {
+    "plan_slot": 47,
+    "name": "Dark Chocolate Donut",
+    "side": "front",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_donut_chocolate.glb",
+    "price": 68
+  },
+  {
+    "plan_slot": 48,
+    "name": "Sprinkle Donut",
+    "side": "front",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_donut_sprinkles.glb",
+    "price": 163
+  },
+  {
+    "plan_slot": 49,
+    "name": "Fried Egg",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_egg_cooked.glb",
+    "price": 177
+  },
+  {
+    "plan_slot": 50,
+    "name": "Fresh Farm Egg",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_egg.glb",
+    "price": 155
+  },
+  {
+    "plan_slot": 51,
+    "name": "Rustic Country Loaf",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_loaf.glb",
+    "price": 214
+  },
+  {
+    "plan_slot": 52,
+    "name": "Smooth Peanut Butter",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_peanut_butter.glb",
+    "price": 210
+  },
+  {
+    "plan_slot": 53,
+    "name": "Natural Peanut Butter",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_peanut_butter.glb",
+    "price": 251
+  },
+  {
+    "plan_slot": 54,
+    "name": "Iced Frappe",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_frappe.glb",
+    "price": 301
+  },
+  {
+    "plan_slot": 55,
+    "name": "Gingerbread Cookie",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_ginger_bread.glb",
+    "price": 279
+  },
+  {
+    "plan_slot": 56,
+    "name": "Ice Cream Cone",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_ice_cream.glb",
+    "price": 85
+  },
+  {
+    "plan_slot": 57,
+    "name": "Mincemeat Pie",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_mincemeat_pie.glb",
+    "price": 108
+  },
+  {
+    "plan_slot": 58,
+    "name": "Bakery Muffin",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_muffin.glb",
+    "price": 167
+  },
+  {
+    "plan_slot": 59,
+    "name": "Homestyle Pie",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_pie.glb",
+    "price": 145
+  },
+  {
+    "plan_slot": 60,
+    "name": "Caramel Pudding",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_pudding.glb",
+    "price": 168
+  },
+  {
+    "plan_slot": 61,
+    "name": "Bakery Rolling Pin",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_rolling_pin.glb",
+    "price": 155
+  },
+  {
+    "plan_slot": 62,
+    "name": "Ice Cream Sundae",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_sundae.glb",
+    "price": 214
+  },
+  {
+    "plan_slot": 63,
+    "name": "Golden Crust Pie",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_pie.glb",
+    "price": 192
+  },
+  {
+    "plan_slot": 64,
+    "name": "Swiss Cheese Slices",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/rb_cheese_cut.glb",
+    "price": 260
+  },
+  {
+    "plan_slot": 65,
+    "name": "Crisp Waffle",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_waffle.glb",
+    "price": 211
+  },
+  {
+    "plan_slot": 66,
+    "name": "Whipped Cream",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kf_whipped_cream.glb",
+    "price": 225
+  },
+  {
+    "plan_slot": 67,
+    "name": "Toast Bread Slice",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_bread_slice.glb",
+    "price": 239
+  },
+  {
+    "plan_slot": 68,
+    "name": "White Bread Loaf",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_bread.glb",
+    "price": 271
+  },
+  {
+    "plan_slot": 69,
+    "name": "Soft Serve Ice Cream",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_ice_cream.glb",
+    "price": 68
+  },
+  {
+    "plan_slot": 70,
+    "name": "Ricotta Cheese",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/rb_cheese_slice.glb",
+    "price": 73
+  },
+  {
+    "plan_slot": 71,
+    "name": "Cottage Cheese (Paneer)",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/rb_cheese.glb",
+    "price": 177
+  },
+  {
+    "plan_slot": 72,
+    "name": "French Croissant",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_croissant.glb",
+    "price": 137
+  },
+  {
+    "plan_slot": 73,
+    "name": "Cheese Crate",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/rb_crate_cheese.glb",
+    "price": 115
+  },
+  {
+    "plan_slot": 74,
+    "name": "Waffle Ice Cream Cone",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_ice_cream_cne.glb",
+    "price": 219
+  },
+  {
+    "plan_slot": 75,
+    "name": "Chocolate Ice Cream Scoop",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_ice_cream_scoop_chocolate.glb",
+    "price": 152
+  },
+  {
+    "plan_slot": 76,
+    "name": "Ring Donut",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_donut.glb",
+    "price": 211
+  },
+  {
+    "plan_slot": 77,
+    "name": "Sunny Side Up Egg",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_egg_fried.glb",
+    "price": 243
+  },
+  {
+    "plan_slot": 78,
+    "name": "Golden Croissant",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_croissant.glb",
+    "price": 275
+  },
+  {
+    "plan_slot": 79,
+    "name": "Choco Chip Cookie",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_cookie_chocolate.glb",
+    "price": 45
+  },
+  {
+    "plan_slot": 80,
+    "name": "Whole Egg",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_egg.glb",
+    "price": 41
+  },
+  {
+    "plan_slot": 81,
+    "name": "Pastry Rolling Pin",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_rollingpin.glb",
+    "price": 317
+  },
+  {
+    "plan_slot": 82,
+    "name": "Round Sourdough Boule",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_loaf_round.glb",
+    "price": 60
+  },
+  {
+    "plan_slot": 83,
+    "name": "Blueberry Muffin",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_muffin.glb",
+    "price": 110
+  },
+  {
+    "plan_slot": 84,
+    "name": "Chocolate Donut",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_donut_chocolate.glb",
+    "price": 178
+  },
+  {
+    "plan_slot": 85,
+    "name": "Toaster Waffle",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/uf_waffle.glb",
+    "price": 192
+  },
+  {
+    "plan_slot": 86,
+    "name": "Halved Boiled Egg",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_egg_half.glb",
+    "price": 125
+  },
+  {
+    "plan_slot": 87,
+    "name": "Assorted Fancy Donuts",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/ch_fancy_donuts.glb",
+    "price": 148
+  },
+  {
+    "plan_slot": 88,
+    "name": "Soft White Loaf",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_bread.glb",
+    "price": 135
+  },
+  {
+    "plan_slot": 89,
+    "name": "Layered Birthday Cake",
+    "side": "back",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_cake_birthday.glb",
+    "price": 203
+  },
+  {
+    "plan_slot": 90,
+    "name": "Cream Frosting Cake",
+    "side": "back",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_cake.glb",
+    "price": 262
+  },
+  {
+    "plan_slot": 91,
+    "name": "Small Milk Carton",
+    "side": "back",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_carton_small.glb",
+    "price": 303
+  },
+  {
+    "plan_slot": 92,
+    "name": "Fresh Milk Carton",
+    "side": "back",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_carton.glb",
+    "price": 317
+  },
+  {
+    "plan_slot": 93,
+    "name": "Belgian Waffle",
+    "side": "back",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_waffle.glb",
+    "price": 42
+  },
+  {
+    "plan_slot": 94,
+    "name": "Sliced Cheese Wedge",
+    "side": "back",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_cheese_cut.glb",
+    "price": 110
+  },
+  {
+    "plan_slot": 95,
+    "name": "Mint Ice Cream Scoop",
+    "side": "back",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_ice_cream_scoop_mint.glb",
+    "price": 52
+  },
+  {
+    "plan_slot": 96,
+    "name": "Cheese Wheel",
+    "side": "back",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_b_bakery/kk_cheese.glb",
+    "price": 84
+  }
+]

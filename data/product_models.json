@@ -1,0 +1,5102 @@
+{
+  "model_dir": "assets/rack_products",
+  "count": 106,
+  "products": [
+    {
+      "sku": "SP-SKU-001",
+      "name": "Pumpkin",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor1_RackA_Shelf1_Slot1_Pumpkin",
+      "model_path": "./assets/rack_products/pumpkin.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.03,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.03,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.03,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.03,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-002",
+      "name": "Turnip",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 1,
+      "slot": 2,
+      "node_name": "Floor1_RackA_Shelf1_Slot2_Turnip",
+      "model_path": "./assets/rack_products/turnip.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.03,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.03,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.03,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.03,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-003",
+      "name": "Lettuce",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 1,
+      "slot": 3,
+      "node_name": "Floor1_RackA_Shelf1_Slot3_Lettuce",
+      "model_path": "./assets/rack_products/lettuce.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.03,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.03,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.03,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.03,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-004",
+      "name": "Carrot",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor1_RackA_Shelf2_Slot1_Carrot",
+      "model_path": "./assets/rack_products/carrot.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-005",
+      "name": "Tomato",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 2,
+      "slot": 2,
+      "node_name": "Floor1_RackA_Shelf2_Slot2_Tomato",
+      "model_path": "./assets/rack_products/tomato.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-006",
+      "name": "Pepper Green",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 2,
+      "slot": 3,
+      "node_name": "Floor1_RackA_Shelf2_Slot3_PepperGreen",
+      "model_path": "./assets/rack_products/pepper_green.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-007",
+      "name": "Apple Green",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor1_RackA_Shelf3_Slot1_AppleGreen",
+      "model_path": "./assets/rack_products/apple_green.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-008",
+      "name": "Banana",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 3,
+      "slot": 2,
+      "node_name": "Floor1_RackA_Shelf3_Slot2_Banana",
+      "model_path": "./assets/rack_products/banana.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-009",
+      "name": "Avocado",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 3,
+      "slot": 3,
+      "node_name": "Floor1_RackA_Shelf3_Slot3_Avocado",
+      "model_path": "./assets/rack_products/avocado.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Fresh Produce"
+    },
+    {
+      "sku": "SP-SKU-010",
+      "name": "Bread",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor1_RackA_Shelf4_Slot1_Bread",
+      "model_path": "./assets/rack_products/bread.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.62,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.62,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.62,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.62,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Bakery & Dairy"
+    },
+    {
+      "sku": "SP-SKU-011",
+      "name": "Croissant",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 4,
+      "slot": 2,
+      "node_name": "Floor1_RackA_Shelf4_Slot2_Croissant",
+      "model_path": "./assets/rack_products/croissant.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.62,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.62,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.62,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.62,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Bakery & Dairy"
+    },
+    {
+      "sku": "SP-SKU-012",
+      "name": "Broccoli",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 4,
+      "slot": 3,
+      "node_name": "Floor1_RackA_Shelf4_Slot3_Broccoli",
+      "model_path": "./assets/rack_products/broccoli.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.62,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.62,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.62,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.62,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Bakery & Dairy"
+    },
+    {
+      "sku": "SP-SKU-013",
+      "name": "Milkjar",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor1_RackA_Shelf5_Slot1_Milkjar",
+      "model_path": "./assets/rack_products/milkjar.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.82,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.82,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.82,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.82,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Bakery & Dairy"
+    },
+    {
+      "sku": "SP-SKU-014",
+      "name": "Egg",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 5,
+      "slot": 2,
+      "node_name": "Floor1_RackA_Shelf5_Slot2_Egg",
+      "model_path": "./assets/rack_products/egg.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.82,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.82,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.82,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.82,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Bakery & Dairy"
+    },
+    {
+      "sku": "SP-SKU-015",
+      "name": "Eggplant",
+      "floor": 1,
+      "rack_id": "Floor1_RackA",
+      "shelf_number": 5,
+      "slot": 3,
+      "node_name": "Floor1_RackA_Shelf5_Slot3_Eggplant",
+      "model_path": "./assets/rack_products/eggplant.glb",
+      "placements": [
+        {
+          "translation": [
+            -2.71,
+            0.82,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.71,
+            0.82,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.82,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -2.3899999999999997,
+            0.82,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Bakery & Dairy"
+    },
+    {
+      "sku": "SP-SKU-016",
+      "name": "Bottle",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor1_RackC_Shelf1_Slot1_Bottle",
+      "model_path": "./assets/rack_products/bottle.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.03,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.03,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.03,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.03,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-017",
+      "name": "Bottle Pc 8d M 9Ja 4V",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 1,
+      "slot": 2,
+      "node_name": "Floor1_RackC_Shelf1_Slot2_BottlePc8dM9Ja4V",
+      "model_path": "./assets/rack_products/bottle_pc_8d_m_9ja_4v.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.03,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.03,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.03,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.03,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-018",
+      "name": "Soda",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 1,
+      "slot": 3,
+      "node_name": "Floor1_RackC_Shelf1_Slot3_Soda",
+      "model_path": "./assets/rack_products/soda.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.03,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.03,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.03,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.03,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-019",
+      "name": "Jar",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor1_RackC_Shelf2_Slot1_Jar",
+      "model_path": "./assets/rack_products/jar.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-020",
+      "name": "Protein Powder",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 2,
+      "slot": 2,
+      "node_name": "Floor1_RackC_Shelf2_Slot2_ProteinPowder",
+      "model_path": "./assets/rack_products/protein_powder.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-021",
+      "name": "Fruit Bowl",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 2,
+      "slot": 3,
+      "node_name": "Floor1_RackC_Shelf2_Slot3_FruitBowl",
+      "model_path": "./assets/rack_products/fruit_bowl.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-022",
+      "name": "Cup Of Tea",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor1_RackC_Shelf3_Slot1_CupOfTea",
+      "model_path": "./assets/rack_products/cup_of_tea.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-023",
+      "name": "Coffee Cup",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 3,
+      "slot": 2,
+      "node_name": "Floor1_RackC_Shelf3_Slot2_CoffeeCup",
+      "model_path": "./assets/rack_products/coffee_cup.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-024",
+      "name": "Tea Cup",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 3,
+      "slot": 3,
+      "node_name": "Floor1_RackC_Shelf3_Slot3_TeaCup",
+      "model_path": "./assets/rack_products/tea_cup.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-025",
+      "name": "Chips",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor1_RackC_Shelf4_Slot1_Chips",
+      "model_path": "./assets/rack_products/chips.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.62,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.62,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.62,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.62,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-026",
+      "name": "Donut",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 4,
+      "slot": 2,
+      "node_name": "Floor1_RackC_Shelf4_Slot2_Donut",
+      "model_path": "./assets/rack_products/donut.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.62,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.62,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.62,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.62,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-027",
+      "name": "Cupcake",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 4,
+      "slot": 3,
+      "node_name": "Floor1_RackC_Shelf4_Slot3_Cupcake",
+      "model_path": "./assets/rack_products/cupcake.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.62,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.62,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.62,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.62,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Beverages"
+    },
+    {
+      "sku": "SP-SKU-028",
+      "name": "Pancakes Stack",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor1_RackC_Shelf5_Slot1_PancakesStack",
+      "model_path": "./assets/rack_products/pancakes_stack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.82,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.82,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.82,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.82,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Snacks & Confectionery"
+    },
+    {
+      "sku": "SP-SKU-029",
+      "name": "Waffle",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 5,
+      "slot": 2,
+      "node_name": "Floor1_RackC_Shelf5_Slot2_Waffle",
+      "model_path": "./assets/rack_products/waffle.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.82,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.82,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.82,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.82,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Snacks & Confectionery"
+    },
+    {
+      "sku": "SP-SKU-030",
+      "name": "Ice Cream",
+      "floor": 1,
+      "rack_id": "Floor1_RackC",
+      "shelf_number": 5,
+      "slot": 3,
+      "node_name": "Floor1_RackC_Shelf5_Slot3_IceCream",
+      "model_path": "./assets/rack_products/ice_cream.glb",
+      "placements": [
+        {
+          "translation": [
+            0.69,
+            0.82,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            0.69,
+            0.82,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.82,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            1.01,
+            0.82,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Snacks & Confectionery"
+    },
+    {
+      "sku": "SP-SKU-031",
+      "name": "Cooking Pot",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor2_RackB_Shelf1_Slot1_CookingPot",
+      "model_path": "./assets/rack_products/cooking_pot.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-032",
+      "name": "Cooking Potl MEd EOMg 9L",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 1,
+      "slot": 2,
+      "node_name": "Floor2_RackB_Shelf1_Slot2_CookingPotlMEdEOMg9L",
+      "model_path": "./assets/rack_products/cooking_potl_med_eomg_9l.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-033",
+      "name": "Pot",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 1,
+      "slot": 3,
+      "node_name": "Floor2_RackB_Shelf1_Slot3_Pot",
+      "model_path": "./assets/rack_products/pot.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-034",
+      "name": "Ketchup Bottle",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor2_RackB_Shelf2_Slot1_KetchupBottle",
+      "model_path": "./assets/rack_products/ketchup_bottle.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-035",
+      "name": "Sauce Pan",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 2,
+      "slot": 2,
+      "node_name": "Floor2_RackB_Shelf2_Slot2_SaucePan",
+      "model_path": "./assets/rack_products/sauce_pan.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-036",
+      "name": "Fry Pan",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 2,
+      "slot": 3,
+      "node_name": "Floor2_RackB_Shelf2_Slot3_FryPan",
+      "model_path": "./assets/rack_products/fry_pan.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-037",
+      "name": "Bowl",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor2_RackB_Shelf3_Slot1_Bowl",
+      "model_path": "./assets/rack_products/bowl.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.6300000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.6300000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.6300000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.6300000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-038",
+      "name": "Plate",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 3,
+      "slot": 2,
+      "node_name": "Floor2_RackB_Shelf3_Slot2_Plate",
+      "model_path": "./assets/rack_products/plate.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.6300000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.6300000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.6300000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.6300000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-039",
+      "name": "Plate Square",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 3,
+      "slot": 3,
+      "node_name": "Floor2_RackB_Shelf3_Slot3_PlateSquare",
+      "model_path": "./assets/rack_products/plate_square.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.6300000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.6300000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.6300000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.6300000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-040",
+      "name": "Glass Cup",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor2_RackB_Shelf4_Slot1_GlassCup",
+      "model_path": "./assets/rack_products/glass_cup.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.8200000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.8200000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.8200000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.8200000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-041",
+      "name": "Plastic Cup",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 4,
+      "slot": 2,
+      "node_name": "Floor2_RackB_Shelf4_Slot2_PlasticCup",
+      "model_path": "./assets/rack_products/plastic_cup.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.8200000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.8200000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.8200000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.8200000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-042",
+      "name": "Wine Glass",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 4,
+      "slot": 3,
+      "node_name": "Floor2_RackB_Shelf4_Slot3_WineGlass",
+      "model_path": "./assets/rack_products/wine_glass.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            3.8200000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            3.8200000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.8200000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            3.8200000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Cookware & Kitchen"
+    },
+    {
+      "sku": "SP-SKU-043",
+      "name": "Chocolate Bar",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor2_RackB_Shelf5_Slot1_ChocolateBar",
+      "model_path": "./assets/rack_products/chocolate_bar.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            4.0200000000000005,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            4.0200000000000005,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            4.0200000000000005,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            4.0200000000000005,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Snacks & Confectionery"
+    },
+    {
+      "sku": "SP-SKU-044",
+      "name": "Popsicle",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 5,
+      "slot": 2,
+      "node_name": "Floor2_RackB_Shelf5_Slot2_Popsicle",
+      "model_path": "./assets/rack_products/popsicle.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            4.0200000000000005,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            4.0200000000000005,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            4.0200000000000005,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            4.0200000000000005,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Snacks & Confectionery"
+    },
+    {
+      "sku": "SP-SKU-045",
+      "name": "Popsicle Chocolate",
+      "floor": 2,
+      "rack_id": "Floor2_RackB",
+      "shelf_number": 5,
+      "slot": 3,
+      "node_name": "Floor2_RackB_Shelf5_Slot3_PopsicleChocolate",
+      "model_path": "./assets/rack_products/popsicle_chocolate.glb",
+      "placements": [
+        {
+          "translation": [
+            -1.01,
+            4.0200000000000005,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -1.01,
+            4.0200000000000005,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            4.0200000000000005,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            -0.69,
+            4.0200000000000005,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Snacks & Confectionery"
+    },
+    {
+      "sku": "SP-SKU-046",
+      "name": "Air Fryer",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor2_RackD_Shelf1_Slot1_AirFryer",
+      "model_path": "./assets/rack_products/air_fryer.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.23,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.23,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-047",
+      "name": "Blender",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 1,
+      "slot": 2,
+      "node_name": "Floor2_RackD_Shelf1_Slot2_Blender",
+      "model_path": "./assets/rack_products/blender.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.23,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.23,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-048",
+      "name": "Toaster",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 1,
+      "slot": 3,
+      "node_name": "Floor2_RackD_Shelf1_Slot3_Toaster",
+      "model_path": "./assets/rack_products/toaster.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.23,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.23,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-049",
+      "name": "Tissue Box",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor2_RackD_Shelf2_Slot1_TissueBox",
+      "model_path": "./assets/rack_products/tissue_box.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.43,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.43,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-050",
+      "name": "Empty Box",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 2,
+      "slot": 2,
+      "node_name": "Floor2_RackD_Shelf2_Slot2_EmptyBox",
+      "model_path": "./assets/rack_products/empty_box.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.43,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.43,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-051",
+      "name": "Wash Brush",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 2,
+      "slot": 3,
+      "node_name": "Floor2_RackD_Shelf2_Slot3_WashBrush",
+      "model_path": "./assets/rack_products/wash_brush.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.43,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.43,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-052",
+      "name": "Hair Dryer",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor2_RackD_Shelf3_Slot1_HairDryer",
+      "model_path": "./assets/rack_products/hair_dryer.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.6300000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.6300000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.6300000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.6300000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-053",
+      "name": "Headphones",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 3,
+      "slot": 2,
+      "node_name": "Floor2_RackD_Shelf3_Slot2_Headphones",
+      "model_path": "./assets/rack_products/headphones.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.6300000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.6300000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.6300000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.6300000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-054",
+      "name": "Alarm Clock",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 3,
+      "slot": 3,
+      "node_name": "Floor2_RackD_Shelf3_Slot3_AlarmClock",
+      "model_path": "./assets/rack_products/alarm_clock.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.6300000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.6300000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.6300000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.6300000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-055",
+      "name": "Rubber Duck",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor2_RackD_Shelf4_Slot1_RubberDuck",
+      "model_path": "./assets/rack_products/rubber_duck.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.8200000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.8200000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.8200000000000003,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.8200000000000003,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-056",
+      "name": "Doll",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 4,
+      "slot": 2,
+      "node_name": "Floor2_RackD_Shelf4_Slot2_Doll",
+      "model_path": "./assets/rack_products/doll.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.8200000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.8200000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.8200000000000003,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.8200000000000003,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-057",
+      "name": "Football",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 4,
+      "slot": 3,
+      "node_name": "Floor2_RackD_Shelf4_Slot3_Football",
+      "model_path": "./assets/rack_products/football.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            3.8200000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            3.8200000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.8200000000000003,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            3.8200000000000003,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-058",
+      "name": "Notebook",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor2_RackD_Shelf5_Slot1_Notebook",
+      "model_path": "./assets/rack_products/notebook.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            4.0200000000000005,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            4.0200000000000005,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            4.0200000000000005,
+            -1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            4.0200000000000005,
+            -0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-059",
+      "name": "Stapler",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 5,
+      "slot": 2,
+      "node_name": "Floor2_RackD_Shelf5_Slot2_Stapler",
+      "model_path": "./assets/rack_products/stapler.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            4.0200000000000005,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            4.0200000000000005,
+            0.14
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            4.0200000000000005,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            4.0200000000000005,
+            0.14
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-060",
+      "name": "Glue",
+      "floor": 2,
+      "rack_id": "Floor2_RackD",
+      "shelf_number": 5,
+      "slot": 3,
+      "node_name": "Floor2_RackD_Shelf5_Slot3_Glue",
+      "model_path": "./assets/rack_products/glue.glb",
+      "placements": [
+        {
+          "translation": [
+            2.3899999999999997,
+            4.0200000000000005,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.3899999999999997,
+            4.0200000000000005,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            4.0200000000000005,
+            0.8099999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "translation": [
+            2.71,
+            4.0200000000000005,
+            1.0899999999999999
+          ],
+          "rotation": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        }
+      ],
+      "category": "Household, Care & Lifestyle"
+    },
+    {
+      "sku": "SP-SKU-061",
+      "name": "Cereal Box Pack (Shelf Row 01)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_01_Z0_3333160001028",
+      "model_path": "./assets/rack_products/cereal_box_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.570375,
+            0.111981
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-062",
+      "name": "Biscuit Carton (Shelf Row 02)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_02_Z0_9501006000021",
+      "model_path": "./assets/rack_products/biscuit_carton.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.776783,
+            -0.075025
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-063",
+      "name": "Juice Carton Row (Shelf Row 03)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_03_Z0_3215352590056",
+      "model_path": "./assets/rack_products/juice_carton_row.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.587613,
+            -0.093645
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-064",
+      "name": "Spice Jar Set (Shelf Row 04)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_04_Z0_3276535922101",
+      "model_path": "./assets/rack_products/spice_jar_set.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.586292,
+            0.132667
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-065",
+      "name": "Cooking Oil Bottle (Shelf Row 05)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_05_Z0_3254560020962",
+      "model_path": "./assets/rack_products/cooking_oil_bottle.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.491795,
+            -0.170232
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-066",
+      "name": "Snack Pouch Pack (Shelf Row 06)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_06_Z0_3254560544918",
+      "model_path": "./assets/rack_products/snack_pouch_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.874087,
+            0.487094,
+            0.031221
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-067",
+      "name": "Tea Tin Pack (Shelf Row 07)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_07_Z0_3254560544918",
+      "model_path": "./assets/rack_products/tea_tin_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.871979,
+            0.487191,
+            0.031216
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-068",
+      "name": "Coffee Jar Row (Shelf Row 08)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_08_Z0_3596710090105",
+      "model_path": "./assets/rack_products/coffee_jar_row.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.672954,
+            -0.432375
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-069",
+      "name": "Pasta Box Set (Shelf Row 09)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_09_Z0_3254560028579",
+      "model_path": "./assets/rack_products/pasta_box_set.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.280051,
+            0.455406
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-070",
+      "name": "Noodle Pack (Shelf Row 10)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_10_Z0_3596710310210",
+      "model_path": "./assets/rack_products/noodle_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.575947,
+            0.004557
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-071",
+      "name": "Flour Bag (Shelf Row 11)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_11_Z0_3254560065130",
+      "model_path": "./assets/rack_products/flour_bag.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.585063,
+            -0.250852
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-072",
+      "name": "Rice Sack (Shelf Row 12)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_12_Z0_3596710743445",
+      "model_path": "./assets/rack_products/rice_sack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.400112,
+            0.09603
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-073",
+      "name": "Crackers Box (Shelf Row 13)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_13_Z0_3596710346936",
+      "model_path": "./assets/rack_products/crackers_box.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.587779,
+            0.018248
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-074",
+      "name": "Honey Jar (Shelf Row 14)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_14_Z0_3596710753468",
+      "model_path": "./assets/rack_products/honey_jar.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.507206,
+            -0.226452
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-075",
+      "name": "Jam Jar (Shelf Row 15)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_15_Z0_3596710207824",
+      "model_path": "./assets/rack_products/jam_jar.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.593164,
+            0.110671
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-076",
+      "name": "Pickle Jar (Shelf Row 16)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_16_Z0_3596710211388",
+      "model_path": "./assets/rack_products/pickle_jar.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.575912,
+            0.090666
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-077",
+      "name": "Sauce Bottle (Shelf Row 17)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_17_Z0_3254473047001",
+      "model_path": "./assets/rack_products/sauce_bottle.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.59719,
+            -0.08506
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-078",
+      "name": "Condiment Pack (Shelf Row 18)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_18_Z0_3596710194148",
+      "model_path": "./assets/rack_products/condiment_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.682716,
+            0.120718
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-079",
+      "name": "Sugar Pack (Shelf Row 19)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_19_Z0_3254560601895",
+      "model_path": "./assets/rack_products/sugar_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            0.680443,
+            -0.413124
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-080",
+      "name": "Salt Box (Shelf Row 20)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_20_Z0_3596710347001",
+      "model_path": "./assets/rack_products/salt_box.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.86678,
+            0.655269
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-081",
+      "name": "Oats Tin (Shelf Row 21)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_21_Z0_3017800016862",
+      "model_path": "./assets/rack_products/oats_tin.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.869987,
+            0.293793
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-082",
+      "name": "Granola Box (Shelf Row 22)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_22_Z0_3254560025424",
+      "model_path": "./assets/rack_products/granola_box.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.479214,
+            0.635151
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-083",
+      "name": "Cocoa Tin (Shelf Row 23)",
+      "floor": 1,
+      "rack_id": "Floor1_RackB",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_23_Z0_3254560033740",
+      "model_path": "./assets/rack_products/cocoa_tin.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872568,
+            1.070836,
+            -0.404307
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-084",
+      "name": "Malt Jar (Shelf Row 24)",
+      "floor": 1,
+      "rack_id": "Floor1_RackD",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor1_Aisle_SKU_24_Z0_3083680085304",
+      "model_path": "./assets/rack_products/malt_jar.glb",
+      "placements": [
+        {
+          "translation": [
+            0.872567,
+            0.563599,
+            -0.042409
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Dry Groceries & Staples"
+    },
+    {
+      "sku": "SP-SKU-085",
+      "name": "Shampoo Bottle (Shelf Row 25)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_24_60x260_1288152132_cf337aaaaa",
+      "model_path": "./assets/rack_products/shampoo_bottle.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.762423,
+            -0.246219
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-086",
+      "name": "Soap Carton (Shelf Row 26)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_25_60x260_1294981325_1fee77a00b",
+      "model_path": "./assets/rack_products/soap_carton.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.293701,
+            0.173982
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-087",
+      "name": "Toothpaste Box (Shelf Row 27)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_26_60x260_1283349594_2401196b85",
+      "model_path": "./assets/rack_products/toothpaste_box.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            4.275048,
+            0.152997
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-088",
+      "name": "Lotion Bottle (Shelf Row 28)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_27_60x260_1273246126_c77303284f",
+      "model_path": "./assets/rack_products/lotion_bottle.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.526263,
+            0.072353
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-089",
+      "name": "Canned Soup (Shelf Row 29)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_28_60x260_1299560590_362c382d48",
+      "model_path": "./assets/rack_products/canned_soup.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            4.021338,
+            -0.119892
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-090",
+      "name": "Canned Beans (Shelf Row 30)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_29_60x260_1273241442_09919a4b28",
+      "model_path": "./assets/rack_products/canned_beans.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.51347,
+            0.589765
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-091",
+      "name": "Tomato Paste Can (Shelf Row 31)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_30_60x260_1285898721_b29e9584b7",
+      "model_path": "./assets/rack_products/tomato_paste_can.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.989946,
+            -0.30827
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-092",
+      "name": "Canned Corn (Shelf Row 32)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_31_60x260_1305036061_9f7f250218",
+      "model_path": "./assets/rack_products/canned_corn.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.649441,
+            0.241854
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-093",
+      "name": "Wafer Box (Shelf Row 33)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_32_60x260_1288846983_2570a0f0bc",
+      "model_path": "./assets/rack_products/wafer_box.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            4.278067,
+            -0.578727
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-094",
+      "name": "Candy Jar (Shelf Row 34)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_33_60x260_1273231716_abebdfc305",
+      "model_path": "./assets/rack_products/candy_jar.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.881929,
+            -0.251446
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-095",
+      "name": "Chocolate Tin (Shelf Row 35)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_34_60x260_1273231930_b2890047c2",
+      "model_path": "./assets/rack_products/chocolate_tin.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.731224,
+            -0.049443
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-096",
+      "name": "Ramen Cup (Shelf Row 36)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_35_60x260_1273231950_e0060720fe",
+      "model_path": "./assets/rack_products/ramen_cup.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.29707,
+            0.395193
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-097",
+      "name": "Noodle Bowl (Shelf Row 37)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_36_60x260_1283350239_51a06d320a",
+      "model_path": "./assets/rack_products/noodle_bowl.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.314198,
+            -0.487776
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-098",
+      "name": "Tissue Pack (Shelf Row 38)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_37_60x260_1283350284_30150adf0a",
+      "model_path": "./assets/rack_products/tissue_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            4.277671,
+            -0.066336
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-099",
+      "name": "Wipes Pack (Shelf Row 39)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_38_60x260_1284772188_10b15e59a2",
+      "model_path": "./assets/rack_products/wipes_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.892035,
+            -0.229699
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-100",
+      "name": "Baby Powder (Shelf Row 40)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_39_60x260_1299560597_b8e5a0f925",
+      "model_path": "./assets/rack_products/baby_powder.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            4.027849,
+            0.315288
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-101",
+      "name": "Pet Treat Box (Shelf Row 41)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_40_60x260_1273233637_b46c252836",
+      "model_path": "./assets/rack_products/pet_treat_box.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.773021,
+            0.624372
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-102",
+      "name": "Pet Food Can (Shelf Row 42)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 2,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_41_60x260_1283350172_17817d4149",
+      "model_path": "./assets/rack_products/pet_food_can.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            4.273384,
+            0.588666
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-103",
+      "name": "Marker Pack (Shelf Row 43)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 3,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_42_60x260_1274930285_03b45ac01c",
+      "model_path": "./assets/rack_products/marker_pack.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            4.283422,
+            0.357086
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-104",
+      "name": "Tape Box (Shelf Row 44)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 4,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_43_60x260_1273231946_359484b8d7",
+      "model_path": "./assets/rack_products/tape_box.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.53217,
+            -0.398043
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-105",
+      "name": "Detergent Box (Shelf Row 45)",
+      "floor": 2,
+      "rack_id": "Floor2_RackA",
+      "shelf_number": 5,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_44_60x260_1273231950_0efd8a3c66",
+      "model_path": "./assets/rack_products/detergent_box.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.74435,
+            0.39946
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    },
+    {
+      "sku": "SP-SKU-106",
+      "name": "Cleaner Bottle (Shelf Row 46)",
+      "floor": 2,
+      "rack_id": "Floor2_RackC",
+      "shelf_number": 1,
+      "slot": 1,
+      "node_name": "Floor2_Aisle_SKU_45_60x260_1283573259_1fdaec168a",
+      "model_path": "./assets/rack_products/cleaner_bottle.glb",
+      "placements": [
+        {
+          "translation": [
+            -0.875659,
+            3.495598,
+            0.294555
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "category": "Packaged Goods"
+    }
+  ]
+}

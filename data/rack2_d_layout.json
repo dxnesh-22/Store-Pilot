@@ -1,0 +1,962 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "Beauty Bottle Lip Gloss",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_bottle_lip_gloss.glb",
+    "price": 343
+  },
+  {
+    "plan_slot": 2,
+    "name": "Beauty Bottle Lipstick",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_bottle_lipstick_fhdbhewmun.glb",
+    "price": 385
+  },
+  {
+    "plan_slot": 3,
+    "name": "Beauty Bottle Lipstick Item",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_bottle_lipstick.glb",
+    "price": 493
+  },
+  {
+    "plan_slot": 4,
+    "name": "Beauty Bottle Maskara",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_bottle_maskara.glb",
+    "price": 480
+  },
+  {
+    "plan_slot": 5,
+    "name": "Beauty Bottle Nail Polish",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_bottle_nail_polish.glb",
+    "price": 577
+  },
+  {
+    "plan_slot": 6,
+    "name": "Beauty Bottle Perfume",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_bottle_perfume.glb",
+    "price": 586
+  },
+  {
+    "plan_slot": 7,
+    "name": "Beauty Brush Angle Shader",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_angle_shader.glb",
+    "price": 683
+  },
+  {
+    "plan_slot": 8,
+    "name": "Beauty Brush Blender Sponge",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_blender_sponge_tclkw2n6ei.glb",
+    "price": 758
+  },
+  {
+    "plan_slot": 9,
+    "name": "Beauty Brush Blender Sponge Item",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_blender_sponge.glb",
+    "price": 866
+  },
+  {
+    "plan_slot": 10,
+    "name": "Beauty Brush Concealer",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_concealer.glb",
+    "price": 809
+  },
+  {
+    "plan_slot": 11,
+    "name": "Beauty Brush Large Blender",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_large_blender.glb",
+    "price": 906
+  },
+  {
+    "plan_slot": 12,
+    "name": "Beauty Brush Large Blush",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_large_blush.glb",
+    "price": 937
+  },
+  {
+    "plan_slot": 13,
+    "name": "Beauty Brush Large Fan",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_large_fan.glb",
+    "price": 968
+  },
+  {
+    "plan_slot": 14,
+    "name": "Beauty Brush Lip Liner",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_lip_liner.glb",
+    "price": 1021
+  },
+  {
+    "plan_slot": 15,
+    "name": "Beauty Brush Pencil",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_pencil.glb",
+    "price": 1041
+  },
+  {
+    "plan_slot": 16,
+    "name": "Beauty Brush Shader",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_shader.glb",
+    "price": 1094
+  },
+  {
+    "plan_slot": 17,
+    "name": "Beauty Brush Spoole Maskara",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_spoole_maskara.glb",
+    "price": 1235
+  },
+  {
+    "plan_slot": 18,
+    "name": "Beauty Brush Wooden Powder",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_brush_wooden_powder.glb",
+    "price": 1277
+  },
+  {
+    "plan_slot": 19,
+    "name": "Beauty Cleaning Cotton Tip",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_cleaning_cotton_tip.glb",
+    "price": 130
+  },
+  {
+    "plan_slot": 20,
+    "name": "Beauty Cleaning Cotton Tips",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_cleaning_cotton_tips.glb",
+    "price": 194
+  },
+  {
+    "plan_slot": 21,
+    "name": "Beauty Cleaning Pads",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_cleaning_pads.glb",
+    "price": 170
+  },
+  {
+    "plan_slot": 22,
+    "name": "Beauty Container Bag Open",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_container_bag_open.glb",
+    "price": 278
+  },
+  {
+    "plan_slot": 23,
+    "name": "Beauty Lotion Bottle Large",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_lotion_bottle_large.glb",
+    "price": 342
+  },
+  {
+    "plan_slot": 24,
+    "name": "Beauty Lotion Bottle Small",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_lotion_bottle_small.glb",
+    "price": 395
+  },
+  {
+    "plan_slot": 25,
+    "name": "Beauty Lotion Cylinder",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_lotion_cylinder.glb",
+    "price": 404
+  },
+  {
+    "plan_slot": 26,
+    "name": "Beauty Lotion Tube",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_lotion_tube_tachjc7tlk.glb",
+    "price": 413
+  },
+  {
+    "plan_slot": 27,
+    "name": "Beauty Lotion Tube Item",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_lotion_tube.glb",
+    "price": 521
+  },
+  {
+    "plan_slot": 28,
+    "name": "Beauty Lotion Upright Conta",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_lotion_upright_conta.glb",
+    "price": 618
+  },
+  {
+    "plan_slot": 29,
+    "name": "Beauty Make Up Cream",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_cream_dxgl6fv1lq.glb",
+    "price": 594
+  },
+  {
+    "plan_slot": 30,
+    "name": "Beauty Make Up Cream Item",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_cream.glb",
+    "price": 702
+  },
+  {
+    "plan_slot": 31,
+    "name": "Beauty Make Up Pallete Open",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_pallete_open_ibi3fqkxyr.glb",
+    "price": 777
+  },
+  {
+    "plan_slot": 32,
+    "name": "Beauty Make Up Pallete Open Item",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_pallete_open_rfgavx1cpx.glb",
+    "price": 885
+  },
+  {
+    "plan_slot": 33,
+    "name": "Beauty Make Up Pallete Open Item #33",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_pallete_open_ssg1dwf1ts.glb",
+    "price": 982
+  },
+  {
+    "plan_slot": 34,
+    "name": "Beauty Make Up Pallete Open Item #34",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_pallete_open.glb",
+    "price": 1035
+  },
+  {
+    "plan_slot": 35,
+    "name": "Beauty Make Up Pallete",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_pallete_ror5x7ndjb.glb",
+    "price": 934
+  },
+  {
+    "plan_slot": 36,
+    "name": "Beauty Make Up Pallete Item",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_pallete.glb",
+    "price": 1042
+  },
+  {
+    "plan_slot": 37,
+    "name": "Beauty Make Up Powder Open",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_make_up_powder_open.glb",
+    "price": 1084
+  },
+  {
+    "plan_slot": 38,
+    "name": "Beauty Mirror",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_mirror.glb",
+    "price": 994
+  },
+  {
+    "plan_slot": 39,
+    "name": "Beauty Tools File",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_tools_file.glb",
+    "price": 1091
+  },
+  {
+    "plan_slot": 40,
+    "name": "Beauty Tools Finger Seperat",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_tools_finger_seperat.glb",
+    "price": 1254
+  },
+  {
+    "plan_slot": 41,
+    "name": "Beauty Tools Lash Brush",
+    "side": "front",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_tools_lash_brush.glb",
+    "price": 1263
+  },
+  {
+    "plan_slot": 42,
+    "name": "Beauty Tweezer",
+    "side": "front",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/mk_tweezer.glb",
+    "price": 1217
+  },
+  {
+    "plan_slot": 43,
+    "name": "Bath Bath",
+    "side": "front",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_bath.glb",
+    "price": 1215
+  },
+  {
+    "plan_slot": 44,
+    "name": "Bath Candle",
+    "side": "front",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_candle.glb",
+    "price": 90
+  },
+  {
+    "plan_slot": 45,
+    "name": "Bath Container Bathroom A",
+    "side": "front",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_a_ii0vekf1mk.glb",
+    "price": 297
+  },
+  {
+    "plan_slot": 46,
+    "name": "Bath Container Bathroom A Item",
+    "side": "front",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_a_xddz7cu53w.glb",
+    "price": 405
+  },
+  {
+    "plan_slot": 47,
+    "name": "Bath Container Bathroom A Item #47",
+    "side": "front",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_a.glb",
+    "price": 502
+  },
+  {
+    "plan_slot": 48,
+    "name": "Bath Container Bathroom B",
+    "side": "front",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_b_u6r9p9wkd4.glb",
+    "price": 456
+  },
+  {
+    "plan_slot": 49,
+    "name": "Bath Container Bathroom B Item",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_b_zujlmotift.glb",
+    "price": 564
+  },
+  {
+    "plan_slot": 50,
+    "name": "Bath Container Bathroom B Item #50",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_b.glb",
+    "price": 661
+  },
+  {
+    "plan_slot": 51,
+    "name": "Bath Container Bathroom C",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_c_0kr8qsr5eu.glb",
+    "price": 615
+  },
+  {
+    "plan_slot": 52,
+    "name": "Bath Container Bathroom C Item",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_c_qbzd2oke9c.glb",
+    "price": 723
+  },
+  {
+    "plan_slot": 53,
+    "name": "Bath Container Bathroom C Item #53",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_c.glb",
+    "price": 820
+  },
+  {
+    "plan_slot": 54,
+    "name": "Bath Container Bathroom D",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_d_8homtrtgcl.glb",
+    "price": 774
+  },
+  {
+    "plan_slot": 55,
+    "name": "Bath Container Bathroom D Item",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_d_s4mytayjb9.glb",
+    "price": 882
+  },
+  {
+    "plan_slot": 56,
+    "name": "Bath Container Bathroom D Item #56",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_container_bathroom_d.glb",
+    "price": 979
+  },
+  {
+    "plan_slot": 57,
+    "name": "Bath Ducky",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_ducky.glb",
+    "price": 768
+  },
+  {
+    "plan_slot": 58,
+    "name": "Bath Mat",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_mat.glb",
+    "price": 799
+  },
+  {
+    "plan_slot": 59,
+    "name": "Bath Mirror",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_mirror.glb",
+    "price": 885
+  },
+  {
+    "plan_slot": 60,
+    "name": "Bath Plant",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_plant.glb",
+    "price": 927
+  },
+  {
+    "plan_slot": 61,
+    "name": "Bath Slippers",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_slippers.glb",
+    "price": 1013
+  },
+  {
+    "plan_slot": 62,
+    "name": "Bath Toothbrush Blue",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_toothbrush_blue.glb",
+    "price": 1143
+  },
+  {
+    "plan_slot": 63,
+    "name": "Bath Toothbrush Cup Decor",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_toothbrush_cup_decor.glb",
+    "price": 1251
+  },
+  {
+    "plan_slot": 64,
+    "name": "Bath Toothbrush Cup",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_toothbrush_cup.glb",
+    "price": 1238
+  },
+  {
+    "plan_slot": 65,
+    "name": "Bath Toothbrush Pink",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_toothbrush_pink.glb",
+    "price": 102
+  },
+  {
+    "plan_slot": 66,
+    "name": "Bath Towel Blue",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_towel_blue.glb",
+    "price": 100
+  },
+  {
+    "plan_slot": 67,
+    "name": "Bath Towel Pink",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_towel_pink.glb",
+    "price": 153
+  },
+  {
+    "plan_slot": 68,
+    "name": "Bath Towel Stacked",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_towel_stacked.glb",
+    "price": 239
+  },
+  {
+    "plan_slot": 69,
+    "name": "Bath Towel Yellow",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/bb_towel_yellow.glb",
+    "price": 281
+  },
+  {
+    "plan_slot": 70,
+    "name": "Home Boots",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_boots.glb",
+    "price": 257
+  },
+  {
+    "plan_slot": 71,
+    "name": "Home Cobblestones",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_cobblestones.glb",
+    "price": 387
+  },
+  {
+    "plan_slot": 72,
+    "name": "Home Fence Corner",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_corner.glb",
+    "price": 440
+  },
+  {
+    "plan_slot": 73,
+    "name": "Home Fence Open Long",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_open_long.glb",
+    "price": 526
+  },
+  {
+    "plan_slot": 74,
+    "name": "Home Fence Open Wide Long",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_open_wide_long.glb",
+    "price": 634
+  },
+  {
+    "plan_slot": 75,
+    "name": "Home Fence Open",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_open.glb",
+    "price": 577
+  },
+  {
+    "plan_slot": 76,
+    "name": "Home Fence Post",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_post.glb",
+    "price": 630
+  },
+  {
+    "plan_slot": 77,
+    "name": "Home Fence Rails Long",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_rails_long.glb",
+    "price": 749
+  },
+  {
+    "plan_slot": 78,
+    "name": "Home Fence Rails",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_rails.glb",
+    "price": 747
+  },
+  {
+    "plan_slot": 79,
+    "name": "Home Fence Straight Long",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_straight_long.glb",
+    "price": 888
+  },
+  {
+    "plan_slot": 80,
+    "name": "Home Fence Straight",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_straight.glb",
+    "price": 886
+  },
+  {
+    "plan_slot": 81,
+    "name": "Home Fence Wide Long",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_fence_wide_long.glb",
+    "price": 950
+  },
+  {
+    "plan_slot": 82,
+    "name": "Home Foliage A",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_foliage_a.glb",
+    "price": 937
+  },
+  {
+    "plan_slot": 83,
+    "name": "Home Foliage B",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_foliage_b.glb",
+    "price": 990
+  },
+  {
+    "plan_slot": 84,
+    "name": "Home Gate Double Left",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_gate_double_left.glb",
+    "price": 1120
+  },
+  {
+    "plan_slot": 85,
+    "name": "Home Gate Double Right",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_gate_double_right.glb",
+    "price": 1184
+  },
+  {
+    "plan_slot": 86,
+    "name": "Home Gate Single",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_gate_single.glb",
+    "price": 1171
+  },
+  {
+    "plan_slot": 87,
+    "name": "Home House",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_house.glb",
+    "price": 1158
+  },
+  {
+    "plan_slot": 88,
+    "name": "Home Letter",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_letter.glb",
+    "price": 1222
+  },
+  {
+    "plan_slot": 89,
+    "name": "Home Mailbox",
+    "side": "back",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_mailbox.glb",
+    "price": 1286
+  },
+  {
+    "plan_slot": 90,
+    "name": "Home Package",
+    "side": "back",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_package.glb",
+    "price": 139
+  },
+  {
+    "plan_slot": 91,
+    "name": "Home Tree Large",
+    "side": "back",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_tree_large.glb",
+    "price": 225
+  },
+  {
+    "plan_slot": 92,
+    "name": "Home Tree",
+    "side": "back",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hh_tree.glb",
+    "price": 212
+  },
+  {
+    "plan_slot": 93,
+    "name": "Daily Alarm Clock",
+    "side": "back",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hp_alarm_clock.glb",
+    "price": 353
+  },
+  {
+    "plan_slot": 94,
+    "name": "Daily Barbecue",
+    "side": "back",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hp_barbecue.glb",
+    "price": 373
+  },
+  {
+    "plan_slot": 95,
+    "name": "Daily Baseball Bat",
+    "side": "back",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hp_baseball_bat.glb",
+    "price": 470
+  },
+  {
+    "plan_slot": 96,
+    "name": "Daily Bird House",
+    "side": "back",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_d_household/hp_bird_house.glb",
+    "price": 501
+  }
+]

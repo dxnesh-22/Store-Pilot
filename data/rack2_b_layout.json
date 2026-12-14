@@ -1,0 +1,962 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "Select Bacon Raw",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_bacon_raw.glb",
+    "price": 157
+  },
+  {
+    "plan_slot": 2,
+    "name": "Select Bacon",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_bacon.glb",
+    "price": 160
+  },
+  {
+    "plan_slot": 3,
+    "name": "Select Burger Cheese Double",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_burger_cheese_double.glb",
+    "price": 296
+  },
+  {
+    "plan_slot": 4,
+    "name": "Select Burger Cheese",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_burger_cheese.glb",
+    "price": 278
+  },
+  {
+    "plan_slot": 5,
+    "name": "Select Burger Double",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_burger_double.glb",
+    "price": 309
+  },
+  {
+    "plan_slot": 6,
+    "name": "Select Burger",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_burger.glb",
+    "price": 291
+  },
+  {
+    "plan_slot": 7,
+    "name": "Select Chinese",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_chinese.glb",
+    "price": 329
+  },
+  {
+    "plan_slot": 8,
+    "name": "Select Corn Dog",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_corn_dog.glb",
+    "price": 367
+  },
+  {
+    "plan_slot": 9,
+    "name": "Select Dim Sum",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_dim_sum.glb",
+    "price": 391
+  },
+  {
+    "plan_slot": 10,
+    "name": "Select Fish Bones",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_fish_bones.glb",
+    "price": 68
+  },
+  {
+    "plan_slot": 11,
+    "name": "Select Fish",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_fish.glb",
+    "price": 57
+  },
+  {
+    "plan_slot": 12,
+    "name": "Select Frikandel",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_frikandel_speciaal.glb",
+    "price": 123
+  },
+  {
+    "plan_slot": 13,
+    "name": "Select Hot Dog Raw",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_hot_dog_raw.glb",
+    "price": 168
+  },
+  {
+    "plan_slot": 14,
+    "name": "Select Hot Dog",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_hot_dog.glb",
+    "price": 171
+  },
+  {
+    "plan_slot": 15,
+    "name": "Select Maki Roe",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_maki_roe.glb",
+    "price": 209
+  },
+  {
+    "plan_slot": 16,
+    "name": "Select Maki Salmon",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_maki_salmon.glb",
+    "price": 261
+  },
+  {
+    "plan_slot": 17,
+    "name": "Select Meat Cooked",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_meat_cooked.glb",
+    "price": 292
+  },
+  {
+    "plan_slot": 18,
+    "name": "Select Meat Patty",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_meat_patty.glb",
+    "price": 316
+  },
+  {
+    "plan_slot": 19,
+    "name": "Select Meat Raw",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_meat_raw.glb",
+    "price": 333
+  },
+  {
+    "plan_slot": 20,
+    "name": "Select Meat Ribs",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_meat_ribs.glb",
+    "price": 371
+  },
+  {
+    "plan_slot": 21,
+    "name": "Select Meat Sausage",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_meat_sausage.glb",
+    "price": 48
+  },
+  {
+    "plan_slot": 22,
+    "name": "Select Meat",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_meat_tenderizer.glb",
+    "price": 398
+  },
+  {
+    "plan_slot": 23,
+    "name": "Select Mincemeat Pie",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_mincemeat_pie.glb",
+    "price": 117
+  },
+  {
+    "plan_slot": 24,
+    "name": "Select Mussel Open",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_mussel_open.glb",
+    "price": 134
+  },
+  {
+    "plan_slot": 25,
+    "name": "Select Mussel",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_mussel.glb",
+    "price": 130
+  },
+  {
+    "plan_slot": 26,
+    "name": "Select Pan Stew",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_pan_stew.glb",
+    "price": 175
+  },
+  {
+    "plan_slot": 27,
+    "name": "Select Pizza Box",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_pizza_box.glb",
+    "price": 213
+  },
+  {
+    "plan_slot": 28,
+    "name": "Select Pizza",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_pizza.glb",
+    "price": 216
+  },
+  {
+    "plan_slot": 29,
+    "name": "Select Plate Dinner",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_plate_dinner.glb",
+    "price": 296
+  },
+  {
+    "plan_slot": 30,
+    "name": "Select Pot Stew Lid",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_pot_stew_lid.glb",
+    "price": 327
+  },
+  {
+    "plan_slot": 31,
+    "name": "Select Pot Stew",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_pot_stew.glb",
+    "price": 330
+  },
+  {
+    "plan_slot": 32,
+    "name": "Select Salad",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_salad.glb",
+    "price": 340
+  },
+  {
+    "plan_slot": 33,
+    "name": "Select Sandwich",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_sandwich.glb",
+    "price": 392
+  },
+  {
+    "plan_slot": 34,
+    "name": "Select Sausage Half",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_sausage_half.glb",
+    "price": 76
+  },
+  {
+    "plan_slot": 35,
+    "name": "Select Sausage",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_sausage.glb",
+    "price": 72
+  },
+  {
+    "plan_slot": 36,
+    "name": "Select Skewer",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_skewer.glb",
+    "price": 96
+  },
+  {
+    "plan_slot": 37,
+    "name": "Select Styrofoam Dinner",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_styrofoam_dinner.glb",
+    "price": 197
+  },
+  {
+    "plan_slot": 38,
+    "name": "Select Styrofoam",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_styrofoam.glb",
+    "price": 179
+  },
+  {
+    "plan_slot": 39,
+    "name": "Select Sub",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_sub.glb",
+    "price": 168
+  },
+  {
+    "plan_slot": 40,
+    "name": "Select Sushi Egg",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_sushi_egg.glb",
+    "price": 241
+  },
+  {
+    "plan_slot": 41,
+    "name": "Select Sushi Salmon",
+    "side": "front",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_sushi_salmon.glb",
+    "price": 293
+  },
+  {
+    "plan_slot": 42,
+    "name": "Select Taco",
+    "side": "front",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_taco.glb",
+    "price": 268
+  },
+  {
+    "plan_slot": 43,
+    "name": "Select Turkey",
+    "side": "front",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_turkey.glb",
+    "price": 313
+  },
+  {
+    "plan_slot": 44,
+    "name": "Select Whole Ham",
+    "side": "front",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_whole_ham.glb",
+    "price": 365
+  },
+  {
+    "plan_slot": 45,
+    "name": "Select Wholer Ham",
+    "side": "front",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kk_wholer_ham.glb",
+    "price": 403
+  },
+  {
+    "plan_slot": 46,
+    "name": "Fresh Bacon",
+    "side": "front",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_bacon.glb",
+    "price": 392
+  },
+  {
+    "plan_slot": 47,
+    "name": "Fresh Burger Cheese",
+    "side": "front",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_burger_cheese.glb",
+    "price": 104
+  },
+  {
+    "plan_slot": 48,
+    "name": "Fresh Burger",
+    "side": "front",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_burger.glb",
+    "price": 86
+  },
+  {
+    "plan_slot": 49,
+    "name": "Fresh Chinese",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_chinese.glb",
+    "price": 124
+  },
+  {
+    "plan_slot": 50,
+    "name": "Fresh Fish Bones",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_fish_bones.glb",
+    "price": 176
+  },
+  {
+    "plan_slot": 51,
+    "name": "Fresh Fish",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_fish.glb",
+    "price": 165
+  },
+  {
+    "plan_slot": 52,
+    "name": "Fresh Meat Patty",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_meat_patty.glb",
+    "price": 238
+  },
+  {
+    "plan_slot": 53,
+    "name": "Fresh Meat Raw",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_meat_raw.glb",
+    "price": 255
+  },
+  {
+    "plan_slot": 54,
+    "name": "Fresh Meat Ribs",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_meat_ribs.glb",
+    "price": 293
+  },
+  {
+    "plan_slot": 55,
+    "name": "Fresh Meat Sausage",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_meat_sausage.glb",
+    "price": 345
+  },
+  {
+    "plan_slot": 56,
+    "name": "Fresh Meat Tenderizer",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_meat_tenderizer.glb",
+    "price": 397
+  },
+  {
+    "plan_slot": 57,
+    "name": "Fresh Mussel Open",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_mussel_open.glb",
+    "price": 400
+  },
+  {
+    "plan_slot": 58,
+    "name": "Fresh Pan Stew",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_pan_stew.glb",
+    "price": 410
+  },
+  {
+    "plan_slot": 59,
+    "name": "Fresh Pizza Box",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_pizza_box.glb",
+    "price": 73
+  },
+  {
+    "plan_slot": 60,
+    "name": "Fresh Pizza",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_pizza.glb",
+    "price": 76
+  },
+  {
+    "plan_slot": 61,
+    "name": "Fresh Pot Stew",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_pot_stew.glb",
+    "price": 128
+  },
+  {
+    "plan_slot": 62,
+    "name": "Fresh Salad",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_salad.glb",
+    "price": 138
+  },
+  {
+    "plan_slot": 63,
+    "name": "Fresh Sandwich",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_sandwich.glb",
+    "price": 190
+  },
+  {
+    "plan_slot": 64,
+    "name": "Fresh Sausage",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_sausage.glb",
+    "price": 214
+  },
+  {
+    "plan_slot": 65,
+    "name": "Fresh Styrofoam Dinner",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_styrofoam_dinner.glb",
+    "price": 308
+  },
+  {
+    "plan_slot": 66,
+    "name": "Fresh Styrofoam",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_styrofoam.glb",
+    "price": 290
+  },
+  {
+    "plan_slot": 67,
+    "name": "Fresh Sub",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_sub.glb",
+    "price": 279
+  },
+  {
+    "plan_slot": 68,
+    "name": "Fresh Sushi Egg",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_sushi_egg.glb",
+    "price": 352
+  },
+  {
+    "plan_slot": 69,
+    "name": "Fresh Sushi Salmon",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_sushi_salmon.glb",
+    "price": 404
+  },
+  {
+    "plan_slot": 70,
+    "name": "Fresh Taco",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_taco.glb",
+    "price": 379
+  },
+  {
+    "plan_slot": 71,
+    "name": "Fresh Turkey",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_turkey.glb",
+    "price": 49
+  },
+  {
+    "plan_slot": 72,
+    "name": "Fresh Whole Ham",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/kf_whole_ham.glb",
+    "price": 101
+  },
+  {
+    "plan_slot": 73,
+    "name": "Classic Bacon",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_bacon.glb",
+    "price": 118
+  },
+  {
+    "plan_slot": 74,
+    "name": "Classic Burger",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_burger.glb",
+    "price": 156
+  },
+  {
+    "plan_slot": 75,
+    "name": "Classic Cheeseburger",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_cheeseburger.glb",
+    "price": 229
+  },
+  {
+    "plan_slot": 76,
+    "name": "Classic Chicken Leg",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_chicken_leg.glb",
+    "price": 253
+  },
+  {
+    "plan_slot": 77,
+    "name": "Classic Corndog",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_corndog.glb",
+    "price": 256
+  },
+  {
+    "plan_slot": 78,
+    "name": "Classic Double Cheeseburger",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_double_cheeseburger.glb",
+    "price": 371
+  },
+  {
+    "plan_slot": 79,
+    "name": "Classic Hotdog",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_hotdog.glb",
+    "price": 311
+  },
+  {
+    "plan_slot": 80,
+    "name": "Classic Pizza Slice",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_pizza_slice.glb",
+    "price": 377
+  },
+  {
+    "plan_slot": 81,
+    "name": "Classic Pizza",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_pizza.glb",
+    "price": 366
+  },
+  {
+    "plan_slot": 82,
+    "name": "Classic Steak",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_steak.glb",
+    "price": 397
+  },
+  {
+    "plan_slot": 83,
+    "name": "Classic Sushi Nigiri",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_sushi_nigiri.glb",
+    "price": 102
+  },
+  {
+    "plan_slot": 84,
+    "name": "Classic Sushi",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_sushi.glb",
+    "price": 84
+  },
+  {
+    "plan_slot": 85,
+    "name": "Classic Tentacle",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/uf_tentacle.glb",
+    "price": 136
+  },
+  {
+    "plan_slot": 86,
+    "name": "Tokyo Chukaman Steamer",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_chukaman_steamer.glb",
+    "price": 209
+  },
+  {
+    "plan_slot": 87,
+    "name": "Tokyo Chukaman",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_chukaman.glb",
+    "price": 184
+  },
+  {
+    "plan_slot": 88,
+    "name": "Tokyo Crabsticks",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_crabsticks.glb",
+    "price": 229
+  },
+  {
+    "plan_slot": 89,
+    "name": "Tokyo Dead Eel",
+    "side": "back",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_dead_eel.glb",
+    "price": 246
+  },
+  {
+    "plan_slot": 90,
+    "name": "Tokyo Dead Fish",
+    "side": "back",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_dead_fish.glb",
+    "price": 284
+  },
+  {
+    "plan_slot": 91,
+    "name": "Tokyo Dead Flounder",
+    "side": "back",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_dead_flounder.glb",
+    "price": 343
+  },
+  {
+    "plan_slot": 92,
+    "name": "Tokyo Dead Mackerel",
+    "side": "back",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_dead_mackerel.glb",
+    "price": 374
+  },
+  {
+    "plan_slot": 93,
+    "name": "Tokyo Dead Octopus",
+    "side": "back",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_dead_octopus.glb",
+    "price": 398
+  },
+  {
+    "plan_slot": 94,
+    "name": "Tokyo Dead Salmon",
+    "side": "back",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_dead_salmon.glb",
+    "price": 47
+  },
+  {
+    "plan_slot": 95,
+    "name": "Tokyo Dead Tuna",
+    "side": "back",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_dead_tuna.glb",
+    "price": 64
+  },
+  {
+    "plan_slot": 96,
+    "name": "Tokyo Ebi Nigiri",
+    "side": "back",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack2_b_packaged/ms_ebi_nigiri.glb",
+    "price": 102
+  }
+]

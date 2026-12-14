@@ -1,0 +1,962 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "Milkshake Classic",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_milkshake_classic.glb",
+    "price": 149
+  },
+  {
+    "plan_slot": 2,
+    "name": "Milkjar Fresh",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_milkjar_fresh.glb",
+    "price": 150
+  },
+  {
+    "plan_slot": 3,
+    "name": "Berry Smoothie",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_berry_smoothie.glb",
+    "price": 186
+  },
+  {
+    "plan_slot": 4,
+    "name": "Tropical Juice",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_tropical_juice.glb",
+    "price": 215
+  },
+  {
+    "plan_slot": 5,
+    "name": "Fresh Lemonade",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_fresh_lemonade.glb",
+    "price": 244
+  },
+  {
+    "plan_slot": 6,
+    "name": "Orange Juice Cup",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_orange_juice_cup.glb",
+    "price": 287
+  },
+  {
+    "plan_slot": 7,
+    "name": "Chilled Soft Drink",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_chilled_soft_drink.glb",
+    "price": 330
+  },
+  {
+    "plan_slot": 8,
+    "name": "Craft Soda Can",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_craft_soda_can.glb",
+    "price": 331
+  },
+  {
+    "plan_slot": 9,
+    "name": "Fizz Soda Bottle",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_fizz_soda_bottle.glb",
+    "price": 374
+  },
+  {
+    "plan_slot": 10,
+    "name": "Classic Cola Can",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_classic_cola_can.glb",
+    "price": 403
+  },
+  {
+    "plan_slot": 11,
+    "name": "Diet Cola Can",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_diet_cola_can.glb",
+    "price": 411
+  },
+  {
+    "plan_slot": 12,
+    "name": "Zero Sugar Soda Can",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_zero_sugar_soda_can.glb",
+    "price": 92
+  },
+  {
+    "plan_slot": 13,
+    "name": "Sparkling Soda Can",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_sparkling_soda_can.glb",
+    "price": 114
+  },
+  {
+    "plan_slot": 14,
+    "name": "Cherry Cola Can",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_cherry_cola_can.glb",
+    "price": 122
+  },
+  {
+    "plan_slot": 15,
+    "name": "Red Berry Soda Can",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_red_berry_soda_can.glb",
+    "price": 172
+  },
+  {
+    "plan_slot": 16,
+    "name": "Root Beer Bottle",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_root_beer_bottle.glb",
+    "price": 187
+  },
+  {
+    "plan_slot": 17,
+    "name": "Hot Coffee Cup",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_hot_coffee_cup.glb",
+    "price": 202
+  },
+  {
+    "plan_slot": 18,
+    "name": "Roast Coffee Cup",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_roast_coffee_cup.glb",
+    "price": 245
+  },
+  {
+    "plan_slot": 19,
+    "name": "Latte Coffee Cup",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_latte_coffee_cup.glb",
+    "price": 274
+  },
+  {
+    "plan_slot": 20,
+    "name": "Americano Coffee",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_americano_coffee.glb",
+    "price": 303
+  },
+  {
+    "plan_slot": 21,
+    "name": "Cappuccino Cup",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_cappuccino_cup.glb",
+    "price": 318
+  },
+  {
+    "plan_slot": 22,
+    "name": "Espresso Cup",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_espresso_cup.glb",
+    "price": 333
+  },
+  {
+    "plan_slot": 23,
+    "name": "Double Espresso",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_double_espresso.glb",
+    "price": 383
+  },
+  {
+    "plan_slot": 24,
+    "name": "Herbal Tea Cup",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_herbal_tea_cup.glb",
+    "price": 405
+  },
+  {
+    "plan_slot": 25,
+    "name": "Chamomile Tea Cup",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_chamomile_tea_cup.glb",
+    "price": 65
+  },
+  {
+    "plan_slot": 26,
+    "name": "Matcha Green Tea",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_matcha_green_tea.glb",
+    "price": 87
+  },
+  {
+    "plan_slot": 27,
+    "name": "Cabernet Wine Bottle",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_cabernet_wine_bottle.glb",
+    "price": 144
+  },
+  {
+    "plan_slot": 28,
+    "name": "Merlot Wine Bottle",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_merlot_wine_bottle.glb",
+    "price": 159
+  },
+  {
+    "plan_slot": 29,
+    "name": "Pinot Wine Bottle",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_pinot_wine_bottle.glb",
+    "price": 181
+  },
+  {
+    "plan_slot": 30,
+    "name": "Rose Wine Bottle",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_rose_wine_bottle.glb",
+    "price": 203
+  },
+  {
+    "plan_slot": 31,
+    "name": "Shiraz Wine Bottle",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_shiraz_wine_bottle.glb",
+    "price": 246
+  },
+  {
+    "plan_slot": 32,
+    "name": "Chardonnay Bottle",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_chardonnay_bottle.glb",
+    "price": 268
+  },
+  {
+    "plan_slot": 33,
+    "name": "Sparkling Champagne",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_sparkling_champagne.glb",
+    "price": 311
+  },
+  {
+    "plan_slot": 34,
+    "name": "Vintage Champagne",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_vintage_champagne.glb",
+    "price": 326
+  },
+  {
+    "plan_slot": 35,
+    "name": "Soju Bottle",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_soju_bottle.glb",
+    "price": 313
+  },
+  {
+    "plan_slot": 36,
+    "name": "Craft Beer Bottle",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_craft_beer_bottle.glb",
+    "price": 384
+  },
+  {
+    "plan_slot": 37,
+    "name": "Lager Beer Bottle",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_lager_beer_bottle.glb",
+    "price": 413
+  },
+  {
+    "plan_slot": 38,
+    "name": "Pilsner Beer Glass",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_pilsner_beer_glass.glb",
+    "price": 59
+  },
+  {
+    "plan_slot": 39,
+    "name": "Draft Beer Glass",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_draft_beer_glass.glb",
+    "price": 74
+  },
+  {
+    "plan_slot": 40,
+    "name": "Mineral Water Bottle",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_mineral_water_bottle.glb",
+    "price": 131
+  },
+  {
+    "plan_slot": 41,
+    "name": "Milk Jug Whole",
+    "side": "front",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_milk_jug_whole.glb",
+    "price": 118
+  },
+  {
+    "plan_slot": 42,
+    "name": "Almond Milk Jug",
+    "side": "front",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_almond_milk_jug.glb",
+    "price": 154
+  },
+  {
+    "plan_slot": 43,
+    "name": "Fresh Milk Glass",
+    "side": "front",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pp_fresh_milk_glass.glb",
+    "price": 190
+  },
+  {
+    "plan_slot": 44,
+    "name": "Artisan Baby Bottle",
+    "side": "front",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/bt_baby_bottle.glb",
+    "price": 240
+  },
+  {
+    "plan_slot": 45,
+    "name": "Artisan Bottle",
+    "side": "front",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/bt_bottle.glb",
+    "price": 234
+  },
+  {
+    "plan_slot": 46,
+    "name": "Artisan Champagne Bottle",
+    "side": "front",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/bt_champagne_bottle.glb",
+    "price": 333
+  },
+  {
+    "plan_slot": 47,
+    "name": "Artisan Old Bottle",
+    "side": "front",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/bt_old_bottle.glb",
+    "price": 320
+  },
+  {
+    "plan_slot": 48,
+    "name": "Cafe Coffee Bean",
+    "side": "front",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ch_coffee_bean.glb",
+    "price": 335
+  },
+  {
+    "plan_slot": 49,
+    "name": "Cafe Cup Tea",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ch_cup_tea.glb",
+    "price": 336
+  },
+  {
+    "plan_slot": 50,
+    "name": "Cafe Frappe",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ch_frappe.glb",
+    "price": 358
+  },
+  {
+    "plan_slot": 51,
+    "name": "Cafe Mug",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ch_mug.glb",
+    "price": 366
+  },
+  {
+    "plan_slot": 52,
+    "name": "Cafe Creamer",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ch_time_hotel_5_18_creamer.glb",
+    "price": 159
+  },
+  {
+    "plan_slot": 53,
+    "name": "Cafe Water Bottle",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ch_water_bottle.glb",
+    "price": 97
+  },
+  {
+    "plan_slot": 54,
+    "name": "Bar Beer Mug",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_beer_mug.glb",
+    "price": 91
+  },
+  {
+    "plan_slot": 55,
+    "name": "Bar Champagne Flute",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_champagne_flute.glb",
+    "price": 169
+  },
+  {
+    "plan_slot": 56,
+    "name": "Bar Cocktail Glass",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_cocktail_glass.glb",
+    "price": 191
+  },
+  {
+    "plan_slot": 57,
+    "name": "Bar Cognac Glass",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_cognac_glass.glb",
+    "price": 206
+  },
+  {
+    "plan_slot": 58,
+    "name": "Bar Footed Pilsner",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_footed_pilsner.glb",
+    "price": 249
+  },
+  {
+    "plan_slot": 59,
+    "name": "Bar Glass",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_glass.glb",
+    "price": 215
+  },
+  {
+    "plan_slot": 60,
+    "name": "Bar Goblet",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_goblet.glb",
+    "price": 251
+  },
+  {
+    "plan_slot": 61,
+    "name": "Bar Hurricane Glass",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_hurricane_glass.glb",
+    "price": 343
+  },
+  {
+    "plan_slot": 62,
+    "name": "Bar Irish Coffee Glass",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_irish_coffee_glass.glb",
+    "price": 393
+  },
+  {
+    "plan_slot": 63,
+    "name": "Bar Margarita Glass",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_margarita_glass.glb",
+    "price": 401
+  },
+  {
+    "plan_slot": 64,
+    "name": "Bar Mug",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_mug_54cozns04l.glb",
+    "price": 346
+  },
+  {
+    "plan_slot": 65,
+    "name": "Bar Mug Drink",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_mug.glb",
+    "price": 417
+  },
+  {
+    "plan_slot": 66,
+    "name": "Bar Shot Glass",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_shot_glass.glb",
+    "price": 63
+  },
+  {
+    "plan_slot": 67,
+    "name": "Bar Teacup",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_teacup.glb",
+    "price": 64
+  },
+  {
+    "plan_slot": 68,
+    "name": "Bar Vodka Glass",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_vodka_glass.glb",
+    "price": 128
+  },
+  {
+    "plan_slot": 69,
+    "name": "Bar Weizen Glass",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_weizen_glass.glb",
+    "price": 164
+  },
+  {
+    "plan_slot": 70,
+    "name": "Bar Wine Glass",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ca_wine_glass.glb",
+    "price": 179
+  },
+  {
+    "plan_slot": 71,
+    "name": "Fresh Can Open",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_can_open.glb",
+    "price": 208
+  },
+  {
+    "plan_slot": 72,
+    "name": "Fresh Can Small",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_can_small.glb",
+    "price": 244
+  },
+  {
+    "plan_slot": 73,
+    "name": "Fresh Can",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_can.glb",
+    "price": 231
+  },
+  {
+    "plan_slot": 74,
+    "name": "Fresh Carton Small",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_carton_small.glb",
+    "price": 323
+  },
+  {
+    "plan_slot": 75,
+    "name": "Fresh Carton",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_carton.glb",
+    "price": 310
+  },
+  {
+    "plan_slot": 76,
+    "name": "Fresh Cocktail",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_cocktail.glb",
+    "price": 353
+  },
+  {
+    "plan_slot": 77,
+    "name": "Fresh Cup Tea",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_cup_tea_m2svc8jbmi.glb",
+    "price": 375
+  },
+  {
+    "plan_slot": 78,
+    "name": "Fresh Glass Wine",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_glass_wine.glb",
+    "price": 35
+  },
+  {
+    "plan_slot": 79,
+    "name": "Fresh Mug",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_mug.glb",
+    "price": 405
+  },
+  {
+    "plan_slot": 80,
+    "name": "Fresh Soda Can",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_soda_can.glb",
+    "price": 79
+  },
+  {
+    "plan_slot": 81,
+    "name": "Fresh Soda Glass",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_soda_glass.glb",
+    "price": 122
+  },
+  {
+    "plan_slot": 82,
+    "name": "Fresh Soda",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_soda.glb",
+    "price": 109
+  },
+  {
+    "plan_slot": 83,
+    "name": "Fresh Wine Red",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kf_wine_red.glb",
+    "price": 166
+  },
+  {
+    "plan_slot": 84,
+    "name": "Classic Bottle",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/uf_bottle_pc8dm9ja4v.glb",
+    "price": 195
+  },
+  {
+    "plan_slot": 85,
+    "name": "Classic Bottle Drink",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/uf_bottle.glb",
+    "price": 266
+  },
+  {
+    "plan_slot": 86,
+    "name": "Classic Soda",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/uf_soda.glb",
+    "price": 239
+  },
+  {
+    "plan_slot": 87,
+    "name": "Urban Bottle",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/uc_bottle_su28ptta34.glb",
+    "price": 268
+  },
+  {
+    "plan_slot": 88,
+    "name": "Trail Can Red",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/sv_can_red.glb",
+    "price": 304
+  },
+  {
+    "plan_slot": 89,
+    "name": "Trail Can",
+    "side": "back",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/sv_can.glb",
+    "price": 305
+  },
+  {
+    "plan_slot": 90,
+    "name": "Trail Water Bottle",
+    "side": "back",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/sv_water_bottle.glb",
+    "price": 397
+  },
+  {
+    "plan_slot": 91,
+    "name": "Home Blue Mug",
+    "side": "back",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ck_blue_mug.glb",
+    "price": 391
+  },
+  {
+    "plan_slot": 92,
+    "name": "Home Mug Yellow",
+    "side": "back",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ck_mug_yellow.glb",
+    "price": 44
+  },
+  {
+    "plan_slot": 93,
+    "name": "Home Red Mug",
+    "side": "back",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/ck_red_mug.glb",
+    "price": 52
+  },
+  {
+    "plan_slot": 94,
+    "name": "Reserve Prop Bottle",
+    "side": "back",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pr_prop_bottle_urzqb8lopz.glb",
+    "price": 130
+  },
+  {
+    "plan_slot": 95,
+    "name": "Reserve Prop Bottle Drink",
+    "side": "back",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/pr_prop_bottle.glb",
+    "price": 201
+  },
+  {
+    "plan_slot": 96,
+    "name": "Select Can Open",
+    "side": "back",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_c_beverages/kk_can_open.glb",
+    "price": 160
+  }
+]

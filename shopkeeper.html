@@ -1,0 +1,4648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>StorePilot • Shopkeeper Operations &amp; 3D Restock Portal</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./assets/css/storepilot.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --sk-bg: #0f172a;
+      --sk-bg-deep: #020617;
+      --sk-panel: rgba(15, 23, 42, 0.92);
+      --sk-surface: rgba(30, 41, 59, 0.85);
+      --sk-surface-soft: rgba(30, 41, 59, 0.55);
+      --sk-border: rgba(71, 85, 105, 0.6);
+      --sk-teal: #14b8a6;
+      --sk-teal-bright: #5eead4;
+      --sk-red: #ef4444;
+      --sk-amber: #f59e0b;
+      --sk-green: #22c55e;
+      --sk-sky: #38bdf8;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at top left, #132238 0%, #0f172a 48%, #020617 100%);
+      color: #f8fafc;
+    }
+
+    .sk-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+    }
+
+    /* Persistent Header */
+    .sk-header {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.25);
+      backdrop-filter: blur(12px);
+      z-index: 30;
+    }
+
+    .sk-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sk-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sk-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(94, 234, 212, 0.42);
+      color: var(--sk-teal-bright);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sk-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--sk-border);
+    }
+
+    .sk-sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sk-green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+      flex-shrink: 0;
+    }
+
+    .sk-sync-pill.is-warn .sk-sync-dot {
+      background: var(--sk-amber);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+    }
+
+    .sk-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sk-tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .sk-tab-btn:hover {
+      border-color: var(--sk-teal);
+      color: #ffffff;
+    }
+
+    .sk-tab-btn.active {
+      background: #0d9488;
+      border-color: var(--sk-teal-bright);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.25);
+    }
+
+    .sk-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sk-kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sk-kpi-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sk-kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(71, 85, 105, 0.55);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .sk-kpi-pill strong {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sk-kpi-pill.is-red {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(127, 29, 29, 0.28);
+    }
+
+    .sk-kpi-pill.is-red strong {
+      color: #fca5a5;
+    }
+
+    .sk-kpi-pill.is-amber {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(120, 53, 15, 0.28);
+    }
+
+    .sk-kpi-pill.is-amber strong {
+      color: #fde68a;
+    }
+
+    .sk-kpi-pill.is-teal {
+      border-color: rgba(20, 184, 166, 0.5);
+      background: rgba(13, 148, 136, 0.18);
+    }
+
+    .sk-kpi-pill.is-teal strong {
+      color: var(--sk-teal-bright);
+    }
+
+    /* Main Content Shell */
+    .sk-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      padding: 12px 16px;
+    }
+
+    .sk-view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .sk-view.active {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sk-view-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      gap: 12px;
+    }
+
+    .sk-view-scroll > .sk-card {
+      flex: 0 0 auto;
+    }
+
+    .sk-card {
+      background: var(--sk-panel);
+      border: 1px solid var(--sk-border);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sk-card-head {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.75);
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .sk-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sk-teal-bright);
+      letter-spacing: 0.01em;
+    }
+
+    .sk-card-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* View 1: 3-Column Operations Grid */
+    .sk-restock-grid {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.35fr) minmax(320px, 1fr) minmax(295px, 0.9fr);
+      gap: 12px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .sk-twin-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 260px;
+      background: radial-gradient(circle at center, #16233b 0%, #09101f 100%);
+      overflow: hidden;
+    }
+
+    .sk-twin-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .sk-twin-pad {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: repeat(3, 28px);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(71, 85, 105, 0.72);
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+      user-select: none;
+    }
+
+    .sk-twin-pad-btn {
+      width: 28px;
+      height: 26px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid rgba(71, 85, 105, 0.8);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .sk-twin-pad-btn:hover,
+    .sk-twin-pad-btn:focus-visible {
+      border-color: var(--sk-teal-bright);
+      background: rgba(13, 148, 136, 0.35);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .sk-twin-pad-btn:active,
+    .sk-twin-pad-btn.is-active {
+      background: #0d9488;
+      border-color: var(--sk-teal-bright);
+      color: #ffffff;
+    }
+
+    .sk-twin-tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: rgba(2, 6, 23, 0.94);
+      border: 1px solid var(--sk-teal-bright);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.65);
+      font-size: 11px;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      z-index: 8;
+    }
+
+    .sk-twin-overlay-bottom {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .sk-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(71, 85, 105, 0.65);
+      font-size: 11px;
+      color: #cbd5e1;
+      backdrop-filter: blur(6px);
+    }
+
+    .sk-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Queue panel */
+    .sk-queue-controls {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .sk-row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sk-input,
+    .sk-select {
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .sk-input:focus,
+    .sk-select:focus {
+      border-color: var(--sk-teal-bright);
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+    }
+
+    .sk-queue-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      outline: none;
+    }
+
+    .sk-queue-list:focus-visible {
+      box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.45);
+    }
+
+    .sk-recently-strip {
+      flex: 0 0 auto;
+      border-top: 1px solid rgba(51, 65, 85, 0.78);
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .sk-recently-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .sk-recently-toggle:hover {
+      color: var(--sk-teal-bright);
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    .sk-recently-body {
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 0 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sk-recently-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .sk-recently-row:hover {
+      border-color: var(--sk-teal);
+      background: rgba(30, 41, 59, 0.92);
+    }
+
+    .sk-queue-item {
+      padding: 10px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(71, 85, 105, 0.55);
+      background: rgba(30, 41, 59, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .sk-queue-item:hover {
+      border-color: var(--sk-teal);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .sk-queue-item.is-selected {
+      border-color: var(--sk-teal-bright);
+      background: rgba(13, 148, 136, 0.18);
+      box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.28);
+    }
+
+    .sk-queue-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sk-queue-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .sk-queue-meta {
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sk-queue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .btn-xs {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    .btn-teal-soft {
+      border-color: rgba(45, 212, 191, 0.55);
+      color: #99f6e4;
+      background: rgba(13, 148, 136, 0.22);
+    }
+
+    .btn-teal-soft:hover:not(:disabled) {
+      background: #0d9488;
+      color: #ffffff;
+    }
+
+    /* Badges */
+    .sk-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .sk-badge-out {
+      background: rgba(127, 29, 29, 0.78);
+      border: 1px solid rgba(248, 113, 113, 0.7);
+      color: #fecaca;
+    }
+
+    .sk-badge-low {
+      background: rgba(120, 53, 15, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      color: #fde68a;
+    }
+
+    .sk-badge-in {
+      background: rgba(6, 78, 59, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      color: #a7f3d0;
+    }
+
+    .sk-badge-score {
+      background: rgba(12, 74, 110, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+    }
+
+    /* Inspector */
+    .sk-inspector-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 12px;
+    }
+
+    .sk-inspector-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      border: 1px solid rgba(71, 85, 105, 0.65);
+      background: radial-gradient(circle at 50% 42%, #1e293b 0%, #09101f 100%);
+      overflow: hidden;
+    }
+
+    .sk-inspector-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    .sk-inspector-canvas-wrap canvas:active {
+      cursor: grabbing;
+    }
+
+    .sk-insp-spin-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+    }
+
+    .sk-inspector-model-status {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      font-size: 10px;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    .sk-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .sk-meta-box {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+    }
+
+    .sk-meta-label {
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sk-meta-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    /* Tables & Views 2, 3, 4 */
+    .sk-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .sk-stat-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--sk-panel);
+      border: 1px solid var(--sk-border);
+    }
+
+    .sk-stat-label {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .sk-stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sk-stat-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .sk-table-wrap {
+      flex: 1 1 auto;
+      min-height: 460px;
+      max-height: 68vh;
+      overflow: auto;
+    }
+
+    table.sk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.sk-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #334155;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    table.sk-table th.is-sortable {
+      cursor: pointer;
+    }
+
+    table.sk-table th.is-sortable:hover {
+      color: var(--sk-teal-bright);
+    }
+
+    table.sk-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      color: #e2e8f0;
+      vertical-align: middle;
+    }
+
+    table.sk-table tr:hover td {
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    /* Heatmap View */
+    .sk-heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(300px, 1fr));
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .sk-hm-canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 39 / 31;
+      max-height: 360px;
+      background: #071121;
+      border-radius: 8px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      overflow: hidden;
+    }
+
+    .sk-hm-canvas-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sk-hm-tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: rgba(2, 6, 23, 0.92);
+      border: 1px solid var(--sk-teal);
+      font-size: 11px;
+      color: #f8fafc;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .sk-hm-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    #hmAisleBreakdown,
+    #hmRecommendations {
+      max-height: 420px;
+    }
+
+    .sk-hm-selectable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sk-hm-selectable:hover,
+    .sk-hm-selectable:focus-visible {
+      border-color: var(--sk-teal);
+      background: rgba(30, 41, 59, 0.88);
+      outline: none;
+    }
+
+    .sk-hm-selectable.is-selected {
+      border-color: var(--sk-teal-bright);
+      background: rgba(13, 148, 136, 0.22);
+      box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.38);
+    }
+
+    .sk-prog-track {
+      width: 100%;
+      max-width: 74px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.78);
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .sk-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Reports View */
+    .sk-report-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .sk-mini-list {
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .sk-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.58);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      font-size: 11.5px;
+    }
+
+    .sk-empty-state {
+      padding: 28px 18px;
+      text-align: center;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sk-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: none;
+      padding: 8px 16px;
+      border-radius: 9px;
+      background: rgba(13, 148, 136, 0.96);
+      border: 1px solid rgba(94, 234, 212, 0.55);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.6);
+      pointer-events: none;
+    }
+
+    @media (max-width: 1220px) {
+      .sk-restock-grid {
+        grid-template-columns: minmax(320px, 1.15fr) minmax(300px, 1fr);
+        grid-template-rows: minmax(300px, 1fr) auto;
+        overflow-y: auto;
+      }
+
+      .sk-inspector-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .sk-restock-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 340px auto auto;
+        overflow-y: auto;
+      }
+
+      .sk-heatmap-grid,
+      .sk-hm-bottom-grid,
+      .sk-report-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loadingOverlay" role="status" aria-live="polite" aria-label="Loading Shopkeeper Portal">
+    <div class="loading-card">
+      <div class="loading-brand">StorePilot • Shopkeeper</div>
+      <div class="loading-sub">3D Store Twin &amp; Operations Portal</div>
+      <div id="loadingStageText" class="loading-stage">Initializing 3D store twin...</div>
+      <div class="loading-bar-track">
+        <div id="loadingProgressBar" class="loading-bar-fill"></div>
+      </div>
+      <div id="loadingProgressText" class="loading-meta">Preparing assets...</div>
+      <div id="loadingErrorActions" class="loading-error-actions">
+        <div id="loadingErrorMsg" class="loading-error-msg">Unable to load store assets.</div>
+        <button class="btn active" id="loadingRetryBtn" type="button">Retry Load</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sk-shell">
+    <header class="sk-header">
+      <div class="sk-header-top">
+        <div class="sk-brand-group">
+          <div class="sk-brand-badge">StorePilot • Shopkeeper Operations</div>
+          <div id="syncStatusPill" class="sk-sync-pill" title="Live cross-tab sync via BroadcastChannel + localStorage">
+            <span class="sk-sync-dot"></span>
+            <span id="syncStatusText">BroadcastChannel + localStorage • Ready</span>
+          </div>
+          <a class="btn btn-xs" href="./index.html" target="_blank" rel="noopener">Open Customer Store ↗</a>
+        </div>
+
+        <nav class="sk-nav-tabs" role="tablist" aria-label="Operations Views">
+          <button class="sk-tab-btn active" type="button" role="tab" aria-selected="true" data-tab="restock">3D Restock Queue</button>
+          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="dropoff">Drop-Off Tracking</button>
+          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="heatmap">Aisle Heatmaps</button>
+          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="reports">Daily &amp; Monthly Reports</button>
+        </nav>
+
+        <div class="sk-header-actions">
+          <button class="btn btn-teal-soft" id="btnRestockAllOos" type="button">Restock All Out-of-Stock</button>
+        </div>
+      </div>
+
+      <div class="sk-kpi-strip">
+        <div class="sk-kpi-pills">
+          <div class="sk-kpi-pill is-red">Out-of-Stock: <strong id="kpiOutOfStock">0</strong></div>
+          <div class="sk-kpi-pill is-amber">Low-Stock: <strong id="kpiLowStock">0</strong></div>
+          <div class="sk-kpi-pill is-teal">Total SKUs: <strong id="kpiTotalSkus">752</strong></div>
+          <div class="sk-kpi-pill">Avg Drop-Off %: <strong id="kpiAvgDropOff">0.0%</strong></div>
+          <div class="sk-kpi-pill">Live Shoppers/NPCs: <strong id="kpiLiveShoppers">0</strong></div>
+        </div>
+        <div id="headerMetaStatus" style="font-size:11px;color:#94a3b8;">Loading store catalog...</div>
+      </div>
+    </header>
+
+    <main class="sk-main">
+      <!-- VIEW 1: 3D Restock Queue + 3D Store Twin + .glb Inspector -->
+      <section id="view-restock" class="sk-view active" role="tabpanel">
+        <div class="sk-restock-grid">
+          <!-- Column 1: 3D Store Twin -->
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div>
+                <div class="sk-card-title">3D Store Digital Twin</div>
+                <div class="sk-card-sub" id="twinSubtitle">Exact shelf-surface alert pins • Click any pin to focus &amp; inspect</div>
+              </div>
+              <div class="sk-row-flex">
+                <button class="btn btn-xs active" id="floorAllBtn" type="button" data-floor-filter="all">All Floors</button>
+                <button class="btn btn-xs" id="floor1Btn" type="button" data-floor-filter="1">Floor 1</button>
+                <button class="btn btn-xs" id="floor2Btn" type="button" data-floor-filter="2">Floor 2</button>
+                <button class="btn btn-xs" id="resetTwinViewBtn" type="button">Reset View</button>
+              </div>
+            </div>
+            <div class="sk-twin-wrap" id="twinCanvasWrap">
+              <canvas id="twinCanvas"></canvas>
+              <div class="sk-twin-pad" role="group" aria-label="Pan 3D store twin">
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="up" aria-label="Pan up (Y+)" title="Pan up (Y+)">Y+</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="forward" aria-label="Pan forward (W / Up)" title="Pan forward (W / ArrowUp)">▲</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="down" aria-label="Pan down (Y-)" title="Pan down (Y-)">Y-</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="left" aria-label="Pan left (A / Left)" title="Pan left (A / ArrowLeft)">◀</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="back" aria-label="Pan backward (S / Down)" title="Pan backward (S / ArrowDown)">▼</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="right" aria-label="Pan right (D / Right)" title="Pan right (D / ArrowRight)">▶</button>
+              </div>
+              <div id="twinPinTooltip" class="sk-twin-tooltip" role="tooltip"></div>
+              <div class="sk-twin-overlay-bottom">
+                <div class="sk-legend">
+                  <span><span class="sk-dot" style="background:#ef4444;box-shadow:0 0 8px #ef4444;"></span>Out-of-Stock</span>
+                  <span><span class="sk-dot" style="background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></span>Low-Stock (≤2)</span>
+                  <span><span class="sk-dot" style="background:#5eead4;box-shadow:0 0 8px #5eead4;"></span>Selected</span>
+                </div>
+                <div class="sk-legend" id="twinPinSummary">0 active pins</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Prioritized Restock Queue & Catalog -->
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div>
+                <div class="sk-card-title">Prioritized Restock Queue</div>
+                <div class="sk-card-sub" id="queueSubtitle">Ranked by Demand &amp; Traffic Priority Score</div>
+              </div>
+              <div class="sk-row-flex" role="group" aria-label="Queue display mode">
+                <button class="btn btn-xs active" id="modeAlertsBtn" type="button" data-queue-mode="alerts">Alerts Only</button>
+                <button class="btn btn-xs" id="modeCatalogBtn" type="button" data-queue-mode="catalog">All Catalog (752)</button>
+              </div>
+            </div>
+            <div class="sk-queue-controls">
+              <div class="sk-row-flex">
+                <input id="queueSearchInput" class="sk-input" type="search" placeholder="Search SKU, product, rack, category..." style="flex:1;min-width:140px;" />
+                <select id="queueFloorSelect" class="sk-select" aria-label="Filter by floor">
+                  <option value="all">All Floors</option>
+                  <option value="1">Floor 1</option>
+                  <option value="2">Floor 2</option>
+                </select>
+                <select id="queueRackSelect" class="sk-select" aria-label="Filter by rack">
+                  <option value="all">All Racks</option>
+                  <option value="Rack A">Rack A</option>
+                  <option value="Rack B">Rack B</option>
+                  <option value="Rack C">Rack C</option>
+                  <option value="Rack D">Rack D</option>
+                </select>
+                <select id="queueSeveritySelect" class="sk-select" aria-label="Filter by severity">
+                  <option value="all">All Severities</option>
+                  <option value="out_of_stock">Out of Stock</option>
+                  <option value="low_stock">Low Stock (1–2)</option>
+                </select>
+                <button class="btn btn-xs" id="queueChimeToggleBtn" type="button" aria-pressed="false" title="Play chime on new live out-of-stock alerts">Chime: Off</button>
+              </div>
+            </div>
+            <div id="queueListEl" class="sk-queue-list" tabindex="0"></div>
+            <div class="sk-recently-strip" id="recentlyRestockedStrip">
+              <button class="sk-recently-toggle" id="recentlyRestockedToggleBtn" type="button" aria-expanded="false" aria-controls="recentlyRestockedBody">
+                <span id="recentlyRestockedLabel">Recently Restocked (0)</span>
+                <span id="recentlyRestockedChevron" aria-hidden="true">▸</span>
+              </button>
+              <div id="recentlyRestockedBody" class="sk-recently-body" hidden></div>
+            </div>
+          </div>
+
+          <!-- Column 3: 3D Product .glb Inspector -->
+          <div class="sk-card sk-inspector-card">
+            <div class="sk-card-head">
+              <div>
+                <div class="sk-card-title">3D Product .glb Inspector</div>
+                <div class="sk-card-sub" id="inspectorSkuKey">—</div>
+              </div>
+              <span id="inspectorStockBadge" class="sk-badge sk-badge-in">In Stock</span>
+            </div>
+            <div class="sk-inspector-body">
+              <div class="sk-inspector-canvas-wrap" id="inspectorCanvasWrap">
+                <canvas id="inspectorCanvas"></canvas>
+                <button id="inspSpinToggleBtn" class="btn btn-xs sk-insp-spin-btn" type="button" aria-pressed="false" title="Pause or resume turntable spin">Pause Spin</button>
+                <div id="inspectorModelStatus" class="sk-inspector-model-status">Loading model...</div>
+              </div>
+
+              <div>
+                <div id="inspectorName" style="font-size:15px;font-weight:800;color:#ffffff;line-height:1.25;">Select a product</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+                  <span id="inspectorCategory" style="font-size:11.5px;color:#5eead4;font-weight:600;">—</span>
+                  <span id="inspectorPrice" style="font-size:15px;font-weight:800;color:#fde68a;">₹0</span>
+                </div>
+              </div>
+
+              <div class="sk-meta-grid">
+                <div class="sk-meta-box" style="grid-column: 1 / -1;">
+                  <div class="sk-meta-label">Exact Shelf Location</div>
+                  <div id="inspectorLocation" class="sk-meta-val">—</div>
+                </div>
+                <div class="sk-meta-box" style="grid-column: 1 / -1;">
+                  <div class="sk-meta-label">World Coordinates (X, Y, Z)</div>
+                  <div id="inspectorCoords" class="sk-meta-val" style="font-family:ui-monospace,Consolas,monospace;font-size:11.5px;">—</div>
+                </div>
+                <div class="sk-meta-box">
+                  <div class="sk-meta-label">3D Routed / Picked</div>
+                  <div id="inspectorRoutedPicked" class="sk-meta-val">0 / 0</div>
+                </div>
+                <div class="sk-meta-box">
+                  <div class="sk-meta-label">Checked Out / Stockouts</div>
+                  <div id="inspectorCheckoutStockout" class="sk-meta-val">0 / 0</div>
+                </div>
+              </div>
+
+              <div style="padding:10px;border-radius:9px;background:rgba(30,41,59,0.58);border:1px solid rgba(71,85,105,0.65);display:flex;flex-direction:column;gap:8px;">
+                <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Instant Restock &amp; Stock Actions</div>
+                <div class="sk-row-flex">
+                  <button class="btn btn-xs active" id="inspAdd6Btn" type="button">+6</button>
+                  <button class="btn btn-xs active" id="inspAdd10Btn" type="button">+10</button>
+                  <button class="btn btn-xs btn-teal-soft" id="inspFocusBtn" type="button">Focus in 3D</button>
+                  <button class="btn btn-xs btn-danger" id="inspSetZeroBtn" type="button" title="Simulate shelf stockout">Set 0</button>
+                </div>
+                <div class="sk-row-flex">
+                  <input id="inspCustomQtyInput" class="sk-input" type="number" min="0" max="999" value="6" style="width:76px;" aria-label="Custom stock quantity" />
+                  <select id="inspCustomModeSelect" class="sk-select" aria-label="Stock apply mode">
+                    <option value="add">Add (+qty)</option>
+                    <option value="set">Set Exact (=qty)</option>
+                  </select>
+                  <button class="btn btn-xs btn-teal-soft" id="inspCustomApplyBtn" type="button">Apply</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Drop-Off Tracking -->
+      <section id="view-dropoff" class="sk-view sk-view-scroll" role="tabpanel">
+        <div class="sk-summary-grid" id="dropoffSummaryGrid">
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Total 3D Routed</div>
+            <div class="sk-stat-value" id="doTotalRouted">0</div>
+            <div class="sk-stat-sub">Checklist &amp; route additions</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Picked / Scanned</div>
+            <div class="sk-stat-value" id="doTotalPicked" style="color:#5eead4;">0</div>
+            <div class="sk-stat-sub">Added to customer cart</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Checked Out</div>
+            <div class="sk-stat-value" id="doTotalCheckedOut" style="color:#86efac;">0</div>
+            <div class="sk-stat-sub">Completed purchases</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Overall Drop-Off Rate %</div>
+            <div class="sk-stat-value" id="doOverallRate" style="color:#fde68a;">0.0%</div>
+            <div class="sk-stat-sub">Routed but not picked</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Highest Drop-Off SKU</div>
+            <div class="sk-stat-value" id="doHighestSku" style="font-size:14px;color:#fca5a5;">—</div>
+            <div class="sk-stat-sub" id="doHighestSub">No drop-off events yet</div>
+          </div>
+        </div>
+
+        <div class="sk-card">
+          <div class="sk-card-head">
+            <div>
+              <div class="sk-card-title">SKU Funnel &amp; Drop-Off Tracking</div>
+              <div class="sk-card-sub">Live <code>sp_sku_telemetry_v1</code> joined with 752-SKU catalog</div>
+            </div>
+            <div class="sk-row-flex">
+              <input id="dropoffSearchInput" class="sk-input" type="search" placeholder="Filter SKU, product, category..." />
+              <select id="dropoffFloorSelect" class="sk-select" aria-label="Drop-off floor filter">
+                <option value="all">All Floors</option>
+                <option value="1">Floor 1</option>
+                <option value="2">Floor 2</option>
+              </select>
+              <select id="dropoffSortSelect" class="sk-select" aria-label="Sort drop-off table">
+                <option value="dropoff">Sort: Drop-Off %</option>
+                <option value="routed">Sort: Routed in 3D</option>
+                <option value="picked">Sort: Picked / Scanned</option>
+                <option value="checkedOut">Sort: Checked Out</option>
+                <option value="stockouts">Sort: Stockout Hits</option>
+              </select>
+            </div>
+          </div>
+          <div id="dropoffContentWrap" class="sk-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Aisle Heatmaps -->
+      <section id="view-heatmap" class="sk-view sk-view-scroll" role="tabpanel">
+        <div class="sk-card" style="flex:0 0 auto;">
+          <div class="sk-card-head">
+            <div>
+              <div class="sk-card-title">Floor 1 &amp; Floor 2 Aisle Congestion Heatmaps</div>
+              <div class="sk-card-sub" id="hmStatusSub">Grid 39×31 • World bounds [-3.95, 3.70] × [-3.35, 2.75]</div>
+            </div>
+            <div class="sk-row-flex">
+              <div class="sk-row-flex" role="group" aria-label="Heatmap source mode">
+                <button class="btn btn-xs active" id="hmModeLiveBtn" type="button" data-hm-source="live">Live (sp_aisle_heatmap_v1)</button>
+                <button class="btn btn-xs" id="hmModeSimBtn" type="button" data-hm-source="sim">Simulated Peak</button>
+              </div>
+              <div class="sk-row-flex" id="hmSubModeWrap" role="group" aria-label="Live snapshot type">
+                <button class="btn btn-xs active" id="hmSubCumulativeBtn" type="button" data-hm-layer="floors">Cumulative</button>
+                <button class="btn btn-xs" id="hmSubInstantBtn" type="button" data-hm-layer="instantFloors">Instant</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-heatmap-grid">
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div class="sk-card-title">Floor 1 • Fresh Produce, Bakery, Beverages &amp; Snacks</div>
+              <span class="sk-card-sub" id="hmF1Meta">Peak: 0.00</span>
+            </div>
+            <div style="padding:10px;">
+              <div class="sk-hm-canvas-box" id="hmF1Box">
+                <canvas id="hmCanvas1"></canvas>
+                <div id="hmTooltip1" class="sk-hm-tooltip"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div class="sk-card-title">Floor 2 • Dry Groceries, Packaged, Cookware &amp; Household</div>
+              <span class="sk-card-sub" id="hmF2Meta">Peak: 0.00</span>
+            </div>
+            <div style="padding:10px;">
+              <div class="sk-hm-canvas-box" id="hmF2Box">
+                <canvas id="hmCanvas2"></canvas>
+                <div id="hmTooltip2" class="sk-hm-tooltip"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-hm-bottom-grid">
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div class="sk-card-title">Aisle &amp; Zone Congestion Breakdown</div>
+              <span class="sk-card-sub">Mean &amp; peak cell intensity</span>
+            </div>
+            <div id="hmAisleBreakdown" class="sk-mini-list"></div>
+          </div>
+
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div class="sk-card-title">Layout Tuning Recommendations</div>
+              <span class="sk-card-sub">Automated bottleneck &amp; shelf-balancing guidance</span>
+            </div>
+            <div id="hmRecommendations" class="sk-mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Daily & Monthly Product Reports -->
+      <section id="view-reports" class="sk-view sk-view-scroll" role="tabpanel">
+        <div class="sk-card" style="flex:0 0 auto;">
+          <div class="sk-card-head">
+            <div>
+              <div class="sk-card-title">Daily &amp; Monthly Product Performance Reports</div>
+              <div class="sk-card-sub">Combines deterministic SKU baseline history with live <code>sp_sku_telemetry_v1</code></div>
+            </div>
+            <div class="sk-row-flex">
+              <div class="sk-row-flex" role="group" aria-label="Report period">
+                <button class="btn btn-xs active" id="repDailyBtn" type="button" data-rep-period="daily">Daily Report</button>
+                <button class="btn btn-xs" id="repMonthlyBtn" type="button" data-rep-period="monthly">Monthly Report</button>
+              </div>
+              <button class="btn btn-xs btn-teal-soft" id="exportDailyCsvBtn" type="button">Export Daily CSV</button>
+              <button class="btn btn-xs btn-teal-soft" id="exportMonthlyCsvBtn" type="button">Export Monthly CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-summary-grid">
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Period Revenue</div>
+            <div class="sk-stat-value" id="repRevenue" style="color:#86efac;">₹0</div>
+            <div class="sk-stat-sub" id="repPeriodLabel">Daily window</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Est. Lost Revenue (Stockouts)</div>
+            <div class="sk-stat-value" id="repLostRevenue" style="color:#fca5a5;">₹0</div>
+            <div class="sk-stat-sub">Stockout hits × price</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Best-Selling SKUs</div>
+            <div class="sk-stat-value" id="repBestCount" style="color:#5eead4;">0</div>
+            <div class="sk-stat-sub">Top performers</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Stockout-Starved SKUs</div>
+            <div class="sk-stat-value" id="repStarvedCount" style="color:#f87171;">0</div>
+            <div class="sk-stat-sub">High demand • urgent restock</div>
+          </div>
+          <div class="sk-stat-card">
+            <div class="sk-stat-label">Slow-Moving Items</div>
+            <div class="sk-stat-value" id="repSlowCount" style="color:#fde68a;">0</div>
+            <div class="sk-stat-sub">Overstocked • low velocity</div>
+          </div>
+        </div>
+
+        <div class="sk-report-highlights">
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div class="sk-card-title" style="color:#5eead4;">Best-Selling SKUs</div>
+              <span class="sk-card-sub">Top by Checked Out</span>
+            </div>
+            <div id="repBestList" class="sk-mini-list"></div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div class="sk-card-title" style="color:#fca5a5;">Stockout-Starved SKUs</div>
+              <span class="sk-card-sub">Lost demand</span>
+            </div>
+            <div id="repStarvedList" class="sk-mini-list"></div>
+          </div>
+          <div class="sk-card">
+            <div class="sk-card-head">
+              <div class="sk-card-title" style="color:#fde68a;">Slow-Moving Items</div>
+              <span class="sk-card-sub">Stock ≥ 3 &amp; low sales</span>
+            </div>
+            <div id="repSlowList" class="sk-mini-list"></div>
+          </div>
+        </div>
+
+        <div class="sk-card">
+          <div class="sk-card-head">
+            <div>
+              <div class="sk-card-title">Full SKU Performance Ledger</div>
+              <div class="sk-card-sub" id="repTableCount">752 SKUs</div>
+            </div>
+            <div class="sk-row-flex">
+              <input id="repSearchInput" class="sk-input" type="search" placeholder="Search SKU, name, category..." />
+              <select id="repClassSelect" class="sk-select" aria-label="Filter by classification">
+                <option value="all">All Classifications</option>
+                <option value="best_selling">Best-Selling</option>
+                <option value="stockout_starved">Stockout-Starved</option>
+                <option value="slow_moving">Slow-Moving</option>
+                <option value="steady">Steady</option>
+              </select>
+              <select id="repFloorSelect" class="sk-select" aria-label="Filter report by floor">
+                <option value="all">All Floors</option>
+                <option value="1">Floor 1</option>
+                <option value="2">Floor 2</option>
+              </select>
+            </div>
+          </div>
+          <div id="repTableWrap" class="sk-table-wrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="skToast" class="sk-toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+
+    THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+    THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
+    THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+    // -------------------------------------------------------------------------
+    // Constants & Shared Contracts (matches index.html & SPEC.md)
+    // -------------------------------------------------------------------------
+    const PRODUCT_STOCK_KEY = 'sp_product_stock_v1';
+    const RESTOCK_ALERTS_KEY = 'sp_restock_alerts_v1';
+    const SKU_TELEMETRY_KEY = 'sp_sku_telemetry_v1';
+    const AISLE_HEATMAP_KEY = 'sp_aisle_heatmap_v1';
+    const SYNC_CHANNEL_NAME = 'storepilot_stock_sync_v1';
+    const TAB_ID = `shop_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+
+    const F2_FLOOR_LIFT = 0.08;
+    const NAV_COLS = 39;
+    const NAV_ROWS = 31;
+    const NAV_CELL_COUNT = NAV_COLS * NAV_ROWS; // 1209
+    const NAV_MIN_X = -3.95;
+    const NAV_MAX_X = 3.70;
+    const NAV_MIN_Z = -3.35;
+    const NAV_MAX_Z = 2.75;
+    const NAV_GRID_RES = 0.20;
+
+    const RACK_DEFS = [
+      { rackPrefix: 'Floor1_RackA', layoutUrl: './data/rack_a_layout.json', floor: 1, rack: 'Rack A', rackCenterX: -2.55, floorBaseY: 0.0, category: 'Fresh Produce' },
+      { rackPrefix: 'Floor1_RackB', layoutUrl: './data/rack_b_layout.json', floor: 1, rack: 'Rack B', rackCenterX: -0.85, floorBaseY: 0.0, category: 'Bakery & Dairy' },
+      { rackPrefix: 'Floor1_RackC', layoutUrl: './data/rack_c_layout.json', floor: 1, rack: 'Rack C', rackCenterX: 0.85, floorBaseY: 0.0, category: 'Beverages' },
+      { rackPrefix: 'Floor1_RackD', layoutUrl: './data/rack_d_layout.json', floor: 1, rack: 'Rack D', rackCenterX: 2.55, floorBaseY: 0.0, category: 'Snacks & Confectionery' },
+      { rackPrefix: 'Floor2_RackA', layoutUrl: './data/rack2_a_layout.json', floor: 2, rack: 'Rack A', rackCenterX: -2.55, floorBaseY: 3.28, category: 'Dry Groceries & Staples' },
+      { rackPrefix: 'Floor2_RackB', layoutUrl: './data/rack2_b_layout.json', floor: 2, rack: 'Rack B', rackCenterX: -0.85, floorBaseY: 3.28, category: 'Packaged Goods' },
+      { rackPrefix: 'Floor2_RackC', layoutUrl: './data/rack2_c_layout.json', floor: 2, rack: 'Rack C', rackCenterX: 0.85, floorBaseY: 3.28, category: 'Cookware & Kitchen' },
+      { rackPrefix: 'Floor2_RackD', layoutUrl: './data/rack2_d_layout.json', floor: 2, rack: 'Rack D', rackCenterX: 2.55, floorBaseY: 3.28, category: 'Household, Care & Lifestyle' },
+    ];
+
+    const FALLBACK_SHELF_OFFSETS = [0.0287, 0.2319, 0.4268, 0.6221, 0.8171, 1.0124];
+
+    // -------------------------------------------------------------------------
+    // Utility & Safe Storage Helpers
+    // -------------------------------------------------------------------------
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeStorageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, valStr) {
+      try {
+        localStorage.setItem(key, valStr);
+        return true;
+      } catch (_e) {
+        return false;
+      }
+    }
+
+    function safeJsonParse(raw, fallback) {
+      if (typeof raw !== 'string' || !raw) return fallback;
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed !== undefined && parsed !== null ? parsed : fallback;
+      } catch (_e) {
+        return fallback;
+      }
+    }
+
+    function getDefaultStockForMeta(meta) {
+      const isBack =
+        String(meta?.side || '').toLowerCase() === 'back' ||
+        String(meta?.key || '').includes('_back_');
+      return isBack ? 4 : 6;
+    }
+
+    function parseValidStockValue(raw) {
+      if (typeof raw !== 'number' && !(typeof raw === 'string' && raw.trim() !== '')) {
+        return null;
+      }
+      const num = Number(raw);
+      if (!Number.isFinite(num)) return null;
+      return Math.max(0, Math.floor(num));
+    }
+
+    function makeZeroHeatmapGrid() {
+      return new Array(NAV_CELL_COUNT).fill(0);
+    }
+
+    function sanitizeHeatmapArray(arr) {
+      if (!Array.isArray(arr) || arr.length !== NAV_CELL_COUNT) {
+        return makeZeroHeatmapGrid();
+      }
+      const out = new Array(NAV_CELL_COUNT);
+      for (let i = 0; i < NAV_CELL_COUNT; i++) {
+        const n = Number(arr[i]);
+        out[i] = Number.isFinite(n) && n >= 0 ? n : 0;
+      }
+      return out;
+    }
+
+    function createEmptyAlertsStore() {
+      return { version: 1, updatedAt: Date.now(), alerts: {}, resolvedHistory: [] };
+    }
+
+    function readAlertsStore() {
+      const parsed = safeJsonParse(safeStorageGet(RESTOCK_ALERTS_KEY), null);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return createEmptyAlertsStore();
+      }
+      const alerts = (parsed.alerts && typeof parsed.alerts === 'object' && !Array.isArray(parsed.alerts))
+        ? { ...parsed.alerts }
+        : {};
+      const resolvedHistory = Array.isArray(parsed.resolvedHistory)
+        ? parsed.resolvedHistory.slice(0, 50)
+        : [];
+      return {
+        version: 1,
+        updatedAt: Number.isFinite(Number(parsed.updatedAt)) ? Number(parsed.updatedAt) : Date.now(),
+        alerts,
+        resolvedHistory,
+      };
+    }
+
+    function writeAlertsStore(store) {
+      store.version = 1;
+      store.updatedAt = Date.now();
+      if (Array.isArray(store.resolvedHistory) && store.resolvedHistory.length > 50) {
+        store.resolvedHistory = store.resolvedHistory.slice(0, 50);
+      }
+      safeStorageSet(RESTOCK_ALERTS_KEY, JSON.stringify(store));
+    }
+
+    function createEmptyTelemetryStore() {
+      return { version: 1, updatedAt: Date.now(), skus: {} };
+    }
+
+    function readTelemetryStore() {
+      const parsed = safeJsonParse(safeStorageGet(SKU_TELEMETRY_KEY), null);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return createEmptyTelemetryStore();
+      }
+      const rawSkus = (parsed.skus && typeof parsed.skus === 'object' && !Array.isArray(parsed.skus))
+        ? parsed.skus
+        : {};
+      const cleanSkus = {};
+      for (const [k, v] of Object.entries(rawSkus)) {
+        if (!v || typeof v !== 'object') continue;
+        cleanSkus[k] = {
+          routedCount: Math.max(0, Math.floor(Number(v.routedCount) || 0)),
+          pickedCount: Math.max(0, Math.floor(Number(v.pickedCount) || 0)),
+          checkedOutCount: Math.max(0, Math.floor(Number(v.checkedOutCount) || 0)),
+          stockoutHits: Math.max(0, Math.floor(Number(v.stockoutHits) || 0)),
+          revenue: Math.max(0, Number(v.revenue) || 0),
+          lastEventAt: Number(v.lastEventAt) || 0,
+        };
+      }
+      return {
+        version: 1,
+        updatedAt: Number.isFinite(Number(parsed.updatedAt)) ? Number(parsed.updatedAt) : 0,
+        skus: cleanSkus,
+      };
+    }
+
+    function createEmptyHeatmapStore() {
+      return {
+        version: 1,
+        updatedAt: 0,
+        cols: NAV_COLS,
+        rows: NAV_ROWS,
+        bounds: { minX: NAV_MIN_X, maxX: NAV_MAX_X, minZ: NAV_MIN_Z, maxZ: NAV_MAX_Z, res: NAV_GRID_RES },
+        sampleCount: 0,
+        npcCount: 0,
+        shopperFloor: 1,
+        floors: { '1': makeZeroHeatmapGrid(), '2': makeZeroHeatmapGrid() },
+        instantFloors: { '1': makeZeroHeatmapGrid(), '2': makeZeroHeatmapGrid() },
+      };
+    }
+
+    function validateHeatmapSnapshot(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const floors = raw.floors && typeof raw.floors === 'object' ? raw.floors : {};
+      const instantFloors = raw.instantFloors && typeof raw.instantFloors === 'object' ? raw.instantFloors : {};
+      return {
+        version: 1,
+        updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0,
+        cols: NAV_COLS,
+        rows: NAV_ROWS,
+        bounds: { minX: NAV_MIN_X, maxX: NAV_MAX_X, minZ: NAV_MIN_Z, maxZ: NAV_MAX_Z, res: NAV_GRID_RES },
+        sampleCount: Math.max(0, Math.floor(Number(raw.sampleCount) || 0)),
+        npcCount: Math.max(0, Math.floor(Number(raw.npcCount) || 0)),
+        shopperFloor: Number(raw.shopperFloor) === 2 ? 2 : 1,
+        floors: {
+          '1': sanitizeHeatmapArray(floors['1']),
+          '2': sanitizeHeatmapArray(floors['2']),
+        },
+        instantFloors: {
+          '1': sanitizeHeatmapArray(instantFloors['1']),
+          '2': sanitizeHeatmapArray(instantFloors['2']),
+        },
+      };
+    }
+
+    function readHeatmapStore() {
+      const parsed = safeJsonParse(safeStorageGet(AISLE_HEATMAP_KEY), null);
+      return validateHeatmapSnapshot(parsed) || createEmptyHeatmapStore();
+    }
+
+    function readStockCache() {
+      const parsed = safeJsonParse(safeStorageGet(PRODUCT_STOCK_KEY), null);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+      return parsed;
+    }
+
+    function writeStockMap(stockMap) {
+      const obj = Object.fromEntries(stockMap);
+      safeStorageSet(PRODUCT_STOCK_KEY, JSON.stringify(obj));
+    }
+
+    // -------------------------------------------------------------------------
+    // Portal State
+    // -------------------------------------------------------------------------
+    const catalog = [];
+    const catalogByKey = new Map();
+    const stockMap = new Map();
+    let alertsStore = readAlertsStore();
+    let telemetryStore = readTelemetryStore();
+    let heatmapStore = readHeatmapStore();
+    let lastHeatmapUpdatedAt = heatmapStore.updatedAt || 0;
+
+    let activeTab = 'restock';
+    let activeFloorFilter = 'all'; // 'all' | '1' | '2'
+    let queueMode = 'alerts'; // 'alerts' | 'catalog'
+    let selectedSkuKey = null;
+    let storeInitialized = false;
+
+    let hmSourceMode = 'live'; // 'live' | 'sim'
+    let hmLiveLayer = 'floors'; // 'floors' | 'instantFloors'
+    let selectedHeatmapZone = null;
+    let reportPeriod = 'daily'; // 'daily' | 'monthly'
+    let dropoffSort = 'dropoff';
+    let reportSort = { col: 'checkedOut', dir: -1 };
+
+    let chimeEnabled = false;
+    let chimeAudioCtx = null;
+    let recentlyRestockedExpanded = false;
+    let inspectorAutoSpin = true;
+    let twinFlyState = null;
+    const twinHeldKeys = new Set();
+    const twinPadMove = { x: 0, y: 0, z: 0 };
+
+    function ensureChimeAudioCtx() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!chimeAudioCtx) {
+        chimeAudioCtx = new AudioCtx();
+      }
+      if (chimeAudioCtx.state === 'suspended') {
+        chimeAudioCtx.resume().catch(() => {});
+      }
+      return chimeAudioCtx;
+    }
+
+    function playStockoutChime() {
+      if (!chimeEnabled) return;
+      try {
+        const ctx = ensureChimeAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [
+          { freq: 587.33, start: 0.0, dur: 0.11 },
+          { freq: 880.0, start: 0.09, dur: 0.15 },
+        ];
+        for (const n of notes) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+          gain.gain.setValueAtTime(0.0001, now + n.start);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + n.start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.start);
+          osc.stop(now + n.start + n.dur + 0.01);
+        }
+      } catch (_e) {
+        // Ignore Web Audio autoplay/device restrictions
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isWarning = false) {
+      const el = document.getElementById('skToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.background = isWarning ? 'rgba(185, 28, 28, 0.96)' : 'rgba(13, 148, 136, 0.96)';
+      el.style.borderColor = isWarning ? 'rgba(248, 113, 113, 0.7)' : 'rgba(94, 234, 212, 0.55)';
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function updateSyncIndicator(label = 'Synced') {
+      const txtEl = document.getElementById('syncStatusText');
+      const pillEl = document.getElementById('syncStatusPill');
+      if (!txtEl) return;
+      const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const chMode = typeof BroadcastChannel !== 'undefined' ? 'BroadcastChannel + localStorage' : 'localStorage fallback';
+      txtEl.textContent = `${chMode} • ${label} (${ts})`;
+      if (pillEl) pillEl.classList.toggle('is-warn', typeof BroadcastChannel === 'undefined');
+    }
+
+    // -------------------------------------------------------------------------
+    // BroadcastChannel Setup
+    // -------------------------------------------------------------------------
+    const syncChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel(SYNC_CHANNEL_NAME)
+      : null;
+
+    function broadcastSyncMessage(payload) {
+      if (!syncChannel) return false;
+      try {
+        syncChannel.postMessage({
+          ...payload,
+          sender: TAB_ID,
+          ts: Date.now(),
+        });
+        return true;
+      } catch (_e) {
+        return false;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Alert & Stock Business Logic
+    // -------------------------------------------------------------------------
+    function buildAlertRecord(item, stock, prevCreatedAt = null, reason = null) {
+      const now = Date.now();
+      return {
+        key: item.key,
+        name: item.name,
+        category: item.category,
+        floor: item.floor,
+        rack: item.rack,
+        rackPrefix: item.rackPrefix,
+        side: item.side,
+        shelf: item.shelf,
+        slot: item.slot,
+        worldX: item.worldX,
+        worldY: item.worldY,
+        worldZ: item.worldZ,
+        stock,
+        severity: stock === 0 ? 'out_of_stock' : 'low_stock',
+        reason: reason || (stock === 0 ? 'stockout' : 'low_stock'),
+        status: 'active',
+        createdAt: prevCreatedAt || now,
+        updatedAt: now,
+      };
+    }
+
+    function updateAlertForStock(item, nextStock, reason = null) {
+      if (!item) return;
+      const existing = alertsStore.alerts[item.key];
+      if (nextStock <= 2) {
+        alertsStore.alerts[item.key] = buildAlertRecord(
+          item,
+          nextStock,
+          existing?.createdAt || null,
+          reason
+        );
+      } else if (existing) {
+        const now = Date.now();
+        const createdAt = Number(existing.createdAt) || now;
+        alertsStore.resolvedHistory.unshift({
+          key: item.key,
+          name: item.name,
+          floor: item.floor,
+          rack: item.rack,
+          restockedTo: nextStock,
+          resolvedAt: now,
+          responseSeconds: Math.max(0, Math.round((now - createdAt) / 1000)),
+        });
+        if (alertsStore.resolvedHistory.length > 50) {
+          alertsStore.resolvedHistory.length = 50;
+        }
+        delete alertsStore.alerts[item.key];
+      }
+    }
+
+    function reconcileAllAlerts(persist = true) {
+      let changed = false;
+      const validKeys = new Set(catalog.map((it) => it.key));
+
+      for (const key of Object.keys(alertsStore.alerts)) {
+        if (!validKeys.has(key)) {
+          delete alertsStore.alerts[key];
+          changed = true;
+          continue;
+        }
+        const curStock = stockMap.get(key) ?? 0;
+        if (curStock > 2) {
+          delete alertsStore.alerts[key];
+          changed = true;
+        }
+      }
+
+      for (const item of catalog) {
+        const curStock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+        const existing = alertsStore.alerts[item.key];
+        if (curStock <= 2) {
+          const expectedSev = curStock === 0 ? 'out_of_stock' : 'low_stock';
+          if (!existing || existing.stock !== curStock || existing.severity !== expectedSev) {
+            alertsStore.alerts[item.key] = buildAlertRecord(item, curStock, existing?.createdAt || null);
+            changed = true;
+          }
+        }
+      }
+
+      if (persist && changed) {
+        writeAlertsStore(alertsStore);
+      }
+      return changed;
+    }
+
+    function hydrateStockFromStorage() {
+      const saved = readStockCache();
+      let hadMissing = false;
+      for (const item of catalog) {
+        const parsed = Object.prototype.hasOwnProperty.call(saved, item.key)
+          ? parseValidStockValue(saved[item.key])
+          : null;
+        let qty;
+        if (parsed !== null) {
+          qty = parsed;
+        } else {
+          qty = getDefaultStockForMeta(item);
+          hadMissing = true;
+        }
+        stockMap.set(item.key, qty);
+        item.stock = qty;
+      }
+      if (hadMissing) {
+        writeStockMap(stockMap);
+      }
+    }
+
+    function applyStockChange(key, targetQty, mode = 'add', addedQty = 0) {
+      const item = catalogByKey.get(key);
+      if (!item) return;
+      const prevQty = stockMap.get(key) ?? getDefaultStockForMeta(item);
+      const nextQty = Math.max(0, Math.floor(Number(targetQty) || 0));
+      if (prevQty === nextQty) {
+        showToast(`${item.name} is already at stock ${nextQty}`);
+        return;
+      }
+      stockMap.set(key, nextQty);
+      item.stock = nextQty;
+      updateAlertForStock(item, nextQty, nextQty === 0 ? 'shopkeeper_test_stockout' : 'restock');
+
+      // Write-Before-Broadcast invariant
+      writeStockMap(stockMap);
+      writeAlertsStore(alertsStore);
+
+      broadcastSyncMessage({
+        type: 'RESTOCK',
+        key,
+        stock: nextQty,
+        addedQty,
+        mode,
+      });
+
+      syncAllViewsAfterDataChange();
+      updateSyncIndicator(nextQty === 0 ? 'Stockout set' : 'Restocked');
+      showToast(
+        nextQty === 0
+          ? `Set "${item.name}" stock to 0 (alert triggered)`
+          : `Restocked "${item.name}" → ${nextQty} units`,
+        nextQty === 0
+      );
+    }
+
+    function restockAllOutOfStock() {
+      const updates = {};
+      let count = 0;
+      for (const item of catalog) {
+        const cur = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+        if (cur === 0) {
+          const target = getDefaultStockForMeta(item);
+          stockMap.set(item.key, target);
+          item.stock = target;
+          updateAlertForStock(item, target, 'bulk_restock');
+          updates[item.key] = target;
+          count += 1;
+        }
+      }
+      if (count === 0) {
+        showToast('No out-of-stock SKUs to restock');
+        return;
+      }
+
+      // Write-Before-Broadcast invariant
+      writeStockMap(stockMap);
+      writeAlertsStore(alertsStore);
+      broadcastSyncMessage({
+        type: 'RESTOCK_BULK',
+        updates,
+        count,
+      });
+
+      syncAllViewsAfterDataChange();
+      updateSyncIndicator(`Bulk restock (${count})`);
+      showToast(`Restocked ${count} out-of-stock SKU${count === 1 ? '' : 's'}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // Priority Scoring & Heatmap Traffic Lookup
+    // -------------------------------------------------------------------------
+    function getAisleTrafficAt(floor, worldX, worldZ) {
+      const fKey = Number(floor) === 2 ? '2' : '1';
+      const grid = heatmapStore.floors?.[fKey];
+      if (!Array.isArray(grid) || grid.length !== NAV_CELL_COUNT) return 0;
+      const c = Math.max(0, Math.min(NAV_COLS - 1, Math.round((worldX - NAV_MIN_X) / NAV_GRID_RES)));
+      const r = Math.max(0, Math.min(NAV_ROWS - 1, Math.round((worldZ - NAV_MIN_Z) / NAV_GRID_RES)));
+      let sum = 0;
+      let count = 0;
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          const rr = r + dr;
+          const cc = c + dc;
+          if (rr >= 0 && rr < NAV_ROWS && cc >= 0 && cc < NAV_COLS) {
+            sum += Number(grid[rr * NAV_COLS + cc]) || 0;
+            count += 1;
+          }
+        }
+      }
+      return count > 0 ? sum / count : 0;
+    }
+
+    function computePriorityScore(item) {
+      const stock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+      const t = telemetryStore.skus[item.key] || {};
+      const routedCount = Number(t.routedCount) || 0;
+      const stockoutHits = Number(t.stockoutHits) || 0;
+      const aisleTraffic = getAisleTrafficAt(item.floor, item.worldX, item.worldZ);
+      const stockComponent = stock === 0 ? 1000 : (stock <= 2 ? (3 - stock) * 250 : 0);
+      return Math.round(stockComponent + routedCount * 15 + stockoutHits * 40 + aisleTraffic * 10);
+    }
+
+    // -------------------------------------------------------------------------
+    // Three.js View 1: 3D Store Twin + Alert Pins
+    // -------------------------------------------------------------------------
+    const twinCanvas = document.getElementById('twinCanvas');
+    const twinCanvasWrap = document.getElementById('twinCanvasWrap');
+    const twinScene = new THREE.Scene();
+    twinScene.background = new THREE.Color(0x0b1324);
+
+    const twinCamera = new THREE.PerspectiveCamera(48, 1, 0.08, 160);
+    twinCamera.position.set(5.4, 6.2, 6.2);
+
+    const twinRenderer = new THREE.WebGLRenderer({ canvas: twinCanvas, antialias: true, powerPreference: 'high-performance' });
+    twinRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    twinRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    twinRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    twinRenderer.toneMappingExposure = 1.0;
+
+    const twinControls = new OrbitControls(twinCamera, twinCanvas);
+    twinControls.enableDamping = true;
+    twinControls.dampingFactor = 0.08;
+    twinControls.enablePan = true;
+    twinControls.screenSpacePanning = true;
+    twinControls.maxPolarAngle = Math.PI * 0.92;
+    twinControls.minDistance = 0.05;
+    twinControls.maxDistance = 32;
+    twinControls.target.set(0, 1.1, 0);
+    twinControls.addEventListener('start', () => {
+      if (twinFlyState) {
+        twinFlyState = null;
+        twinControls.enableDamping = true;
+      }
+    });
+
+    twinScene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    twinScene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.42));
+    const twinDirLight = new THREE.DirectionalLight(0xfff7ed, 0.95);
+    twinDirLight.position.set(7, 13, 8);
+    twinScene.add(twinDirLight);
+    const twinFillLight = new THREE.DirectionalLight(0x99f6e4, 0.25);
+    twinFillLight.position.set(-7, 6, -7);
+    twinScene.add(twinFillLight);
+
+    const storeMeshesMeta = []; // { mesh, permanentlyHidden, minY, maxY }
+    const pinRootGroup = new THREE.Group();
+    pinRootGroup.name = 'Restock_Alert_Pins';
+    twinScene.add(pinRootGroup);
+
+    const pinRecords = []; // { key, floor, group, headMesh, haloMesh, hitMesh }
+    const pinHitMeshes = [];
+
+    // Selection indicator ring for whichever catalog SKU is inspected
+    const selectedRingGroup = new THREE.Group();
+    selectedRingGroup.visible = false;
+    const selectedRingMesh = new THREE.Mesh(
+      new THREE.RingGeometry(0.075, 0.10, 28),
+      new THREE.MeshBasicMaterial({ color: 0x5eead4, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthTest: false })
+    );
+    selectedRingMesh.rotation.x = -Math.PI / 2;
+    selectedRingMesh.position.y = 0.008;
+    const selectedBeaconMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.030, 0),
+      new THREE.MeshBasicMaterial({ color: 0x5eead4, wireframe: true, transparent: true, opacity: 0.92, depthTest: false })
+    );
+    selectedBeaconMesh.scale.set(0.85, 1.15, 0.85);
+    selectedBeaconMesh.position.y = 0.062;
+    selectedRingGroup.add(selectedRingMesh, selectedBeaconMesh);
+    selectedRingGroup.renderOrder = 15;
+    twinScene.add(selectedRingGroup);
+
+    // Shared pin geometries & materials (Option 1: Compact Floating Diamond + Slot Pad fitting all shelf sizes)
+    const pinHeadGeo = new THREE.OctahedronGeometry(0.034, 0);
+    const pinPadGeo = new THREE.BoxGeometry(0.14, 0.007, 0.17);
+    const pinPadBorderGeo = new THREE.BoxGeometry(0.155, 0.004, 0.185);
+    const pinHitGeo = new THREE.BoxGeometry(0.18, 0.13, 0.20);
+    const pinHitMat = new THREE.MeshBasicMaterial({ visible: false });
+
+    const pinMats = {
+      out_of_stock: {
+        head: new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.95, roughness: 0.18, metalness: 0.25 }),
+        pad: new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.78 }),
+        border: new THREE.MeshBasicMaterial({ color: 0xfca5a5, transparent: true, opacity: 0.55 }),
+      },
+      low_stock: {
+        head: new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.85, roughness: 0.18, metalness: 0.25 }),
+        pad: new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.72 }),
+        border: new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.50 }),
+      },
+    };
+
+    function rebuildAlertPins() {
+      for (const rec of pinRecords) {
+        if (rec.haloMesh && rec.haloMesh.material) {
+          rec.haloMesh.material.dispose();
+        }
+      }
+      while (pinRootGroup.children.length > 0) {
+        pinRootGroup.remove(pinRootGroup.children[0]);
+      }
+      pinRecords.length = 0;
+      pinHitMeshes.length = 0;
+
+      const alerts = Object.values(alertsStore.alerts || {});
+      for (const al of alerts) {
+        const sev = al.severity === 'out_of_stock' ? 'out_of_stock' : 'low_stock';
+        const palette = pinMats[sev];
+        const isBack = String(al.side || '').toLowerCase() === 'back' || String(al.key || '').includes('_back_');
+        const sideSign = isBack ? 1 : -1;
+        const slotX = sideSign * 0.03;
+
+        const grp = new THREE.Group();
+        grp.position.set(Number(al.worldX) || 0, Number(al.worldY) || 0, Number(al.worldZ) || 0);
+        grp.visible = activeFloorFilter === 'all' || String(al.floor) === activeFloorFilter;
+
+        const padBorder = new THREE.Mesh(pinPadBorderGeo, palette.border);
+        padBorder.position.set(slotX, 0.003, 0);
+
+        const pad = new THREE.Mesh(pinPadGeo, palette.pad.clone());
+        pad.position.set(slotX, 0.006, 0);
+
+        const head = new THREE.Mesh(pinHeadGeo, palette.head);
+        head.scale.set(0.85, 1.15, 0.85);
+        head.position.set(slotX, 0.062, 0);
+
+        const hit = new THREE.Mesh(pinHitGeo, pinHitMat);
+        hit.position.set(slotX, 0.065, 0);
+        hit.userData.skuKey = al.key;
+
+        grp.add(padBorder, pad, head, hit);
+        pinRootGroup.add(grp);
+        pinRecords.push({
+          key: al.key,
+          floor: Number(al.floor) === 2 ? 2 : 1,
+          severity: sev,
+          group: grp,
+          headMesh: head,
+          haloMesh: pad,
+          phase: (Math.abs(al.worldX * 3.1 + al.worldZ * 2.7)) % (Math.PI * 2),
+        });
+        pinHitMeshes.push(hit);
+      }
+
+      const pinSummaryEl = document.getElementById('twinPinSummary');
+      if (pinSummaryEl) {
+        const visibleCount = pinRecords.filter((p) => p.group.visible).length;
+        pinSummaryEl.textContent = `${visibleCount} visible alert pin${visibleCount === 1 ? '' : 's'} (${pinRecords.length} total)`;
+      }
+    }
+
+    function restoreMeshMaterial(entry) {
+      if (!entry || !entry.origMatSnapshot) return;
+      if (entry.mesh.material !== entry.origMatSnapshot) {
+        entry.mesh.material = entry.origMatSnapshot;
+      }
+    }
+
+    function getFadedMaterial(entry) {
+      if (!entry) return null;
+      if (entry.fadedMaterial) return entry.fadedMaterial;
+      const cloneFade = (mat) => {
+        if (!mat || typeof mat.clone !== 'function') return mat;
+        const c = mat.clone();
+        c.transparent = true;
+        c.opacity = 0.14;
+        c.depthWrite = false;
+        return c;
+      };
+      entry.fadedMaterial = Array.isArray(entry.origMatSnapshot)
+        ? entry.origMatSnapshot.map(cloneFade)
+        : cloneFade(entry.origMatSnapshot);
+      return entry.fadedMaterial;
+    }
+
+    function cancelTwinFly() {
+      if (twinFlyState) {
+        twinFlyState = null;
+        twinControls.enableDamping = true;
+      }
+    }
+
+    function flyTwinCameraTo(targetVec, camVec, durationMs = 450) {
+      if (!storeInitialized) {
+        cancelTwinFly();
+        twinControls.target.copy(targetVec);
+        twinCamera.position.copy(camVec);
+        twinControls.update();
+        return;
+      }
+      twinControls.enableDamping = false;
+      twinFlyState = {
+        startTs: performance.now(),
+        durationMs: Math.max(120, durationMs),
+        fromTarget: twinControls.target.clone(),
+        toTarget: targetVec.clone(),
+        fromCam: twinCamera.position.clone(),
+        toCam: camVec.clone(),
+      };
+    }
+
+    const _panFwd = new THREE.Vector3();
+    const _panRight = new THREE.Vector3();
+    const _panUp = new THREE.Vector3(0, 1, 0);
+
+    function translateTwinCameraRelative(rightAmt, upAmt, fwdAmt) {
+      if (rightAmt === 0 && upAmt === 0 && fwdAmt === 0) return;
+      cancelTwinFly();
+      _panFwd.set(
+        twinControls.target.x - twinCamera.position.x,
+        0,
+        twinControls.target.z - twinCamera.position.z
+      );
+      if (_panFwd.lengthSq() < 1e-6) {
+        _panFwd.set(0, 0, -1);
+      } else {
+        _panFwd.normalize();
+      }
+      _panRight.crossVectors(_panFwd, _panUp).normalize();
+
+      const rawDx = _panRight.x * rightAmt + _panFwd.x * fwdAmt;
+      const rawDy = upAmt;
+      const rawDz = _panRight.z * rightAmt + _panFwd.z * fwdAmt;
+
+      const nextX = Math.max(-16.0, Math.min(16.0, twinControls.target.x + rawDx));
+      const nextY = Math.max(-1.0, Math.min(12.0, twinControls.target.y + rawDy));
+      const nextZ = Math.max(-16.0, Math.min(16.0, twinControls.target.z + rawDz));
+
+      const appliedDx = nextX - twinControls.target.x;
+      const appliedDy = nextY - twinControls.target.y;
+      const appliedDz = nextZ - twinControls.target.z;
+
+      twinControls.target.set(nextX, nextY, nextZ);
+      twinCamera.position.x += appliedDx;
+      twinCamera.position.y += appliedDy;
+      twinCamera.position.z += appliedDz;
+    }
+
+    function applyFloorVisibilityFilter(filterValue, recenterCamera = false) {
+      activeFloorFilter = filterValue;
+      document.querySelectorAll('[data-floor-filter]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.floorFilter === activeFloorFilter);
+      });
+
+      for (const entry of storeMeshesMeta) {
+        if (entry.permanentlyHidden) {
+          restoreMeshMaterial(entry);
+          entry.mesh.visible = false;
+          continue;
+        }
+        if (activeFloorFilter === 'all') {
+          restoreMeshMaterial(entry);
+          entry.mesh.visible = true;
+        } else if (activeFloorFilter === '1') {
+          const hideF2 = entry.minY >= 2.8 || entry.isFloor2Named || (entry.minY >= 2.35 && entry.maxY >= 2.8);
+          const isRackOrProduct = entry.nameLower.includes('rack') || entry.parentNameLower.includes('rack') || entry.nameLower.includes('filled');
+          if (hideF2) {
+            restoreMeshMaterial(entry);
+            entry.mesh.visible = false;
+          } else if (entry.minY < 2.35 && entry.maxY >= 2.8 && !isRackOrProduct) {
+            entry.mesh.material = getFadedMaterial(entry);
+            entry.mesh.visible = true;
+          } else {
+            restoreMeshMaterial(entry);
+            entry.mesh.visible = true;
+          }
+        } else {
+          // Floor 2: restore original materials and preserve Floor 2 named & upper meshes
+          restoreMeshMaterial(entry);
+          entry.mesh.visible = entry.maxY >= 2.65 || entry.isFloor2Named;
+        }
+      }
+
+      for (const p of pinRecords) {
+        p.group.visible = activeFloorFilter === 'all' || String(p.floor) === activeFloorFilter;
+      }
+      const selItem = selectedSkuKey ? catalogByKey.get(selectedSkuKey) : null;
+      selectedRingGroup.visible = Boolean(selItem) && (activeFloorFilter === 'all' || String(selItem.floor) === activeFloorFilter);
+
+      const pinSummaryEl = document.getElementById('twinPinSummary');
+      if (pinSummaryEl) {
+        const visibleCount = pinRecords.filter((p) => p.group.visible).length;
+        pinSummaryEl.textContent = `${visibleCount} visible alert pin${visibleCount === 1 ? '' : 's'} (${pinRecords.length} total)`;
+      }
+
+      if (recenterCamera) {
+        if (activeFloorFilter === '1') {
+          flyTwinCameraTo(new THREE.Vector3(0, 0.7, 0), new THREE.Vector3(4.8, 5.4, 5.6), 450);
+        } else if (activeFloorFilter === '2') {
+          flyTwinCameraTo(new THREE.Vector3(0, 3.6, 0), new THREE.Vector3(4.8, 8.2, 5.6), 450);
+        } else {
+          flyTwinCameraTo(new THREE.Vector3(0, 1.4, 0), new THREE.Vector3(5.6, 6.8, 6.6), 450);
+        }
+      }
+    }
+
+    function focusTwinOnItem(item) {
+      if (!item) return;
+      if (activeFloorFilter !== 'all' && String(item.floor) !== activeFloorFilter) {
+        applyFloorVisibilityFilter(String(item.floor), false);
+      }
+      const sideSign = item.side === 'Front' ? -1 : 1;
+      const camX = Math.max(-3.38, Math.min(3.38, item.worldX + sideSign * 0.85));
+      const camY = Math.min(Number(item.floor) === 1 ? 1.85 : 5.0, item.worldY + 0.48);
+      const camZ = Math.max(-2.95, Math.min(2.45, item.worldZ + (item.worldZ > 0.5 ? -1 : 1) * 1.15));
+      flyTwinCameraTo(
+        new THREE.Vector3(item.worldX + sideSign * 0.12, item.worldY + 0.10, item.worldZ),
+        new THREE.Vector3(camX, camY, camZ),
+        450
+      );
+    }
+
+    // OrbitControls Click-vs-Drag Guard (< 5px travel)
+    const twinRaycaster = new THREE.Raycaster();
+    const twinNdc = new THREE.Vector2();
+    let pointerDownPos = null;
+
+    twinCanvas.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0) {
+        pointerDownPos = null;
+        return;
+      }
+      pointerDownPos = { x: ev.clientX, y: ev.clientY };
+    });
+
+    twinCanvas.addEventListener('pointerup', (ev) => {
+      if (!pointerDownPos || ev.button !== 0) {
+        pointerDownPos = null;
+        return;
+      }
+      const dist = Math.hypot(ev.clientX - pointerDownPos.x, ev.clientY - pointerDownPos.y);
+      pointerDownPos = null;
+      if (dist >= 5) return; // Dragged camera — ignore click
+
+      const rect = twinCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      twinNdc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      twinNdc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      twinRaycaster.setFromCamera(twinNdc, twinCamera);
+
+      const visibleHits = pinHitMeshes.filter((m) => m.parent?.visible);
+      const hits = twinRaycaster.intersectObjects(visibleHits, false);
+      if (hits.length > 0) {
+        const key = hits[0].object?.userData?.skuKey;
+        if (key && catalogByKey.has(key)) {
+          selectProduct(key, { focusTwin: true });
+        }
+      }
+    });
+
+    // 3D Pin Hover Tooltip (#twinPinTooltip)
+    const twinPinTooltip = document.getElementById('twinPinTooltip');
+    twinCanvas.addEventListener('pointermove', (ev) => {
+      if (!twinPinTooltip || !storeInitialized || activeTab !== 'restock') return;
+      const rect = twinCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      twinNdc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      twinNdc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      twinRaycaster.setFromCamera(twinNdc, twinCamera);
+
+      const visibleHits = pinHitMeshes.filter((m) => m.parent?.visible);
+      const hits = twinRaycaster.intersectObjects(visibleHits, false);
+      if (hits.length > 0) {
+        const key = hits[0].object?.userData?.skuKey;
+        const item = key ? catalogByKey.get(key) : null;
+        if (item) {
+          const stock = stockMap.get(key) ?? getDefaultStockForMeta(item);
+          twinPinTooltip.textContent = `${item.name} • Stock: ${stock} • F${item.floor}/${item.rack}/S${item.shelf}`;
+          twinPinTooltip.style.display = 'block';
+          const wrapRect = twinCanvasWrap.getBoundingClientRect();
+          const tipW = twinPinTooltip.offsetWidth || 210;
+          const tipH = twinPinTooltip.offsetHeight || 26;
+          const mx = ev.clientX - wrapRect.left;
+          const my = ev.clientY - wrapRect.top;
+          twinPinTooltip.style.left = `${Math.max(8, Math.min(wrapRect.width - tipW - 8, mx + 12))}px`;
+          twinPinTooltip.style.top = `${Math.max(8, Math.min(wrapRect.height - tipH - 8, my - tipH - 8))}px`;
+          twinCanvas.style.cursor = 'pointer';
+          return;
+        }
+      }
+      twinPinTooltip.style.display = 'none';
+      twinCanvas.style.cursor = '';
+    });
+
+    twinCanvas.addEventListener('pointerleave', () => {
+      if (twinPinTooltip) twinPinTooltip.style.display = 'none';
+      twinCanvas.style.cursor = '';
+    });
+
+    // On-Screen Directional Pan Pad
+    const PAD_VECTORS = {
+      left: { x: -1, y: 0, z: 0 },
+      right: { x: 1, y: 0, z: 0 },
+      forward: { x: 0, y: 0, z: 1 },
+      back: { x: 0, y: 0, z: -1 },
+      up: { x: 0, y: 1, z: 0 },
+      down: { x: 0, y: -1, z: 0 },
+    };
+
+    function clearTwinPadMove() {
+      twinPadMove.x = 0;
+      twinPadMove.y = 0;
+      twinPadMove.z = 0;
+      document.querySelectorAll('.sk-twin-pad-btn.is-active').forEach((b) => b.classList.remove('is-active'));
+    }
+
+    document.querySelectorAll('[data-twin-pan]').forEach((btn) => {
+      const dir = btn.dataset.twinPan;
+      const vec = PAD_VECTORS[dir];
+      if (!vec) return;
+
+      btn.addEventListener('pointerdown', (ev) => {
+        ev.stopPropagation();
+        if (ev.button !== 0) return;
+        cancelTwinFly();
+        twinPadMove.x = vec.x;
+        twinPadMove.y = vec.y;
+        twinPadMove.z = vec.z;
+        btn.classList.add('is-active');
+      });
+
+      const stopPad = () => {
+        twinPadMove.x = 0;
+        twinPadMove.y = 0;
+        twinPadMove.z = 0;
+        btn.classList.remove('is-active');
+      };
+      btn.addEventListener('pointerup', stopPad);
+      btn.addEventListener('pointerleave', stopPad);
+      btn.addEventListener('pointercancel', stopPad);
+
+      btn.addEventListener('click', (ev) => {
+        if (ev.detail !== 0) return; // Pointer taps already handled via pointerdown/animate
+        if (!storeInitialized || activeTab !== 'restock') return;
+        const step = 0.45;
+        translateTwinCameraRelative(vec.x * step, vec.y * step * 0.75, vec.z * step);
+      });
+    });
+
+    // Keyboard Panning (WASD / Arrows) + Queue Stepping Disambiguation
+    function isTextFormControl(el) {
+      if (!el) return false;
+      const tag = (el.tagName || '').toUpperCase();
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    }
+
+    function stepRestockQueueSelection(delta) {
+      const listEl = document.getElementById('queueListEl');
+      if (!listEl) return;
+      const items = Array.from(listEl.querySelectorAll('.sk-queue-item[data-sku]'));
+      if (items.length === 0) return;
+      let idx = items.findIndex((el) => el.dataset.sku === selectedSkuKey);
+      if (idx < 0) {
+        idx = delta > 0 ? 0 : items.length - 1;
+      } else {
+        idx = Math.max(0, Math.min(items.length - 1, idx + delta));
+      }
+      const targetEl = items[idx];
+      const targetKey = targetEl?.dataset?.sku;
+      if (!targetKey) return;
+      selectProduct(targetKey, { focusTwin: true });
+      const refreshedEl = listEl.querySelector(`.sk-queue-item[data-sku="${CSS.escape(targetKey)}"]`);
+      refreshedEl?.scrollIntoView({ block: 'nearest' });
+    }
+
+    window.addEventListener('keydown', (ev) => {
+      if (activeTab !== 'restock' || !storeInitialized) return;
+      if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+      const activeEl = document.activeElement;
+      if (isTextFormControl(activeEl)) return;
+
+      const key = ev.key;
+      const lower = key.length === 1 ? key.toLowerCase() : key;
+      const inQueueFocus = Boolean(activeEl && (activeEl.closest('#queueListEl') || activeEl.closest('.sk-queue-controls')));
+
+      if ((key === 'ArrowDown' || key === 'ArrowUp') && inQueueFocus) {
+        ev.preventDefault();
+        stepRestockQueueSelection(key === 'ArrowDown' ? 1 : -1);
+        return;
+      }
+
+      if (lower === 'w' || lower === 'a' || lower === 's' || lower === 'd' ||
+          key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+        ev.preventDefault();
+        cancelTwinFly();
+        twinHeldKeys.add(lower);
+      }
+    });
+
+    window.addEventListener('keyup', (ev) => {
+      const key = ev.key;
+      const lower = key.length === 1 ? key.toLowerCase() : key;
+      twinHeldKeys.delete(lower);
+      twinHeldKeys.delete(key);
+    });
+
+    window.addEventListener('blur', () => {
+      twinHeldKeys.clear();
+      clearTwinPadMove();
+    });
+
+    window.addEventListener('focusin', (ev) => {
+      if (isTextFormControl(ev.target)) {
+        twinHeldKeys.clear();
+        clearTwinPadMove();
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // Three.js View 1: Dedicated 3D Product .glb Inspector
+    // -------------------------------------------------------------------------
+    const inspectorCanvas = document.getElementById('inspectorCanvas');
+    const inspectorCanvasWrap = document.getElementById('inspectorCanvasWrap');
+    const inspectorScene = new THREE.Scene();
+    inspectorScene.background = new THREE.Color(0x0b1324);
+
+    const inspectorCamera = new THREE.PerspectiveCamera(40, 1, 0.02, 40);
+    inspectorCamera.position.set(0, 0.36, 1.35);
+    inspectorCamera.lookAt(0, 0.06, 0);
+
+    const inspectorRenderer = new THREE.WebGLRenderer({ canvas: inspectorCanvas, antialias: true, powerPreference: 'high-performance' });
+    inspectorRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    inspectorRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    inspectorRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    inspectorRenderer.toneMappingExposure = 1.05;
+
+    const inspectorControls = new OrbitControls(inspectorCamera, inspectorCanvas);
+    inspectorControls.enableDamping = true;
+    inspectorControls.dampingFactor = 0.08;
+    inspectorControls.enablePan = false;
+    inspectorControls.minDistance = 0.55;
+    inspectorControls.maxDistance = 3.2;
+    inspectorControls.target.set(0, 0.06, 0);
+
+    inspectorScene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    inspectorScene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.55));
+    const inspKeyLight = new THREE.DirectionalLight(0xfff7ed, 1.25);
+    inspKeyLight.position.set(2.2, 3.4, 2.8);
+    inspectorScene.add(inspKeyLight);
+    const inspRimLight = new THREE.DirectionalLight(0x5eead4, 0.85);
+    inspRimLight.position.set(-2.4, 1.5, -2.2);
+    inspectorScene.add(inspRimLight);
+    const inspFillRimLight = new THREE.DirectionalLight(0x38bdf8, 0.55);
+    inspFillRimLight.position.set(2.4, 1.4, -2.2);
+    inspectorScene.add(inspFillRimLight);
+
+    function updateInspSpinBtn() {
+      const btn = document.getElementById('inspSpinToggleBtn');
+      if (!btn) return;
+      btn.textContent = inspectorAutoSpin ? 'Pause Spin' : 'Resume Spin';
+      btn.setAttribute('aria-pressed', inspectorAutoSpin ? 'false' : 'true');
+      btn.classList.toggle('active', !inspectorAutoSpin);
+    }
+
+    function toggleInspectorSpin() {
+      inspectorAutoSpin = !inspectorAutoSpin;
+      updateInspSpinBtn();
+    }
+
+    document.getElementById('inspSpinToggleBtn')?.addEventListener('pointerdown', (ev) => {
+      ev.stopPropagation();
+    });
+    document.getElementById('inspSpinToggleBtn')?.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      toggleInspectorSpin();
+    });
+
+    let inspPointerDownPos = null;
+    inspectorCanvas.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0) {
+        inspPointerDownPos = null;
+        return;
+      }
+      inspPointerDownPos = { x: ev.clientX, y: ev.clientY };
+    });
+    inspectorCanvas.addEventListener('pointerup', (ev) => {
+      if (!inspPointerDownPos || ev.button !== 0) {
+        inspPointerDownPos = null;
+        return;
+      }
+      const dist = Math.hypot(ev.clientX - inspPointerDownPos.x, ev.clientY - inspPointerDownPos.y);
+      inspPointerDownPos = null;
+      if (dist < 5) {
+        toggleInspectorSpin();
+      }
+    });
+
+    const pedestalMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.42, 0.46, 0.03, 36),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.25 })
+    );
+    pedestalMesh.position.y = -0.22;
+    inspectorScene.add(pedestalMesh);
+    const pedestalRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.42, 0.44, 36),
+      new THREE.MeshBasicMaterial({ color: 0x14b8a6, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
+    );
+    pedestalRing.rotation.x = -Math.PI / 2;
+    pedestalRing.position.y = -0.203;
+    inspectorScene.add(pedestalRing);
+
+    const inspectorTurntable = new THREE.Group();
+    inspectorScene.add(inspectorTurntable);
+
+    const inspectorDracoLoader = new DRACOLoader();
+    inspectorDracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+    const inspectorGltfLoader = new GLTFLoader();
+    inspectorGltfLoader.setDRACOLoader(inspectorDracoLoader);
+
+    let inspectorLoadSeq = 0;
+
+    function disposeObject3DResources(root) {
+      if (!root) return;
+      root.traverse((obj) => {
+        if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+          obj.geometry.dispose();
+        }
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const mat of mats) {
+            if (!mat) continue;
+            for (const prop of Object.values(mat)) {
+              if (prop && prop.isTexture && typeof prop.dispose === 'function') {
+                prop.dispose();
+              }
+            }
+            if (typeof mat.dispose === 'function') mat.dispose();
+          }
+        }
+      });
+    }
+
+    function clearInspectorTurntable() {
+      while (inspectorTurntable.children.length > 0) {
+        const child = inspectorTurntable.children[0];
+        inspectorTurntable.remove(child);
+        disposeObject3DResources(child);
+      }
+    }
+
+    function mountFallbackPlaceholder(item) {
+      clearInspectorTurntable();
+      const stock = stockMap.get(item.key) ?? 0;
+      const color = stock === 0 ? 0xef4444 : (stock <= 2 ? 0xf59e0b : 0x14b8a6);
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(0.36, 0.36, 0.36),
+        new THREE.MeshStandardMaterial({ color, roughness: 0.4, metalness: 0.15 })
+      );
+      box.position.y = 0.02;
+      inspectorTurntable.add(box);
+    }
+
+    function loadInspectorProductModel(item) {
+      const seq = ++inspectorLoadSeq;
+      const statusEl = document.getElementById('inspectorModelStatus');
+      if (!item) {
+        clearInspectorTurntable();
+        if (statusEl) statusEl.textContent = 'No SKU selected';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Loading .glb asset...';
+
+      if (!item.model_path) {
+        mountFallbackPlaceholder(item);
+        if (statusEl) statusEl.textContent = 'Preview fallback';
+        return;
+      }
+
+      inspectorGltfLoader.load(
+        item.model_path,
+        (gltf) => {
+          if (seq !== inspectorLoadSeq) {
+            disposeObject3DResources(gltf.scene);
+            return;
+          }
+          clearInspectorTurntable();
+          const model = gltf.scene;
+          const strip = [];
+          model.traverse((ch) => {
+            if (ch.isLight || ch.isCamera) strip.push(ch);
+          });
+          strip.forEach((ch) => ch.parent && ch.parent.remove(ch));
+
+          model.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(model);
+          const size = new THREE.Vector3();
+          const center = new THREE.Vector3();
+          box.getSize(size);
+          box.getCenter(center);
+
+          const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+          const scale = 0.56 / maxDim;
+          model.scale.setScalar(scale);
+          model.position.set(
+            -center.x * scale,
+            -center.y * scale + 0.04,
+            -center.z * scale
+          );
+
+          inspectorTurntable.rotation.y = 0.4;
+          inspectorTurntable.add(model);
+          if (statusEl) statusEl.textContent = item.model_path.split('/').pop() || '3D Model Ready';
+        },
+        undefined,
+        () => {
+          if (seq !== inspectorLoadSeq) return;
+          mountFallbackPlaceholder(item);
+          if (statusEl) statusEl.textContent = 'Model fallback (load error)';
+        }
+      );
+    }
+
+    // Safe ResizeObserver for both View 1 WebGL Canvases (width > 0 && height > 0 guard)
+    function syncCanvasRendererSize(wrapEl, renderer, camera) {
+      if (!wrapEl) return;
+      const rect = wrapEl.getBoundingClientRect();
+      const w = Math.floor(rect.width);
+      const h = Math.floor(rect.height);
+      if (w <= 0 || h <= 0) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const twinRo = new ResizeObserver(() => syncCanvasRendererSize(twinCanvasWrap, twinRenderer, twinCamera));
+      twinRo.observe(twinCanvasWrap);
+      const inspRo = new ResizeObserver(() => syncCanvasRendererSize(inspectorCanvasWrap, inspectorRenderer, inspectorCamera));
+      inspRo.observe(inspectorCanvasWrap);
+    }
+    window.addEventListener('resize', () => {
+      syncCanvasRendererSize(twinCanvasWrap, twinRenderer, twinCamera);
+      syncCanvasRendererSize(inspectorCanvasWrap, inspectorRenderer, inspectorCamera);
+      if (activeTab === 'heatmap') renderHeatmaps();
+    });
+
+    // -------------------------------------------------------------------------
+    // Inspector UI & Selection
+    // -------------------------------------------------------------------------
+    function updateInspectorPanel() {
+      const item = selectedSkuKey ? catalogByKey.get(selectedSkuKey) : null;
+      const nameEl = document.getElementById('inspectorName');
+      const keyEl = document.getElementById('inspectorSkuKey');
+      const catEl = document.getElementById('inspectorCategory');
+      const priceEl = document.getElementById('inspectorPrice');
+      const locEl = document.getElementById('inspectorLocation');
+      const coordsEl = document.getElementById('inspectorCoords');
+      const rpEl = document.getElementById('inspectorRoutedPicked');
+      const csEl = document.getElementById('inspectorCheckoutStockout');
+      const badgeEl = document.getElementById('inspectorStockBadge');
+
+      if (!item) {
+        if (nameEl) nameEl.textContent = 'No SKU selected';
+        if (keyEl) keyEl.textContent = '—';
+        selectedRingGroup.visible = false;
+        return;
+      }
+
+      const stock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+      const t = telemetryStore.skus[item.key] || {};
+
+      if (keyEl) keyEl.textContent = item.key;
+      if (nameEl) nameEl.textContent = item.name;
+      if (catEl) catEl.textContent = item.category;
+      if (priceEl) priceEl.textContent = `₹${item.price}`;
+      if (locEl) locEl.textContent = `Floor ${item.floor} • ${item.rack} • ${item.side} • Shelf ${item.shelf} • Slot ${item.slot}`;
+      if (coordsEl) coordsEl.textContent = `(${item.worldX.toFixed(4)}, ${item.worldY.toFixed(4)}, ${item.worldZ.toFixed(4)})`;
+      if (rpEl) rpEl.textContent = `${t.routedCount || 0} / ${t.pickedCount || 0}`;
+      if (csEl) csEl.textContent = `${t.checkedOutCount || 0} / ${t.stockoutHits || 0}`;
+
+      if (badgeEl) {
+        badgeEl.className = 'sk-badge ' + (stock === 0 ? 'sk-badge-out' : (stock <= 2 ? 'sk-badge-low' : 'sk-badge-in'));
+        badgeEl.textContent = stock === 0 ? 'Out of Stock (0)' : (stock <= 2 ? `Low Stock (${stock})` : `In Stock (${stock})`);
+      }
+
+      const selSideSign = item.side === 'Front' ? -1 : 1;
+      const selSlotX = selSideSign * 0.03;
+      selectedRingMesh.position.set(selSlotX, 0.008, 0);
+      selectedBeaconMesh.position.set(selSlotX, 0.062, 0);
+      selectedRingGroup.visible = activeFloorFilter === 'all' || String(item.floor) === activeFloorFilter;
+      selectedRingGroup.position.set(item.worldX, item.worldY + 0.015, item.worldZ);
+    }
+
+    function selectProduct(key, { focusTwin = false, reloadModel = true } = {}) {
+      const item = catalogByKey.get(key);
+      if (!item) return;
+      const modelChanged = selectedSkuKey !== key;
+      selectedSkuKey = key;
+      updateInspectorPanel();
+      if (reloadModel && modelChanged) {
+        loadInspectorProductModel(item);
+      }
+      if (focusTwin) {
+        focusTwinOnItem(item);
+      }
+      renderRestockQueue();
+    }
+
+    function ensureInitialOrFallbackSelection() {
+      if (selectedSkuKey && catalogByKey.has(selectedSkuKey)) {
+        updateInspectorPanel();
+        return;
+      }
+      const activeAlerts = Object.values(alertsStore.alerts || {});
+      if (activeAlerts.length > 0) {
+        const sorted = activeAlerts
+          .map((al) => catalogByKey.get(al.key))
+          .filter(Boolean)
+          .sort((a, b) => computePriorityScore(b) - computePriorityScore(a));
+        if (sorted.length > 0) {
+          selectProduct(sorted[0].key, { focusTwin: false, reloadModel: true });
+          return;
+        }
+      }
+      if (catalog.length > 0) {
+        selectProduct(catalog[0].key, { focusTwin: false, reloadModel: true });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // View 1: Prioritized Restock Queue Rendering & Recently Restocked Strip
+    // -------------------------------------------------------------------------
+    function formatRelativeResolvedTime(ts) {
+      const sec = Math.max(0, Math.round((Date.now() - (Number(ts) || Date.now())) / 1000));
+      if (sec < 60) return `${sec}s ago`;
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min}m ago`;
+      const hr = Math.floor(min / 60);
+      return `${hr}h ago`;
+    }
+
+    function renderRecentlyRestocked() {
+      const labelEl = document.getElementById('recentlyRestockedLabel');
+      const bodyEl = document.getElementById('recentlyRestockedBody');
+      const toggleBtn = document.getElementById('recentlyRestockedToggleBtn');
+      const chevEl = document.getElementById('recentlyRestockedChevron');
+      const history = Array.isArray(alertsStore.resolvedHistory) ? alertsStore.resolvedHistory : [];
+
+      if (labelEl) labelEl.textContent = `Recently Restocked (${history.length})`;
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', recentlyRestockedExpanded ? 'true' : 'false');
+      if (chevEl) chevEl.textContent = recentlyRestockedExpanded ? '▾' : '▸';
+      if (!bodyEl) return;
+
+      bodyEl.hidden = !recentlyRestockedExpanded;
+      if (!recentlyRestockedExpanded) return;
+
+      if (history.length === 0) {
+        bodyEl.innerHTML = '<div style="font-size:11px;color:#94a3b8;padding:4px 2px;">No recently restocked items yet.</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = history.slice(0, 20).map((entry) => {
+        const respLabel = Number.isFinite(Number(entry.responseSeconds)) ? ` • ${entry.responseSeconds}s SLA` : '';
+        return `
+          <div class="sk-recently-row" role="button" tabindex="0" data-recent-sku="${escapeHtml(entry.key)}">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(entry.name || entry.key)}</div>
+              <div style="font-size:10px;color:#94a3b8;">F${entry.floor ?? '?'} • ${escapeHtml(entry.rack || 'Rack')} • ${formatRelativeResolvedTime(entry.resolvedAt)}${respLabel}</div>
+            </div>
+            <span class="sk-badge sk-badge-in">→ ${Number(entry.restockedTo) || 0}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRestockQueue() {
+      const listEl = document.getElementById('queueListEl');
+      const subEl = document.getElementById('queueSubtitle');
+      if (!listEl) return;
+
+      const shouldRestoreQueueFocus = document.activeElement === listEl || listEl.contains(document.activeElement);
+
+      const query = String(document.getElementById('queueSearchInput')?.value || '').trim().toLowerCase();
+      const floorVal = document.getElementById('queueFloorSelect')?.value || 'all';
+      const rackVal = document.getElementById('queueRackSelect')?.value || 'all';
+      const sevVal = document.getElementById('queueSeveritySelect')?.value || 'all';
+
+      let rows = [];
+      if (queueMode === 'alerts') {
+        const alertKeys = Object.keys(alertsStore.alerts || {});
+        rows = alertKeys.map((k) => catalogByKey.get(k)).filter(Boolean);
+      } else {
+        rows = catalog.slice();
+      }
+
+      rows = rows.filter((item) => {
+        const stock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+        if (floorVal !== 'all' && String(item.floor) !== floorVal) return false;
+        if (rackVal !== 'all' && item.rack !== rackVal) return false;
+        if (sevVal === 'out_of_stock' && stock !== 0) return false;
+        if (sevVal === 'low_stock' && !(stock >= 1 && stock <= 2)) return false;
+        if (query) {
+          const hay = `${item.name} ${item.key} ${item.category} ${item.rack} floor ${item.floor}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const scored = rows.map((item) => ({
+        item,
+        stock: stockMap.get(item.key) ?? getDefaultStockForMeta(item),
+        score: computePriorityScore(item),
+        telemetry: telemetryStore.skus[item.key] || {},
+      }));
+
+      scored.sort((a, b) => b.score - a.score || a.stock - b.stock || a.item.name.localeCompare(b.item.name));
+
+      const totalMatched = scored.length;
+      const maxRender = queueMode === 'catalog' ? 160 : 300;
+      const visibleRows = scored.slice(0, maxRender);
+
+      if (subEl) {
+        subEl.textContent = queueMode === 'alerts'
+          ? `${totalMatched} active alert${totalMatched === 1 ? '' : 's'} ranked by Demand & Traffic Score`
+          : `Showing ${visibleRows.length} of ${totalMatched} SKUs (752 total catalog)`;
+      }
+
+      if (visibleRows.length === 0) {
+        listEl.innerHTML = queueMode === 'alerts'
+          ? `<div class="sk-empty-state">
+              <div style="font-size:13px;font-weight:700;color:#5eead4;">All Shelves Stocked!</div>
+              <div style="font-size:12px;color:#94a3b8;max-width:260px;">Zero active out-of-stock or low-stock alerts match your filter. Switch to <strong>All Catalog (752)</strong> to inspect or test-stockout any SKU.</div>
+              <button class="btn btn-xs btn-teal-soft" id="emptySwitchCatalogBtn" type="button">Browse All Catalog (752)</button>
+            </div>`
+          : `<div class="sk-empty-state"><div style="font-size:12px;color:#94a3b8;">No SKUs match the active filter.</div></div>`;
+        const switchBtn = document.getElementById('emptySwitchCatalogBtn');
+        if (switchBtn) {
+          switchBtn.onclick = () => setQueueMode('catalog');
+        }
+        if (shouldRestoreQueueFocus) listEl.focus({ preventScroll: true });
+        renderRecentlyRestocked();
+        return;
+      }
+
+      listEl.innerHTML = visibleRows.map(({ item, stock, score, telemetry }) => {
+        const badgeCls = stock === 0 ? 'sk-badge-out' : (stock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
+        const badgeText = stock === 0 ? 'Out of Stock' : (stock <= 2 ? `Low (${stock})` : `In Stock (${stock})`);
+        const isSelected = item.key === selectedSkuKey;
+        const routed = telemetry.routedCount || 0;
+        const hits = telemetry.stockoutHits || 0;
+        return `
+          <div class="sk-queue-item${isSelected ? ' is-selected' : ''}" data-sku="${escapeHtml(item.key)}">
+            <div class="sk-queue-top">
+              <div class="sk-queue-name">${escapeHtml(item.name)}</div>
+              <div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">
+                <span class="sk-badge sk-badge-score" title="Demand & Traffic Priority Score">P:${score}</span>
+                <span class="sk-badge ${badgeCls}">${badgeText}</span>
+              </div>
+            </div>
+            <div class="sk-queue-meta">
+              <span>Floor ${item.floor} • ${escapeHtml(item.rack)} • ${escapeHtml(item.side)} • S${item.shelf} • P${item.slot}</span>
+              <span>₹${item.price}</span>
+              ${routed > 0 || hits > 0 ? `<span style="color:#cbd5e1;">Routed:${routed} • Hits:${hits}</span>` : ''}
+            </div>
+            <div class="sk-queue-actions">
+              <button class="btn btn-xs btn-teal-soft" type="button" data-q-act="locate" data-sku="${escapeHtml(item.key)}">Locate in 3D</button>
+              <button class="btn btn-xs active" type="button" data-q-act="add6" data-sku="${escapeHtml(item.key)}">+6</button>
+              <button class="btn btn-xs active" type="button" data-q-act="add10" data-sku="${escapeHtml(item.key)}">+10</button>
+              <button class="btn btn-xs" type="button" data-q-act="custom" data-sku="${escapeHtml(item.key)}">Custom</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (shouldRestoreQueueFocus) {
+        listEl.focus({ preventScroll: true });
+      }
+      renderRecentlyRestocked();
+    }
+
+    function setQueueMode(mode) {
+      queueMode = mode === 'catalog' ? 'catalog' : 'alerts';
+      document.querySelectorAll('[data-queue-mode]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.queueMode === queueMode);
+      });
+      renderRestockQueue();
+    }
+
+    document.getElementById('queueListEl')?.addEventListener('click', (ev) => {
+      const actBtn = ev.target.closest('[data-q-act]');
+      if (actBtn) {
+        ev.stopPropagation();
+        const key = actBtn.dataset.sku;
+        const act = actBtn.dataset.qAct;
+        const cur = stockMap.get(key) ?? 0;
+        if (act === 'locate') {
+          selectProduct(key, { focusTwin: true });
+        } else if (act === 'add6') {
+          selectProduct(key, { focusTwin: false });
+          applyStockChange(key, cur + 6, 'add', 6);
+        } else if (act === 'add10') {
+          selectProduct(key, { focusTwin: false });
+          applyStockChange(key, cur + 10, 'add', 10);
+        } else if (act === 'custom') {
+          selectProduct(key, { focusTwin: false });
+          const inp = document.getElementById('inspCustomQtyInput');
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+        }
+        return;
+      }
+      const row = ev.target.closest('.sk-queue-item[data-sku]');
+      if (row) {
+        document.getElementById('queueListEl')?.focus({ preventScroll: true });
+        selectProduct(row.dataset.sku, { focusTwin: true });
+      }
+    });
+
+    document.getElementById('recentlyRestockedToggleBtn')?.addEventListener('click', () => {
+      recentlyRestockedExpanded = !recentlyRestockedExpanded;
+      renderRecentlyRestocked();
+    });
+
+    document.getElementById('recentlyRestockedBody')?.addEventListener('click', (ev) => {
+      const row = ev.target.closest('[data-recent-sku]');
+      if (!row) return;
+      selectProduct(row.dataset.recentSku, { focusTwin: true });
+    });
+
+    document.getElementById('recentlyRestockedBody')?.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const row = ev.target.closest('[data-recent-sku]');
+      if (!row) return;
+      ev.preventDefault();
+      selectProduct(row.dataset.recentSku, { focusTwin: true });
+    });
+
+    // -------------------------------------------------------------------------
+    // View 2: Drop-Off Tracking
+    // -------------------------------------------------------------------------
+    function renderDropOffView() {
+      const wrap = document.getElementById('dropoffContentWrap');
+      const totalRoutedEl = document.getElementById('doTotalRouted');
+      const totalPickedEl = document.getElementById('doTotalPicked');
+      const totalCoEl = document.getElementById('doTotalCheckedOut');
+      const rateEl = document.getElementById('doOverallRate');
+      const highSkuEl = document.getElementById('doHighestSku');
+      const highSubEl = document.getElementById('doHighestSub');
+
+      let totalRouted = 0;
+      let totalPicked = 0;
+      let totalCheckedOut = 0;
+      let highestEntry = null;
+
+      const joined = [];
+      for (const item of catalog) {
+        const t = telemetryStore.skus[item.key];
+        if (!t) continue;
+        const routed = Number(t.routedCount) || 0;
+        const picked = Number(t.pickedCount) || 0;
+        const checkedOut = Number(t.checkedOutCount) || 0;
+        const stockoutHits = Number(t.stockoutHits) || 0;
+        if (routed === 0 && picked === 0 && checkedOut === 0 && stockoutHits === 0) continue;
+
+        totalRouted += routed;
+        totalPicked += picked;
+        totalCheckedOut += checkedOut;
+        const dropOffPct = routed > 0 ? Math.max(0, ((routed - picked) / routed) * 100) : 0;
+
+        const rowObj = {
+          item,
+          stock: stockMap.get(item.key) ?? getDefaultStockForMeta(item),
+          routed,
+          picked,
+          checkedOut,
+          stockoutHits,
+          dropOffPct,
+        };
+        joined.push(rowObj);
+
+        if (routed > 0 && dropOffPct > 0) {
+          if (!highestEntry || dropOffPct > highestEntry.dropOffPct || (dropOffPct === highestEntry.dropOffPct && routed > highestEntry.routed)) {
+            highestEntry = rowObj;
+          }
+        }
+      }
+
+      if (totalRoutedEl) totalRoutedEl.textContent = String(totalRouted);
+      if (totalPickedEl) totalPickedEl.textContent = String(totalPicked);
+      if (totalCoEl) totalCoEl.textContent = String(totalCheckedOut);
+      if (rateEl) {
+        const overallPct = totalRouted > 0 ? Math.max(0, ((totalRouted - totalPicked) / totalRouted) * 100) : 0;
+        rateEl.textContent = `${overallPct.toFixed(1)}%`;
+      }
+      if (highSkuEl && highSubEl) {
+        if (highestEntry) {
+          highSkuEl.textContent = highestEntry.item.name;
+          highSubEl.textContent = `${highestEntry.dropOffPct.toFixed(1)}% drop-off (${highestEntry.routed} routed, ${highestEntry.picked} picked)`;
+        } else {
+          highSkuEl.textContent = '—';
+          highSubEl.textContent = totalRouted === 0 ? 'No drop-off events yet' : '0% drop-off across routed SKUs';
+        }
+      }
+
+      if (!wrap) return;
+
+      if (joined.length === 0) {
+        wrap.innerHTML = `
+          <div class="sk-empty-state">
+            <div style="font-size:14px;font-weight:700;color:#5eead4;">No Live Drop-Off Telemetry Events Yet</div>
+            <div style="font-size:12px;color:#94a3b8;max-width:460px;line-height:1.5;">
+              Route items in the 3D checklist, pick products into the cart, check out, or trigger empty-shelf reports in <strong>Customer Store (index.html)</strong> to stream live per-SKU funnel telemetry here.
+            </div>
+            <div class="sk-row-flex">
+              <a class="btn btn-xs btn-teal-soft" href="./index.html" target="_blank" rel="noopener">Open Customer Store ↗</a>
+              <button class="btn btn-xs" id="doJumpRestockBtn" type="button">Inspect 3D Catalog</button>
+            </div>
+          </div>`;
+        document.getElementById('doJumpRestockBtn')?.addEventListener('click', () => switchTab('restock'));
+        return;
+      }
+
+      const q = String(document.getElementById('dropoffSearchInput')?.value || '').trim().toLowerCase();
+      const fl = document.getElementById('dropoffFloorSelect')?.value || 'all';
+      const sortKey = document.getElementById('dropoffSortSelect')?.value || dropoffSort;
+
+      const filtered = joined.filter((r) => {
+        if (fl !== 'all' && String(r.item.floor) !== fl) return false;
+        if (q) {
+          const hay = `${r.item.name} ${r.item.key} ${r.item.category} ${r.item.rack}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortKey === 'routed') return b.routed - a.routed || b.dropOffPct - a.dropOffPct;
+        if (sortKey === 'picked') return b.picked - a.picked;
+        if (sortKey === 'checkedOut') return b.checkedOut - a.checkedOut;
+        if (sortKey === 'stockouts') return b.stockoutHits - a.stockoutHits || b.dropOffPct - a.dropOffPct;
+        return b.dropOffPct - a.dropOffPct || b.routed - a.routed;
+      });
+
+      wrap.innerHTML = `
+        <table class="sk-table">
+          <thead>
+            <tr>
+              <th>Product &amp; Location</th>
+              <th>Stock</th>
+              <th>Routed in 3D</th>
+              <th>Picked / Scanned</th>
+              <th>Checked Out</th>
+              <th>Drop-Off Rate %</th>
+              <th>Stockout Hits</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r) => {
+              const badgeCls = r.stock === 0 ? 'sk-badge-out' : (r.stock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
+              const rateColor = r.dropOffPct >= 50 ? '#fca5a5' : (r.dropOffPct >= 25 ? '#fde68a' : '#86efac');
+              return `
+                <tr>
+                  <td>
+                    <div style="font-weight:700;color:#fff;">${escapeHtml(r.item.name)}</div>
+                    <div style="font-size:11px;color:#94a3b8;">F${r.item.floor} • ${escapeHtml(r.item.rack)} • ${escapeHtml(r.item.side)} S${r.item.shelf} P${r.item.slot}</div>
+                  </td>
+                  <td><span class="sk-badge ${badgeCls}">${r.stock}</span></td>
+                  <td>${r.routed}</td>
+                  <td>${r.picked}</td>
+                  <td>${r.checkedOut}</td>
+                  <td style="font-weight:800;color:${rateColor};">${r.dropOffPct.toFixed(1)}%</td>
+                  <td style="color:${r.stockoutHits > 0 ? '#fca5a5' : '#94a3b8'};font-weight:${r.stockoutHits > 0 ? '700' : '400'};">${r.stockoutHits}</td>
+                  <td><button class="btn btn-xs btn-teal-soft" type="button" data-inspect-sku="${escapeHtml(r.item.key)}">Inspect / Restock</button></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    document.getElementById('dropoffContentWrap')?.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-inspect-sku]');
+      if (!btn) return;
+      const key = btn.dataset.inspectSku;
+      switchTab('restock');
+      selectProduct(key, { focusTwin: true });
+    });
+
+    // -------------------------------------------------------------------------
+    // View 3: Aisle Heatmaps (Floor 1 & Floor 2)
+    // -------------------------------------------------------------------------
+    function generateSimulatedPeakGrid(floor) {
+      const grid = makeZeroHeatmapGrid();
+      const hotspots = floor === 1
+        ? [
+          { x: -2.9, z: 0.4, radius: 1.05, intensity: 4.4 }, // Produce / Rack A
+          { x: 0.35, z: -0.2, radius: 1.15, intensity: 4.8 }, // Beverages aisle
+          { x: 0.0, z: -2.4, radius: 1.10, intensity: 5.2 }, // Checkout queue
+          { x: -3.4, z: 0.9, radius: 0.85, intensity: 3.1 }, // Stairwell entry
+          { x: 0.0, z: 2.2, radius: 1.0, intensity: 3.4 }, // Entrance
+        ]
+        : [
+          { x: -2.0, z: -0.3, radius: 1.1, intensity: 3.8 }, // Dry Groceries
+          { x: 0.0, z: 0.2, radius: 1.0, intensity: 3.2 }, // Packaged Goods
+          { x: 2.0, z: -0.4, radius: 0.95, intensity: 2.6 }, // Household
+          { x: -3.4, z: -0.8, radius: 0.9, intensity: 2.9 }, // Floor 2 stair exit
+          { x: 0.0, z: -2.4, radius: 0.9, intensity: 2.4 }, // Floor 2 checkout
+        ];
+
+      for (let r = 0; r < NAV_ROWS; r++) {
+        const wz = NAV_MIN_Z + r * NAV_GRID_RES;
+        for (let c = 0; c < NAV_COLS; c++) {
+          const wx = NAV_MIN_X + c * NAV_GRID_RES;
+          let val = 0.08;
+          for (const hs of hotspots) {
+            const d = Math.hypot(wx - hs.x, wz - hs.z);
+            if (d < hs.radius) {
+              val += hs.intensity * Math.pow(1 - d / hs.radius, 1.35);
+            }
+          }
+          grid[r * NAV_COLS + c] = Math.round(val * 100) / 100;
+        }
+      }
+      return grid;
+    }
+
+    const SIM_HEATMAP_GRIDS = {
+      '1': generateSimulatedPeakGrid(1),
+      '2': generateSimulatedPeakGrid(2),
+    };
+
+    function getActiveHeatmapGrid(floor) {
+      const fKey = floor === 2 ? '2' : '1';
+      if (hmSourceMode === 'sim') {
+        return SIM_HEATMAP_GRIDS[fKey];
+      }
+      const bucket = hmLiveLayer === 'instantFloors' ? heatmapStore.instantFloors : heatmapStore.floors;
+      return sanitizeHeatmapArray(bucket?.[fKey]);
+    }
+
+    function heatColorRgba(t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      if (clamped <= 0.02) return 'rgba(15, 23, 42, 0)';
+      let r, g, b;
+      if (clamped < 0.4) {
+        const u = clamped / 0.4;
+        r = Math.round(13 + u * (20 - 13));
+        g = Math.round(110 + u * (184 - 110));
+        b = Math.round(136 + u * (166 - 136));
+      } else if (clamped < 0.72) {
+        const u = (clamped - 0.4) / 0.32;
+        r = Math.round(20 + u * (245 - 20));
+        g = Math.round(184 + u * (158 - 184));
+        b = Math.round(166 + u * (11 - 166));
+      } else {
+        const u = (clamped - 0.72) / 0.28;
+        r = Math.round(245 + u * (239 - 245));
+        g = Math.round(158 + u * (68 - 158));
+        b = Math.round(11 + u * (68 - 11));
+      }
+      const alpha = 0.22 + clamped * 0.68;
+      return `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
+    }
+
+    function renderHeatmapCanvas(canvasEl, floor, grid, metaEl) {
+      if (!canvasEl) return;
+      const box = canvasEl.parentElement;
+      const rect = box ? box.getBoundingClientRect() : canvasEl.getBoundingClientRect();
+      const cssW = Math.max(240, Math.round(rect.width || 460));
+      const cssH = Math.max(190, Math.round(rect.height || 340));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasEl.width = Math.round(cssW * dpr);
+      canvasEl.height = Math.round(cssH * dpr);
+
+      const ctx = canvasEl.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pad = 16;
+      const drawW = cssW - pad * 2;
+      const drawH = cssH - pad * 2;
+      const toCanvas = (wx, wz) => ({
+        x: pad + ((wx - NAV_MIN_X) / (NAV_MAX_X - NAV_MIN_X)) * drawW,
+        y: pad + ((wz - NAV_MIN_Z) / (NAV_MAX_Z - NAV_MIN_Z)) * drawH,
+      });
+
+      ctx.fillStyle = '#071121';
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      let peak = 0;
+      for (let i = 0; i < grid.length; i++) {
+        if (grid[i] > peak) peak = grid[i];
+      }
+      const normDiv = Math.max(peak, hmSourceMode === 'sim' ? 4.5 : 2.0);
+
+      const cellW = drawW / NAV_COLS;
+      const cellH = drawH / NAV_ROWS;
+
+      for (let r = 0; r < NAV_ROWS; r++) {
+        for (let c = 0; c < NAV_COLS; c++) {
+          const val = grid[r * NAV_COLS + c] || 0;
+          if (val <= 0.01) continue;
+          ctx.fillStyle = heatColorRgba(val / normDiv);
+          ctx.fillRect(
+            pad + c * cellW,
+            pad + r * cellH,
+            cellW + 0.7,
+            cellH + 0.7
+          );
+        }
+      }
+
+      // Architecture Overlay
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pad, pad, drawW, drawH);
+
+      // West Stairwell
+      const stTL = toCanvas(-3.90, -1.70);
+      const stBR = toCanvas(-2.95, 1.70);
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+      ctx.fillRect(stTL.x, stTL.y, stBR.x - stTL.x, stBR.y - stTL.y);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+      ctx.strokeRect(stTL.x, stTL.y, stBR.x - stTL.x, stBR.y - stTL.y);
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '700 9px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('STAIRS', (stTL.x + stBR.x) * 0.5, (stTL.y + stBR.y) * 0.5);
+
+      // Racks A-D
+      const rackMeta = floor === 1
+        ? [
+          { code: 'A', x: -2.55, label: 'Produce' },
+          { code: 'B', x: -0.85, label: 'Bakery' },
+          { code: 'C', x: 0.85, label: 'Beverages' },
+          { code: 'D', x: 2.55, label: 'Snacks' },
+        ]
+        : [
+          { code: 'A', x: -2.55, label: 'Groceries' },
+          { code: 'B', x: -0.85, label: 'Packaged' },
+          { code: 'C', x: 0.85, label: 'Cookware' },
+          { code: 'D', x: 2.55, label: 'Household' },
+        ];
+
+      for (const rk of rackMeta) {
+        const rTL = toCanvas(rk.x - 0.30, -1.55);
+        const rBR = toCanvas(rk.x + 0.30, 1.55);
+        const rw = rBR.x - rTL.x;
+        const rh = rBR.y - rTL.y;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.fillRect(rTL.x, rTL.y, rw, rh);
+        ctx.strokeStyle = floor === 2 ? '#38bdf8' : '#2dd4bf';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(rTL.x, rTL.y, rw, rh);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`Rack ${rk.code}`, rTL.x + rw * 0.5, rTL.y + rh * 0.45);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 8.5px system-ui, sans-serif';
+        ctx.fillText(rk.label, rTL.x + rw * 0.5, rTL.y + rh * 0.57);
+      }
+
+      // Checkout Station
+      const chkTL = toCanvas(-1.05, -3.26);
+      const chkBR = toCanvas(1.05, -2.58);
+      ctx.fillStyle = 'rgba(15, 118, 110, 0.55)';
+      ctx.fillRect(chkTL.x, chkTL.y, chkBR.x - chkTL.x, chkBR.y - chkTL.y);
+      ctx.strokeStyle = '#2dd4bf';
+      ctx.strokeRect(chkTL.x, chkTL.y, chkBR.x - chkTL.x, chkBR.y - chkTL.y);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 9.5px system-ui, sans-serif';
+      ctx.fillText('CHK', (chkTL.x + chkBR.x) * 0.5, (chkTL.y + chkBR.y) * 0.5);
+
+      // Entrance (Floor 1)
+      if (floor === 1) {
+        const ent = toCanvas(0.0, 2.75);
+        ctx.fillStyle = '#5eead4';
+        ctx.font = '700 9px system-ui, sans-serif';
+        ctx.fillText('▲ ENTRANCE', ent.x, ent.y - 6);
+      }
+
+      // Highlight selected zone bounding box & callout (R3)
+      if (selectedHeatmapZone && selectedHeatmapZone.floor === floor) {
+        ctx.save();
+        const zTL = toCanvas(selectedHeatmapZone.minX, selectedHeatmapZone.minZ);
+        const zBR = toCanvas(selectedHeatmapZone.maxX, selectedHeatmapZone.maxZ);
+        const rx = zTL.x;
+        const ry = zTL.y;
+        const rw = Math.max(8, zBR.x - zTL.x);
+        const rh = Math.max(8, zBR.y - zTL.y);
+
+        const st = selectedHeatmapZone.status;
+        const strokeColor = st === 'Congested' ? '#ef4444' : (st === 'Moderate' ? '#f59e0b' : '#5eead4');
+        const fillTint = st === 'Congested'
+          ? 'rgba(239, 68, 68, 0.16)'
+          : (st === 'Moderate' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(94, 234, 212, 0.16)');
+
+        ctx.fillStyle = fillTint;
+        ctx.fillRect(rx, ry, rw, rh);
+
+        ctx.shadowColor = strokeColor;
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        ctx.shadowBlur = 0;
+        ctx.setLineDash([5, 3]);
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.85)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(rx + 2, ry + 2, Math.max(4, rw - 4), Math.max(4, rh - 4));
+        ctx.setLineDash([]);
+
+        const calloutText = `${selectedHeatmapZone.label} • ${st}`;
+        ctx.font = '700 10.5px system-ui, sans-serif';
+        const textW = ctx.measureText(calloutText).width;
+        const pillW = Math.min(cssW - pad * 2, textW + 16);
+        const pillH = 20;
+        const preferredY = (ry - pillH - 4 >= pad) ? (ry - pillH - 4) : (ry + 4);
+        const calloutX = Math.max(pad, Math.min(cssW - pad - pillW, rx + (rw - pillW) * 0.5));
+        const calloutY = Math.max(pad, Math.min(cssH - pad - pillH, preferredY));
+
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.92)';
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(calloutX, calloutY, pillW, pillH, 6);
+        } else {
+          ctx.rect(calloutX, calloutY, pillW, pillH);
+        }
+        ctx.fill();
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(calloutText, calloutX + pillW * 0.5, calloutY + pillH * 0.5, pillW - 10);
+        ctx.restore();
+      }
+
+      if (metaEl) {
+        metaEl.textContent = `Peak: ${peak.toFixed(2)} • ${hmSourceMode === 'sim' ? 'Simulated Peak' : (hmLiveLayer === 'instantFloors' ? 'Live Instant' : 'Live Cumulative')}`;
+      }
+    }
+
+    function getFloorZoneDefs(floor) {
+      return [
+        { id: `F${floor}_Aisle_West`, name: `Floor ${floor} • West Aisle (Rack A)`, minX: -2.95, maxX: -1.70, minZ: -1.8, maxZ: 1.8 },
+        { id: `F${floor}_Aisle_CenterW`, name: `Floor ${floor} • Center-West Aisle (Rack A/B)`, minX: -2.10, maxX: -0.95, minZ: -1.8, maxZ: 1.8 },
+        { id: `F${floor}_Aisle_Center`, name: `Floor ${floor} • Center Aisle (Rack B/C)`, minX: -0.55, maxX: 0.55, minZ: -1.8, maxZ: 1.8 },
+        { id: `F${floor}_Aisle_East`, name: `Floor ${floor} • East Aisle (Rack C/D)`, minX: 1.15, maxX: 2.25, minZ: -1.8, maxZ: 1.8 },
+        { id: `F${floor}_Checkout`, name: `Floor ${floor} • Checkout & Queue Zone`, minX: -2.15, maxX: 2.15, minZ: -3.35, maxZ: -2.25 },
+        { id: `F${floor}_Stairwell`, name: `Floor ${floor} • West Stairwell`, minX: -3.95, maxX: -2.90, minZ: -1.8, maxZ: 1.8 },
+      ];
+    }
+
+    function computeZoneStats(floor, grid) {
+      const zones = getFloorZoneDefs(floor);
+
+      return zones.map((z) => {
+        let sum = 0;
+        let peak = 0;
+        let cnt = 0;
+        for (let r = 0; r < NAV_ROWS; r++) {
+          const wz = NAV_MIN_Z + r * NAV_GRID_RES;
+          if (wz < z.minZ || wz > z.maxZ) continue;
+          for (let c = 0; c < NAV_COLS; c++) {
+            const wx = NAV_MIN_X + c * NAV_GRID_RES;
+            if (wx < z.minX || wx > z.maxX) continue;
+            const v = grid[r * NAV_COLS + c] || 0;
+            sum += v;
+            if (v > peak) peak = v;
+            cnt += 1;
+          }
+        }
+        return {
+          ...z,
+          floor,
+          mean: cnt > 0 ? sum / cnt : 0,
+          peak,
+        };
+      });
+    }
+
+    function getZoneStatusLabel(peak) {
+      return peak >= 3.0 ? 'Congested' : (peak >= 1.5 ? 'Moderate' : 'Clear');
+    }
+
+    function zoneDataAttrsHtml(z, status) {
+      return `data-hm-zone="1" data-zone-id="${escapeHtml(z.id)}" data-floor="${z.floor}" data-min-x="${z.minX}" data-max-x="${z.maxX}" data-min-z="${z.minZ}" data-max-z="${z.maxZ}" data-label="${escapeHtml(z.name)}" data-status="${escapeHtml(status)}"`;
+    }
+
+    function renderHeatmaps() {
+      const g1 = getActiveHeatmapGrid(1);
+      const g2 = getActiveHeatmapGrid(2);
+
+      const subEl = document.getElementById('hmStatusSub');
+      if (subEl) {
+        const liveNotice = hmSourceMode === 'live' && heatmapStore.sampleCount === 0
+          ? ' • Waiting for live samples from index.html (switch to Simulated Peak to preview)'
+          : ` • Samples: ${heatmapStore.sampleCount} • Active NPCs: ${heatmapStore.npcCount}`;
+        subEl.textContent = `Grid 39×31 • World [-3.95, 3.70] × [-3.35, 2.75]${hmSourceMode === 'live' ? liveNotice : ' • Simulated Peak Scenario'}`;
+      }
+
+      const zones = [...computeZoneStats(1, g1), ...computeZoneStats(2, g2)].sort((a, b) => b.peak - a.peak || b.mean - a.mean);
+      if (selectedHeatmapZone) {
+        const matched = zones.find((z) => z.id === selectedHeatmapZone.id && z.floor === selectedHeatmapZone.floor);
+        if (matched) {
+          selectedHeatmapZone = {
+            id: matched.id,
+            floor: matched.floor,
+            minX: matched.minX,
+            maxX: matched.maxX,
+            minZ: matched.minZ,
+            maxZ: matched.maxZ,
+            label: matched.name,
+            status: getZoneStatusLabel(matched.peak),
+          };
+        }
+      }
+
+      renderHeatmapCanvas(document.getElementById('hmCanvas1'), 1, g1, document.getElementById('hmF1Meta'));
+      renderHeatmapCanvas(document.getElementById('hmCanvas2'), 2, g2, document.getElementById('hmF2Meta'));
+
+      const breakdownEl = document.getElementById('hmAisleBreakdown');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = zones.map((z) => {
+          const badgeCls = z.peak >= 3.0 ? 'sk-badge-out' : (z.peak >= 1.5 ? 'sk-badge-low' : 'sk-badge-in');
+          const status = getZoneStatusLabel(z.peak);
+          const isSel = Boolean(selectedHeatmapZone && selectedHeatmapZone.id === z.id && selectedHeatmapZone.floor === z.floor);
+          return `
+            <div class="sk-mini-row sk-hm-selectable${isSel ? ' is-selected' : ''}" role="button" tabindex="0" ${zoneDataAttrsHtml(z, status)}>
+              <div>
+                <div style="font-weight:700;color:#fff;">${escapeHtml(z.name)}</div>
+                <div style="font-size:10.5px;color:#94a3b8;">Mean ${z.mean.toFixed(2)} • Peak ${z.peak.toFixed(2)}</div>
+              </div>
+              <span class="sk-badge ${badgeCls}">${status}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const recsEl = document.getElementById('hmRecommendations');
+      if (recsEl) {
+        const recs = [];
+        const topZones = zones.filter((z) => z.peak > 0.3).slice(0, 4);
+        if (topZones.length === 0) {
+          recs.push({
+            zone: null,
+            title: 'No Congestion Bottlenecks Detected',
+            detail: 'Live customer/NPC traffic is currently idle. Open Customer Store (index.html) or toggle Simulated Peak to evaluate aisle balancing recommendations.',
+            level: 'sk-badge-in',
+            tag: 'Healthy',
+          });
+        } else {
+          for (const z of topZones) {
+            if (z.id.includes('Checkout')) {
+              recs.push({
+                zone: z,
+                title: `Floor ${z.floor} Checkout Queue Relief`,
+                detail: `Peak density ${z.peak.toFixed(2)} at Checkout. Open express self-scan lane or direct Floor ${z.floor} basket shoppers to Floor ${z.floor === 1 ? 2 : 1} checkout.`,
+                level: 'sk-badge-out',
+                tag: 'High Impact',
+              });
+            } else if (z.id.includes('Stairwell')) {
+              recs.push({
+                zone: z,
+                title: `West Stairwell Approach Clearance`,
+                detail: `Peak ${z.peak.toFixed(2)} near West Stairwell. Keep Rack A west-side endcaps free of promo floor displays to preserve 1.2m clear passage.`,
+                level: 'sk-badge-low',
+                tag: 'Safety / Flow',
+              });
+            } else {
+              recs.push({
+                zone: z,
+                title: `Rebalance ${z.name}`,
+                detail: `Peak ${z.peak.toFixed(2)} (Mean ${z.mean.toFixed(2)}). Relocate top-routed impulse SKUs from this bay to lower-traffic Rack D/B bays to cut dwell congestion.`,
+                level: z.peak >= 3.0 ? 'sk-badge-out' : 'sk-badge-low',
+                tag: z.peak >= 3.0 ? 'Bottleneck' : 'Tune Layout',
+              });
+            }
+          }
+        }
+        recsEl.innerHTML = recs.map((rc) => {
+          const z = rc.zone;
+          if (!z) {
+            return `
+              <div class="sk-mini-row" style="align-items:flex-start;">
+                <div>
+                  <div style="font-weight:700;color:#fff;">${escapeHtml(rc.title)}</div>
+                  <div style="font-size:11px;color:#cbd5e1;margin-top:2px;line-height:1.4;">${escapeHtml(rc.detail)}</div>
+                </div>
+                <span class="sk-badge ${rc.level}">${escapeHtml(rc.tag)}</span>
+              </div>
+            `;
+          }
+          const status = getZoneStatusLabel(z.peak);
+          const isSel = Boolean(selectedHeatmapZone && selectedHeatmapZone.id === z.id && selectedHeatmapZone.floor === z.floor);
+          return `
+            <div class="sk-mini-row sk-hm-selectable${isSel ? ' is-selected' : ''}" role="button" tabindex="0" style="align-items:flex-start;" ${zoneDataAttrsHtml(z, status)}>
+              <div>
+                <div style="font-weight:700;color:#fff;">${escapeHtml(rc.title)}</div>
+                <div style="font-size:11px;color:#cbd5e1;margin-top:2px;line-height:1.4;">${escapeHtml(rc.detail)}</div>
+              </div>
+              <span class="sk-badge ${rc.level}">${escapeHtml(rc.tag)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function handleHeatmapZoneSelectEl(el) {
+      if (!el) return;
+      const zoneId = el.dataset.zoneId;
+      const floor = Number(el.dataset.floor) === 2 ? 2 : 1;
+      const minX = Number(el.dataset.minX);
+      const maxX = Number(el.dataset.maxX);
+      const minZ = Number(el.dataset.minZ);
+      const maxZ = Number(el.dataset.maxZ);
+      const label = el.dataset.label || zoneId;
+      const status = el.dataset.status || 'Clear';
+      if (!zoneId || !Number.isFinite(minX) || !Number.isFinite(maxX) || !Number.isFinite(minZ) || !Number.isFinite(maxZ)) return;
+
+      if (selectedHeatmapZone && selectedHeatmapZone.id === zoneId && selectedHeatmapZone.floor === floor) {
+        selectedHeatmapZone = null;
+      } else {
+        selectedHeatmapZone = { id: zoneId, floor, minX, maxX, minZ, maxZ, label, status };
+        const targetCard = document.getElementById(floor === 2 ? 'hmF2Box' : 'hmF1Box')?.closest('.sk-card');
+        targetCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      renderHeatmaps();
+    }
+
+    ['hmAisleBreakdown', 'hmRecommendations'].forEach((listId) => {
+      const container = document.getElementById(listId);
+      if (!container) return;
+      container.addEventListener('click', (ev) => {
+        const row = ev.target.closest('[data-hm-zone]');
+        if (row) handleHeatmapZoneSelectEl(row);
+      });
+      container.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const row = ev.target.closest('[data-hm-zone]');
+        if (!row) return;
+        ev.preventDefault();
+        handleHeatmapZoneSelectEl(row);
+      });
+    });
+
+    function resolveZoneLabelAt(floor, wx, wz) {
+      const defs = getFloorZoneDefs(floor);
+      let best = null;
+      let bestDist = Infinity;
+      for (const z of defs) {
+        if (wx >= z.minX && wx <= z.maxX && wz >= z.minZ && wz <= z.maxZ) {
+          const cx = (z.minX + z.maxX) * 0.5;
+          const cz = (z.minZ + z.maxZ) * 0.5;
+          const d = Math.hypot(wx - cx, wz - cz);
+          if (d < bestDist) {
+            bestDist = d;
+            best = z;
+          }
+        }
+      }
+      return best ? best.name : `Floor ${floor} • Open Aisle / Entrance`;
+    }
+
+    function attachHeatmapHover(canvasEl, tooltipEl, floor) {
+      if (!canvasEl || !tooltipEl) return;
+      canvasEl.addEventListener('mousemove', (ev) => {
+        const rect = canvasEl.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const pad = 16;
+        const drawW = rect.width - pad * 2;
+        const drawH = rect.height - pad * 2;
+        const mx = ev.clientX - rect.left;
+        const my = ev.clientY - rect.top;
+        const nx = (mx - pad) / drawW;
+        const nz = (my - pad) / drawH;
+        if (nx < 0 || nx > 1 || nz < 0 || nz > 1) {
+          tooltipEl.style.display = 'none';
+          return;
+        }
+        const c = Math.max(0, Math.min(NAV_COLS - 1, Math.floor(nx * NAV_COLS)));
+        const r = Math.max(0, Math.min(NAV_ROWS - 1, Math.floor(nz * NAV_ROWS)));
+        const wx = NAV_MIN_X + c * NAV_GRID_RES;
+        const wz = NAV_MIN_Z + r * NAV_GRID_RES;
+        const grid = getActiveHeatmapGrid(floor);
+        let peak = 0;
+        for (let i = 0; i < grid.length; i++) {
+          if (grid[i] > peak) peak = grid[i];
+        }
+        const normDiv = Math.max(peak, hmSourceMode === 'sim' ? 4.5 : 2.0);
+        const val = grid[r * NAV_COLS + c] || 0;
+        const congestionPct = Math.min(100, Math.round((val / normDiv) * 100));
+        const zoneLabel = resolveZoneLabelAt(floor, wx, wz);
+
+        tooltipEl.textContent = `${zoneLabel} • ${congestionPct}% congestion (${val.toFixed(2)})`;
+        tooltipEl.style.display = 'block';
+        const tipW = tooltipEl.offsetWidth || 220;
+        const tipH = tooltipEl.offsetHeight || 24;
+        tooltipEl.style.left = `${Math.max(8, Math.min(rect.width - tipW - 8, mx + 12))}px`;
+        tooltipEl.style.top = `${Math.max(8, Math.min(rect.height - tipH - 8, my - tipH - 6))}px`;
+      });
+      canvasEl.addEventListener('mouseleave', () => {
+        tooltipEl.style.display = 'none';
+      });
+    }
+
+    attachHeatmapHover(document.getElementById('hmCanvas1'), document.getElementById('hmTooltip1'), 1);
+    attachHeatmapHover(document.getElementById('hmCanvas2'), document.getElementById('hmTooltip2'), 2);
+
+    // -------------------------------------------------------------------------
+    // View 4: Deterministic Daily & Monthly Reports + RFC-4180 CSV Export
+    // -------------------------------------------------------------------------
+    function fnv1a32(str) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function deriveUnitSeeds(key) {
+      const h1 = fnv1a32(key);
+      const h2 = fnv1a32(`${key}_2`);
+      const h3 = fnv1a32(`${key}_3`);
+      const h4 = fnv1a32(`${key}_4`);
+      return {
+        u1: (h1 % 10000) / 10000,
+        u2: (h2 % 10000) / 10000,
+        u3: (h3 % 10000) / 10000,
+        u4: (h4 % 10000) / 10000,
+      };
+    }
+
+    function buildReportRows(period) {
+      const lowSaleCutoff = period === 'daily' ? 3 : 75;
+      const highDemandCutoff = period === 'daily' ? 10 : 240;
+
+      const rows = catalog.map((item) => {
+        const { u1, u2, u3, u4 } = deriveUnitSeeds(item.key);
+        const floorFactor = item.floor === 1 ? 1.2 : 0.85;
+
+        const baseDailyRouted = Math.round((2 + u1 * 14) * floorFactor);
+        const baseDailyPicked = Math.min(baseDailyRouted, Math.max(0, Math.round(baseDailyRouted * (0.45 + u2 * 0.48))));
+        const baseDailyCheckedOut = Math.min(baseDailyPicked, Math.max(0, Math.round(baseDailyPicked * (0.72 + u3 * 0.25))));
+        const baseDailyStockouts = u4 > 0.86 ? Math.round(1 + u1 * 4) : 0;
+
+        let baseRouted = baseDailyRouted;
+        let basePicked = baseDailyPicked;
+        let baseCheckedOut = baseDailyCheckedOut;
+        let baseStockouts = baseDailyStockouts;
+
+        if (period === 'monthly') {
+          const monthMult = 26 + Math.round(u4 * 8);
+          baseRouted = baseDailyRouted * monthMult;
+          basePicked = baseDailyPicked * monthMult;
+          baseCheckedOut = baseDailyCheckedOut * monthMult;
+          baseStockouts = baseDailyStockouts * Math.max(4, Math.round(monthMult * 0.35));
+        }
+
+        const live = telemetryStore.skus[item.key] || {};
+        const liveRouted = Number(live.routedCount) || 0;
+        const livePicked = Number(live.pickedCount) || 0;
+        const liveCheckedOut = Number(live.checkedOutCount) || 0;
+        const liveStockouts = Number(live.stockoutHits) || 0;
+
+        let checkedOut = baseCheckedOut + liveCheckedOut;
+        let picked = Math.max(checkedOut, basePicked + livePicked);
+        let routed = Math.max(picked, baseRouted + liveRouted);
+        // Clamp baseline invariance if no live anomaly
+        picked = Math.min(routed, picked);
+        checkedOut = Math.min(picked, checkedOut);
+
+        const stockoutHits = baseStockouts + liveStockouts;
+        const currentStock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+        const dropOffPct = routed > 0 ? ((routed - picked) / routed) * 100 : 0;
+        const checkoutConvPct = routed > 0 ? (checkedOut / routed) * 100 : 0;
+        const revenue = checkedOut * item.price;
+        const estLostRevenue = stockoutHits * item.price;
+
+        const isStarved = (currentStock === 0 && (stockoutHits > 0 || routed >= highDemandCutoff)) ||
+          stockoutHits >= (period === 'daily' ? 3 : 20);
+        const isSlow = !isStarved && currentStock >= 3 && checkedOut <= lowSaleCutoff;
+
+        return {
+          period,
+          item,
+          currentStock,
+          routed,
+          picked,
+          checkedOut,
+          dropOffPct,
+          checkoutConvPct,
+          stockoutHits,
+          revenue,
+          estLostRevenue,
+          classification: isStarved ? 'stockout_starved' : (isSlow ? 'slow_moving' : 'steady'),
+        };
+      });
+
+      // Mark top 25 best_selling SKUs (checkedOut > lowSaleCutoff and not stockout_starved)
+      const bestCandidates = rows
+        .filter((r) => r.classification !== 'stockout_starved' && r.checkedOut > lowSaleCutoff)
+        .sort((a, b) => b.checkedOut - a.checkedOut || b.revenue - a.revenue);
+      for (let i = 0; i < Math.min(25, bestCandidates.length); i++) {
+        bestCandidates[i].classification = 'best_selling';
+      }
+
+      return rows;
+    }
+
+    function classificationBadgeHtml(cls) {
+      if (cls === 'best_selling') return '<span class="sk-badge sk-badge-in">Best-Selling</span>';
+      if (cls === 'stockout_starved') return '<span class="sk-badge sk-badge-out">Stockout-Starved</span>';
+      if (cls === 'slow_moving') return '<span class="sk-badge sk-badge-low">Slow-Moving</span>';
+      return '<span class="sk-badge sk-badge-score">Steady</span>';
+    }
+
+    function renderReportsView() {
+      const rows = buildReportRows(reportPeriod);
+      const totalRev = rows.reduce((s, r) => s + r.revenue, 0);
+      const totalLost = rows.reduce((s, r) => s + r.estLostRevenue, 0);
+      const bestRows = rows.filter((r) => r.classification === 'best_selling').sort((a, b) => b.checkedOut - a.checkedOut || b.revenue - a.revenue);
+      const starvedRows = rows.filter((r) => r.classification === 'stockout_starved').sort((a, b) => b.estLostRevenue - a.estLostRevenue || b.stockoutHits - a.stockoutHits);
+      const slowRows = rows.filter((r) => r.classification === 'slow_moving').sort((a, b) => a.checkedOut - b.checkedOut || b.currentStock - a.currentStock);
+
+      document.getElementById('repRevenue').textContent = `₹${totalRev.toLocaleString('en-IN')}`;
+      document.getElementById('repLostRevenue').textContent = `₹${totalLost.toLocaleString('en-IN')}`;
+      document.getElementById('repPeriodLabel').textContent = reportPeriod === 'daily' ? 'Daily window (today + baseline)' : 'Monthly window (30-day baseline + live)';
+      document.getElementById('repBestCount').textContent = String(bestRows.length);
+      document.getElementById('repStarvedCount').textContent = String(starvedRows.length);
+      document.getElementById('repSlowCount').textContent = String(slowRows.length);
+
+      const bestEl = document.getElementById('repBestList');
+      if (bestEl) {
+        bestEl.innerHTML = bestRows.slice(0, 12).map((r, i) => `
+          <div class="sk-mini-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${i + 1} ${escapeHtml(r.item.name)}</div>
+              <div style="font-size:10.5px;color:#94a3b8;">F${r.item.floor} ${escapeHtml(r.item.rack)} • Conv ${r.checkoutConvPct.toFixed(0)}%</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-weight:800;color:#86efac;">${r.checkedOut} sold</div>
+              <div style="font-size:10.5px;color:#fde68a;">₹${r.revenue.toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+        `).join('') || '<div style="font-size:12px;color:#94a3b8;padding:8px;">No best-selling items.</div>';
+      }
+
+      const starvedEl = document.getElementById('repStarvedList');
+      if (starvedEl) {
+        starvedEl.innerHTML = starvedRows.slice(0, 12).map((r) => `
+          <div class="sk-mini-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.item.name)}</div>
+              <div style="font-size:10.5px;color:#fca5a5;">Hits: ${r.stockoutHits} • Lost: ₹${r.estLostRevenue.toLocaleString('en-IN')}</div>
+            </div>
+            <button class="btn btn-xs active" type="button" data-rep-restock="${escapeHtml(r.item.key)}">+6</button>
+          </div>
+        `).join('') || '<div style="font-size:12px;color:#94a3b8;padding:8px;">No stockout-starved SKUs.</div>';
+      }
+
+      const slowEl = document.getElementById('repSlowList');
+      if (slowEl) {
+        slowEl.innerHTML = slowRows.slice(0, 12).map((r) => `
+          <div class="sk-mini-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.item.name)}</div>
+              <div style="font-size:10.5px;color:#94a3b8;">F${r.item.floor} ${escapeHtml(r.item.rack)} • Stock ${r.currentStock}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-weight:700;color:#fde68a;">${r.checkedOut} sold</div>
+              <div style="font-size:10.5px;color:#94a3b8;">Consider promo</div>
+            </div>
+          </div>
+        `).join('') || '<div style="font-size:12px;color:#94a3b8;padding:8px;">No slow-moving items.</div>';
+      }
+
+      const q = String(document.getElementById('repSearchInput')?.value || '').trim().toLowerCase();
+      const clsFilter = document.getElementById('repClassSelect')?.value || 'all';
+      const flFilter = document.getElementById('repFloorSelect')?.value || 'all';
+
+      const filtered = rows.filter((r) => {
+        if (clsFilter !== 'all' && r.classification !== clsFilter) return false;
+        if (flFilter !== 'all' && String(r.item.floor) !== flFilter) return false;
+        if (q) {
+          const hay = `${r.item.name} ${r.item.key} ${r.item.category} ${r.item.rack}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const col = reportSort.col;
+        const dir = reportSort.dir;
+        if (col === 'name') return dir * a.item.name.localeCompare(b.item.name);
+        return dir * ((a[col] ?? 0) - (b[col] ?? 0));
+      });
+
+      const cntEl = document.getElementById('repTableCount');
+      if (cntEl) cntEl.textContent = `${filtered.length} SKUs shown (${reportPeriod})`;
+
+      const maxRouted = Math.max(1, ...filtered.map((r) => r.routed));
+      const wrap = document.getElementById('repTableWrap');
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <table class="sk-table">
+          <thead>
+            <tr>
+              <th class="is-sortable" data-rep-sort="name">Product</th>
+              <th>Classification</th>
+              <th class="is-sortable" data-rep-sort="currentStock">Stock</th>
+              <th class="is-sortable" data-rep-sort="routed">Routed</th>
+              <th class="is-sortable" data-rep-sort="picked">Picked</th>
+              <th class="is-sortable" data-rep-sort="checkedOut">Checked Out</th>
+              <th class="is-sortable" data-rep-sort="dropOffPct">Drop-Off %</th>
+              <th class="is-sortable" data-rep-sort="stockoutHits">Stockouts</th>
+              <th class="is-sortable" data-rep-sort="revenue">Revenue</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.slice(0, 250).map((r) => {
+              const badgeCls = r.currentStock === 0 ? 'sk-badge-out' : (r.currentStock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
+              const demandPct = Math.min(100, Math.round((r.routed / maxRouted) * 100));
+              const convPct = Math.min(100, Math.round(r.checkoutConvPct));
+              const convColor = convPct >= 65 ? '#22c55e' : (convPct >= 35 ? '#f59e0b' : '#ef4444');
+              return `
+                <tr>
+                  <td>
+                    <div style="font-weight:700;color:#fff;">${escapeHtml(r.item.name)}</div>
+                    <div style="font-size:10.5px;color:#94a3b8;">F${r.item.floor} • ${escapeHtml(r.item.rack)} • ${escapeHtml(r.item.category)}</div>
+                  </td>
+                  <td>${classificationBadgeHtml(r.classification)}</td>
+                  <td><span class="sk-badge ${badgeCls}">${r.currentStock}</span></td>
+                  <td>
+                    <div>${r.routed}</div>
+                    <div class="sk-prog-track"><div class="sk-prog-fill" style="width:${demandPct}%;background:#38bdf8;"></div></div>
+                  </td>
+                  <td>${r.picked}</td>
+                  <td>
+                    <div style="font-weight:700;color:#86efac;">${r.checkedOut} <span style="font-size:10.5px;font-weight:500;color:#94a3b8;">(${r.checkoutConvPct.toFixed(0)}%)</span></div>
+                    <div class="sk-prog-track"><div class="sk-prog-fill" style="width:${convPct}%;background:${convColor};"></div></div>
+                  </td>
+                  <td>${r.dropOffPct.toFixed(1)}%</td>
+                  <td style="color:${r.stockoutHits > 0 ? '#fca5a5' : '#94a3b8'};">${r.stockoutHits}</td>
+                  <td style="color:#fde68a;font-weight:700;">₹${r.revenue.toLocaleString('en-IN')}</td>
+                  <td><button class="btn btn-xs btn-teal-soft" type="button" data-rep-inspect="${escapeHtml(r.item.key)}">Inspect</button></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function escapeCsvCell(val) {
+      const s = String(val ?? '');
+      if (/[",\r\n]/.test(s)) {
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+      return s;
+    }
+
+    function buildCsvString(period) {
+      const rows = buildReportRows(period);
+      const header = [
+        'period', 'sku_key', 'name', 'category', 'floor', 'rack', 'side', 'shelf', 'slot',
+        'price_inr', 'current_stock', 'routed_3d', 'picked_scanned', 'checked_out',
+        'drop_off_pct', 'checkout_conv_pct', 'stockout_hits', 'revenue_inr', 'est_lost_revenue_inr', 'classification',
+      ];
+      const lines = [header.join(',')];
+      for (const r of rows) {
+        lines.push([
+          r.period,
+          r.item.key,
+          r.item.name,
+          r.item.category,
+          r.item.floor,
+          r.item.rack,
+          r.item.side,
+          r.item.shelf,
+          r.item.slot,
+          r.item.price,
+          r.currentStock,
+          r.routed,
+          r.picked,
+          r.checkedOut,
+          r.dropOffPct.toFixed(2),
+          r.checkoutConvPct.toFixed(2),
+          r.stockoutHits,
+          r.revenue.toFixed(2),
+          r.estLostRevenue.toFixed(2),
+          r.classification,
+        ].map(escapeCsvCell).join(','));
+      }
+      return lines.join('\r\n');
+    }
+
+    function exportReportCsv(period) {
+      const csv = buildCsvString(period);
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const filename = period === 'daily'
+        ? `storepilot_daily_report_${yyyy}-${mm}-${dd}.csv`
+        : `storepilot_monthly_report_${yyyy}-${mm}.csv`;
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Exported ${filename}`);
+    }
+
+    document.getElementById('repStarvedList')?.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-rep-restock]');
+      if (!btn) return;
+      const key = btn.dataset.repRestock;
+      const cur = stockMap.get(key) ?? 0;
+      applyStockChange(key, cur + 6, 'add', 6);
+    });
+
+    document.getElementById('repTableWrap')?.addEventListener('click', (ev) => {
+      const th = ev.target.closest('th[data-rep-sort]');
+      if (th) {
+        const col = th.dataset.repSort;
+        if (reportSort.col === col) {
+          reportSort.dir *= -1;
+        } else {
+          reportSort.col = col;
+          reportSort.dir = col === 'name' ? 1 : -1;
+        }
+        renderReportsView();
+        return;
+      }
+      const btn = ev.target.closest('[data-rep-inspect]');
+      if (btn) {
+        switchTab('restock');
+        selectProduct(btn.dataset.repInspect, { focusTwin: true });
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // Header KPIs & Cross-View Refresh
+    // -------------------------------------------------------------------------
+    function updateHeaderKpis() {
+      let oosCount = 0;
+      let lowCount = 0;
+      for (const item of catalog) {
+        const st = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+        if (st === 0) oosCount += 1;
+        else if (st <= 2) lowCount += 1;
+      }
+
+      let totalRouted = 0;
+      let totalPicked = 0;
+      for (const t of Object.values(telemetryStore.skus || {})) {
+        totalRouted += Number(t.routedCount) || 0;
+        totalPicked += Number(t.pickedCount) || 0;
+      }
+      const avgDropPct = totalRouted > 0 ? Math.max(0, ((totalRouted - totalPicked) / totalRouted) * 100) : 0;
+
+      const isHeatmapFresh = heatmapStore.updatedAt > 0 && (Date.now() - heatmapStore.updatedAt) < 60000;
+      const liveShoppers = isHeatmapFresh ? (heatmapStore.npcCount + 1) : (heatmapStore.npcCount || 0);
+
+      document.getElementById('kpiOutOfStock').textContent = String(oosCount);
+      document.getElementById('kpiLowStock').textContent = String(lowCount);
+      document.getElementById('kpiTotalSkus').textContent = String(catalog.length || 752);
+      document.getElementById('kpiAvgDropOff').textContent = `${avgDropPct.toFixed(1)}%`;
+      document.getElementById('kpiLiveShoppers').textContent = String(liveShoppers);
+    }
+
+    function syncAllViewsAfterDataChange() {
+      updateHeaderKpis();
+      rebuildAlertPins();
+      updateInspectorPanel();
+      if (activeTab === 'restock') renderRestockQueue();
+      else if (activeTab === 'dropoff') renderDropOffView();
+      else if (activeTab === 'heatmap') renderHeatmaps();
+      else if (activeTab === 'reports') renderReportsView();
+    }
+
+    // -------------------------------------------------------------------------
+    // Tab Switching & Render Loop Pause/Resume
+    // -------------------------------------------------------------------------
+    function switchTab(nextTab) {
+      if (!['restock', 'dropoff', 'heatmap', 'reports'].includes(nextTab)) return;
+      twinHeldKeys.clear();
+      clearTwinPadMove();
+      cancelTwinFly();
+      activeTab = nextTab;
+      document.querySelectorAll('.sk-tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === activeTab;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('.sk-view').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `view-${activeTab}`);
+      });
+
+      if (activeTab === 'restock') {
+        syncCanvasRendererSize(twinCanvasWrap, twinRenderer, twinCamera);
+        syncCanvasRendererSize(inspectorCanvasWrap, inspectorRenderer, inspectorCamera);
+        renderRestockQueue();
+        updateInspectorPanel();
+      } else if (activeTab === 'dropoff') {
+        renderDropOffView();
+      } else if (activeTab === 'heatmap') {
+        requestAnimationFrame(() => renderHeatmaps());
+      } else if (activeTab === 'reports') {
+        renderReportsView();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Inbound Cross-Tab Sync (BroadcastChannel + storage event fallback)
+    // -------------------------------------------------------------------------
+    function applyRemoteStockDiffAndReconcile(showAlertToast = false) {
+      const saved = readStockCache();
+      let changedCount = 0;
+      let newStockoutName = null;
+
+      for (const item of catalog) {
+        const incoming = Object.prototype.hasOwnProperty.call(saved, item.key)
+          ? parseValidStockValue(saved[item.key])
+          : getDefaultStockForMeta(item);
+        const nextQty = incoming !== null ? incoming : getDefaultStockForMeta(item);
+        const prevQty = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+        if (prevQty !== nextQty) {
+          stockMap.set(item.key, nextQty);
+          item.stock = nextQty;
+          changedCount += 1;
+          if (nextQty === 0 && prevQty > 0) newStockoutName = item.name;
+        }
+      }
+
+      alertsStore = readAlertsStore();
+      reconcileAllAlerts(false);
+
+      if (changedCount > 0 || showAlertToast) {
+        syncAllViewsAfterDataChange();
+        updateSyncIndicator('Remote stock sync');
+        if (newStockoutName && showAlertToast) {
+          showToast(`Alert: "${newStockoutName}" just hit Out of Stock!`, true);
+          playStockoutChime();
+        }
+      }
+    }
+
+    if (syncChannel) {
+      syncChannel.addEventListener('message', (ev) => {
+        const msg = ev?.data;
+        if (!msg || msg.sender === TAB_ID) return;
+
+        if (msg.type === 'STOCK_UPDATE') {
+          const key = msg.key;
+          const item = catalogByKey.get(key);
+          const nextQty = parseValidStockValue(msg.stock);
+          if (item && nextQty !== null) {
+            const prevQty = stockMap.get(key) ?? getDefaultStockForMeta(item);
+            if (prevQty !== nextQty) {
+              stockMap.set(key, nextQty);
+              item.stock = nextQty;
+              alertsStore = readAlertsStore();
+              if (msg.alert && nextQty <= 2) {
+                alertsStore.alerts[key] = msg.alert;
+              } else {
+                reconcileAllAlerts(false);
+              }
+              syncAllViewsAfterDataChange();
+              updateSyncIndicator('Live customer event');
+              if (nextQty === 0 && prevQty > 0) {
+                showToast(`Stockout Alert: "${item.name}" (Floor ${item.floor} ${item.rack})`, true);
+                playStockoutChime();
+              }
+            }
+          }
+        } else if (msg.type === 'STOCK_BULK_SYNC' || msg.type === 'RESTOCK' || msg.type === 'RESTOCK_BULK') {
+          applyRemoteStockDiffAndReconcile(true);
+        } else if (msg.type === 'TELEMETRY_SYNC') {
+          telemetryStore = readTelemetryStore();
+          updateHeaderKpis();
+          updateInspectorPanel();
+          if (activeTab === 'restock') renderRestockQueue();
+          else if (activeTab === 'dropoff') renderDropOffView();
+          else if (activeTab === 'reports') renderReportsView();
+          updateSyncIndicator('Telemetry synced');
+        } else if (msg.type === 'HEATMAP_SNAPSHOT') {
+          const valid = validateHeatmapSnapshot(msg.snapshot);
+          if (valid && valid.updatedAt > lastHeatmapUpdatedAt) {
+            lastHeatmapUpdatedAt = valid.updatedAt;
+            heatmapStore = valid;
+            updateHeaderKpis();
+            if (activeTab === 'heatmap') renderHeatmaps();
+            if (activeTab === 'restock') renderRestockQueue();
+            updateSyncIndicator('Heatmap live');
+          }
+        }
+      });
+    }
+
+    window.addEventListener('storage', (ev) => {
+      if (!storeInitialized) return;
+      if (ev.key === null) {
+        // localStorage.clear() reset
+        for (const item of catalog) {
+          const def = getDefaultStockForMeta(item);
+          stockMap.set(item.key, def);
+          item.stock = def;
+        }
+        alertsStore = createEmptyAlertsStore();
+        telemetryStore = createEmptyTelemetryStore();
+        heatmapStore = createEmptyHeatmapStore();
+        lastHeatmapUpdatedAt = 0;
+        syncAllViewsAfterDataChange();
+        updateSyncIndicator('Storage cleared • Reset');
+        return;
+      }
+
+      if (ev.key === PRODUCT_STOCK_KEY) {
+        applyRemoteStockDiffAndReconcile(true);
+      } else if (ev.key === RESTOCK_ALERTS_KEY) {
+        alertsStore = readAlertsStore();
+        reconcileAllAlerts(false);
+        syncAllViewsAfterDataChange();
+        updateSyncIndicator('Alerts updated');
+      } else if (ev.key === SKU_TELEMETRY_KEY) {
+        telemetryStore = readTelemetryStore();
+        updateHeaderKpis();
+        updateInspectorPanel();
+        if (activeTab === 'restock') renderRestockQueue();
+        else if (activeTab === 'dropoff') renderDropOffView();
+        else if (activeTab === 'reports') renderReportsView();
+        updateSyncIndicator('Telemetry updated');
+      } else if (ev.key === AISLE_HEATMAP_KEY) {
+        const latest = readHeatmapStore();
+        if (latest.updatedAt > lastHeatmapUpdatedAt) {
+          lastHeatmapUpdatedAt = latest.updatedAt;
+          heatmapStore = latest;
+          updateHeaderKpis();
+          if (activeTab === 'heatmap') renderHeatmaps();
+          if (activeTab === 'restock') renderRestockQueue();
+          updateSyncIndicator('Heatmap updated');
+        }
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // UI Event Listeners
+    // -------------------------------------------------------------------------
+    document.querySelectorAll('.sk-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-floor-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => applyFloorVisibilityFilter(btn.dataset.floorFilter, true));
+    });
+    document.getElementById('resetTwinViewBtn')?.addEventListener('click', () => applyFloorVisibilityFilter(activeFloorFilter, true));
+
+    document.querySelectorAll('[data-queue-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setQueueMode(btn.dataset.queueMode));
+    });
+    document.getElementById('queueSearchInput')?.addEventListener('input', renderRestockQueue);
+    document.getElementById('queueFloorSelect')?.addEventListener('change', renderRestockQueue);
+    document.getElementById('queueRackSelect')?.addEventListener('change', renderRestockQueue);
+    document.getElementById('queueSeveritySelect')?.addEventListener('change', renderRestockQueue);
+    document.getElementById('queueChimeToggleBtn')?.addEventListener('click', (ev) => {
+      chimeEnabled = !chimeEnabled;
+      const btn = ev.currentTarget;
+      btn.textContent = chimeEnabled ? 'Chime: On' : 'Chime: Off';
+      btn.setAttribute('aria-pressed', chimeEnabled ? 'true' : 'false');
+      btn.classList.toggle('active', chimeEnabled);
+      if (chimeEnabled) {
+        try {
+          ensureChimeAudioCtx();
+        } catch (_e) {
+          // Ignore Web Audio initialization errors
+        }
+      }
+    });
+
+    document.getElementById('btnRestockAllOos')?.addEventListener('click', restockAllOutOfStock);
+
+    document.getElementById('inspAdd6Btn')?.addEventListener('click', () => {
+      if (!selectedSkuKey) return;
+      const cur = stockMap.get(selectedSkuKey) ?? 0;
+      applyStockChange(selectedSkuKey, cur + 6, 'add', 6);
+    });
+    document.getElementById('inspAdd10Btn')?.addEventListener('click', () => {
+      if (!selectedSkuKey) return;
+      const cur = stockMap.get(selectedSkuKey) ?? 0;
+      applyStockChange(selectedSkuKey, cur + 10, 'add', 10);
+    });
+    document.getElementById('inspSetZeroBtn')?.addEventListener('click', () => {
+      if (!selectedSkuKey) return;
+      applyStockChange(selectedSkuKey, 0, 'set', 0);
+    });
+    document.getElementById('inspFocusBtn')?.addEventListener('click', () => {
+      if (!selectedSkuKey) return;
+      focusTwinOnItem(catalogByKey.get(selectedSkuKey));
+    });
+    document.getElementById('inspCustomApplyBtn')?.addEventListener('click', () => {
+      if (!selectedSkuKey) return;
+      const rawVal = Number(document.getElementById('inspCustomQtyInput')?.value);
+      if (!Number.isFinite(rawVal) || rawVal < 0) return;
+      const qty = Math.floor(rawVal);
+      const mode = document.getElementById('inspCustomModeSelect')?.value === 'set' ? 'set' : 'add';
+      const cur = stockMap.get(selectedSkuKey) ?? 0;
+      const target = mode === 'set' ? qty : cur + qty;
+      applyStockChange(selectedSkuKey, target, mode, mode === 'add' ? qty : 0);
+    });
+
+    document.getElementById('dropoffSearchInput')?.addEventListener('input', renderDropOffView);
+    document.getElementById('dropoffFloorSelect')?.addEventListener('change', renderDropOffView);
+    document.getElementById('dropoffSortSelect')?.addEventListener('change', (ev) => {
+      dropoffSort = ev.target.value;
+      renderDropOffView();
+    });
+
+    document.querySelectorAll('[data-hm-source]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hmSourceMode = btn.dataset.hmSource === 'sim' ? 'sim' : 'live';
+        document.querySelectorAll('[data-hm-source]').forEach((b) => b.classList.toggle('active', b.dataset.hmSource === hmSourceMode));
+        const subWrap = document.getElementById('hmSubModeWrap');
+        if (subWrap) subWrap.style.display = hmSourceMode === 'live' ? 'flex' : 'none';
+        renderHeatmaps();
+      });
+    });
+    document.querySelectorAll('[data-hm-layer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hmLiveLayer = btn.dataset.hmLayer === 'instantFloors' ? 'instantFloors' : 'floors';
+        document.querySelectorAll('[data-hm-layer]').forEach((b) => b.classList.toggle('active', b.dataset.hmLayer === hmLiveLayer));
+        renderHeatmaps();
+      });
+    });
+
+    document.querySelectorAll('[data-rep-period]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        reportPeriod = btn.dataset.repPeriod === 'monthly' ? 'monthly' : 'daily';
+        document.querySelectorAll('[data-rep-period]').forEach((b) => b.classList.toggle('active', b.dataset.repPeriod === reportPeriod));
+        renderReportsView();
+      });
+    });
+    document.getElementById('exportDailyCsvBtn')?.addEventListener('click', () => exportReportCsv('daily'));
+    document.getElementById('exportMonthlyCsvBtn')?.addEventListener('click', () => exportReportCsv('monthly'));
+    document.getElementById('repSearchInput')?.addEventListener('input', renderReportsView);
+    document.getElementById('repClassSelect')?.addEventListener('change', renderReportsView);
+    document.getElementById('repFloorSelect')?.addEventListener('change', renderReportsView);
+
+    // -------------------------------------------------------------------------
+    // Store & Catalog Strict Initialization Sequence (SPEC §6.2)
+    // -------------------------------------------------------------------------
+    function getSectionsForCount(total) {
+      const half = Math.max(1, Math.floor(total / 2));
+      const gap = 0.024;
+      const makeBay = (startZ, endZ) => {
+        const w = (endZ - startZ - gap * (half - 1)) / half;
+        const arr = [];
+        for (let i = 0; i < half; i++) {
+          const zMin = startZ + i * (w + gap);
+          arr.push({ zMin, zMax: zMin + w });
+        }
+        return arr;
+      };
+      return [...makeBay(-1.33, -0.05), ...makeBay(0.05, 1.33)];
+    }
+
+    async function initPortal() {
+      const overlayEl = document.getElementById('loadingOverlay');
+      const stageEl = document.getElementById('loadingStageText');
+      const barEl = document.getElementById('loadingProgressBar');
+      const progTextEl = document.getElementById('loadingProgressText');
+      const errActionsEl = document.getElementById('loadingErrorActions');
+      const errMsgEl = document.getElementById('loadingErrorMsg');
+
+      if (errActionsEl) errActionsEl.style.display = 'none';
+      if (stageEl) stageEl.textContent = 'Downloading 3D Store Twin...';
+      if (barEl) barEl.style.width = '10%';
+
+      try {
+        const dracoLoader = new DRACOLoader();
+        dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+        const gltfLoader = new GLTFLoader();
+        gltfLoader.setDRACOLoader(dracoLoader);
+
+        const glbPromise = new Promise((resolve, reject) => {
+          gltfLoader.load(
+            './models/supermarket_labeled.glb',
+            resolve,
+            (xhr) => {
+              if (xhr.lengthComputable && xhr.total > 0) {
+                const pct = Math.min(82, Math.max(10, Math.round((xhr.loaded / xhr.total) * 82)));
+                if (barEl) barEl.style.width = `${pct}%`;
+                if (progTextEl) progTextEl.textContent = `${pct}% • Loading supermarket_labeled.glb`;
+              }
+            },
+            (err) => reject(err instanceof Error ? err : new Error(String(err?.message || err || 'Failed to load store GLB')))
+          );
+        });
+
+        const layoutsPromise = Promise.all(
+          RACK_DEFS.map(async (def) => {
+            const resp = await fetch(def.layoutUrl);
+            if (!resp.ok) throw new Error(`${def.layoutUrl} HTTP ${resp.status}`);
+            const items = await resp.json();
+            return { def, items };
+          })
+        );
+
+        const [gltf, layoutPayloads] = await Promise.all([glbPromise, layoutsPromise]);
+
+        if (stageEl) stageEl.textContent = 'Extracting exact shelf coordinates...';
+        if (barEl) barEl.style.width = '88%';
+
+        twinScene.add(gltf.scene);
+
+        // STEP 1: Apply F2_FLOOR_LIFT = 0.08 to Floor 2 rack/structural nodes + updateMatrixWorld(true)
+        gltf.scene.traverse((obj) => {
+          const nm = (obj.name || '').toLowerCase();
+          if (
+            nm === 'floor2_struct_39_lightgray' ||
+            nm === 'floor2_shelving_collision_84' ||
+            nm === 'floor2_shelving_collision_85' ||
+            nm === 'floor2_rackb_filled' ||
+            nm === 'floor2_rackd_filled'
+          ) {
+            obj.position.y += F2_FLOOR_LIFT;
+          }
+        });
+        gltf.scene.updateMatrixWorld(true);
+
+        // STEP 2: Hide roof, walkable-collider, and baked pricetag meshes matching index.html
+        const rackStructMeshes = [];
+        const tmpBox = new THREE.Box3();
+        storeMeshesMeta.length = 0;
+
+        gltf.scene.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const nm = (obj.name || '').toLowerCase();
+          const pnm = (obj.parent?.name || '').toLowerCase();
+          const isHiddenArch =
+            (nm.includes('floor1_struct') && nm.includes('roof')) ||
+            /_struct_(89|90|91|92|93|95|96|97|98)_/.test(nm) ||
+            nm === 'floor1_walkable' ||
+            nm.startsWith('label_pricetag_') ||
+            pnm.startsWith('label_pricetag_') ||
+            nm.includes('floor1_struct_102') ||
+            nm === 'floor1_struct_2_material_0';
+
+          if (isHiddenArch) {
+            obj.visible = false;
+          } else {
+            if (!nm.startsWith('label_') && !nm.includes('walkable') && !nm.includes('glass')) {
+              if (obj.geometry && !obj.geometry.boundsTree && typeof obj.geometry.computeBoundsTree === 'function') {
+                obj.geometry.computeBoundsTree();
+              }
+              rackStructMeshes.push(obj);
+            }
+          }
+
+          tmpBox.setFromObject(obj);
+          storeMeshesMeta.push({
+            mesh: obj,
+            nameLower: nm,
+            parentNameLower: pnm,
+            isFloor2Named: nm.includes('floor2') || pnm.includes('floor2'),
+            permanentlyHidden: isHiddenArch,
+            minY: tmpBox.min.y,
+            maxY: tmpBox.max.y,
+            origMatSnapshot: obj.material,
+            fadedMaterial: null,
+          });
+        });
+
+        // STEP 3: Run detectAllShelfTopYs + getExactSurfaceY BEFORE applying Floor 1/2 visibility filters
+        const raycasterShelf = new THREE.Raycaster();
+        const rayDownDir = new THREE.Vector3(0, -1, 0);
+
+        function detectAllShelfTopYs(x, z, floorBaseY = 0.0) {
+          const hitsY = [];
+          let curY = floorBaseY + 1.32;
+          for (let step = 0; step < 24 && curY > floorBaseY + 0.01; step++) {
+            raycasterShelf.set(new THREE.Vector3(x, curY, z), rayDownDir);
+            const hits = raycasterShelf.intersectObjects(rackStructMeshes, false);
+            if (!hits.length) break;
+            const h = hits[0];
+            const n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : new THREE.Vector3(0, 1, 0);
+            if (n.y > 0.7 && h.point.y > floorBaseY + 0.01 && h.point.y < floorBaseY + 1.25) {
+              if (!hitsY.length || Math.abs(hitsY[hitsY.length - 1] - h.point.y) > 0.08) {
+                hitsY.push(h.point.y);
+              }
+            }
+            curY = h.point.y - 0.03;
+          }
+          hitsY.sort((a, b) => a - b);
+          return hitsY.length >= 5
+            ? hitsY
+            : FALLBACK_SHELF_OFFSETS.map((v) => v + floorBaseY);
+        }
+
+        function getExactSurfaceY(px, pz, approxShelfY) {
+          raycasterShelf.set(new THREE.Vector3(px, approxShelfY + 0.07, pz), rayDownDir);
+          const hits = raycasterShelf.intersectObjects(rackStructMeshes, false);
+          for (const h of hits) {
+            if (Math.abs(h.point.y - approxShelfY) < 0.06) {
+              return h.point.y;
+            }
+          }
+          return approxShelfY;
+        }
+
+        // STEP 4: Build 752-item catalog with exact (worldX, worldY, worldZ) and model_path
+        catalog.length = 0;
+        catalogByKey.clear();
+
+        for (const { def, items } of layoutPayloads) {
+          const frontYs = detectAllShelfTopYs(def.rackCenterX - 0.13, -0.5, def.floorBaseY);
+          const backYs = detectAllShelfTopYs(def.rackCenterX + 0.13, -0.5, def.floorBaseY);
+
+          for (const item of items) {
+            const isFront = item.side === 'front';
+            const sideSign = isFront ? -1 : 1;
+            const shelfTotal = Number(item.shelf_total || 8);
+            const sections = getSectionsForCount(shelfTotal);
+            const sec = sections[Number(item.slot) - 1];
+            if (!sec) continue;
+
+            const shelfList = isFront ? frontYs : backYs;
+            const shelfIdx = Number(item.shelf);
+            if (!Number.isFinite(shelfIdx) || shelfIdx < 1) continue;
+            const approxShelfY = shelfIdx <= shelfList.length
+              ? shelfList[shelfIdx - 1]
+              : (shelfList.length > 0
+                ? shelfList[shelfList.length - 1] + 0.195 * (shelfIdx - shelfList.length)
+                : (FALLBACK_SHELF_OFFSETS[Math.min(FALLBACK_SHELF_OFFSETS.length - 1, shelfIdx - 1)] + def.floorBaseY + (def.floor === 2 ? F2_FLOOR_LIFT : 0)));
+
+            const worldX = Number((def.rackCenterX + sideSign * 0.155).toFixed(4));
+            const worldZ = Number(((sec.zMin + sec.zMax) * 0.5).toFixed(4));
+            const worldY = Number((getExactSurfaceY(worldX, worldZ, approxShelfY) + 0.06).toFixed(4));
+            const key = `${def.rackPrefix}_${item.side}_S${item.shelf}_P${item.slot}`;
+
+            const catalogItem = {
+              key,
+              rackPrefix: def.rackPrefix,
+              name: String(item.name || 'Product'),
+              price: Number(item.price || 0),
+              category: def.category,
+              floor: def.floor,
+              rack: def.rack,
+              side: isFront ? 'Front' : 'Back',
+              shelf: shelfIdx,
+              slot: Number(item.slot),
+              model_path: String(item.model_path || ''),
+              worldX,
+              worldY,
+              worldZ,
+              stock: 0,
+            };
+            catalog.push(catalogItem);
+            catalogByKey.set(key, catalogItem);
+          }
+        }
+
+        hydrateStockFromStorage();
+        alertsStore = readAlertsStore();
+        reconcileAllAlerts(true);
+        telemetryStore = readTelemetryStore();
+        heatmapStore = readHeatmapStore();
+        lastHeatmapUpdatedAt = heatmapStore.updatedAt || 0;
+
+        // STEP 5: Apply active Floor filter visibility AFTER shelf-Y extraction
+        applyFloorVisibilityFilter(activeFloorFilter, true);
+        rebuildAlertPins();
+
+        syncCanvasRendererSize(twinCanvasWrap, twinRenderer, twinCamera);
+        syncCanvasRendererSize(inspectorCanvasWrap, inspectorRenderer, inspectorCamera);
+
+        storeInitialized = true;
+        ensureInitialOrFallbackSelection();
+        syncAllViewsAfterDataChange();
+        updateSyncIndicator('Store twin ready');
+        const metaEl = document.getElementById('headerMetaStatus');
+        if (metaEl) metaEl.textContent = `${catalog.length} SKUs synced across 8 racks (Floor 1 & Floor 2)`;
+
+        if (barEl) barEl.style.width = '100%';
+        if (progTextEl) progTextEl.textContent = `100% • ${catalog.length} SKUs loaded`;
+        if (overlayEl) {
+          overlayEl.classList.add('is-ready');
+          overlayEl.setAttribute('aria-hidden', 'true');
+        }
+      } catch (err) {
+        console.error('[Shopkeeper Init Error]', err);
+        if (stageEl) stageEl.textContent = 'Unable to load Store Twin';
+        if (errMsgEl) errMsgEl.textContent = err?.message || 'Initialization failed';
+        if (errActionsEl) errActionsEl.style.display = 'flex';
+      }
+    }
+
+    document.getElementById('loadingRetryBtn')?.addEventListener('click', () => initPortal());
+
+    // -------------------------------------------------------------------------
+    // Animation Loop (Pauses WebGL rendering whenever View 1 is inactive)
+    // -------------------------------------------------------------------------
+    let lastAnimTs = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastAnimTs) / 1000));
+      lastAnimTs = now;
+
+      if (!storeInitialized || activeTab !== 'restock') {
+        return;
+      }
+
+      const tSec = now * 0.001;
+      for (let i = 0; i < pinRecords.length; i++) {
+        const p = pinRecords[i];
+        if (!p.group.visible) continue;
+        const pulse = 0.5 + 0.5 * Math.sin(tSec * 4.2 + p.phase);
+        const s = 0.94 + pulse * 0.10;
+        p.haloMesh.scale.set(s, 1, s);
+        p.haloMesh.material.opacity = 0.45 + pulse * 0.40;
+        p.headMesh.position.y = 0.062 + pulse * 0.008;
+        p.headMesh.rotation.y = tSec * 1.4 + p.phase;
+      }
+
+      if (selectedRingGroup.visible) {
+        const pulse = 0.5 + 0.5 * Math.sin(tSec * 5.0);
+        const sp = 0.90 + pulse * 0.30;
+        selectedRingMesh.scale.set(sp, sp, sp);
+        selectedRingMesh.material.opacity = 0.55 + (1 - pulse) * 0.43;
+        selectedBeaconMesh.position.y = 0.062 + pulse * 0.008;
+        selectedBeaconMesh.rotation.y = tSec * 1.8;
+      }
+
+      if (twinFlyState) {
+        const u = Math.min(1, Math.max(0, (now - twinFlyState.startTs) / twinFlyState.durationMs));
+        const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        twinControls.target.lerpVectors(twinFlyState.fromTarget, twinFlyState.toTarget, ease);
+        twinCamera.position.lerpVectors(twinFlyState.fromCam, twinFlyState.toCam, ease);
+        if (u >= 1) {
+          twinFlyState = null;
+          twinControls.enableDamping = true;
+        }
+      } else {
+        let panRight = twinPadMove.x;
+        let panUp = twinPadMove.y;
+        let panFwd = twinPadMove.z;
+        if (twinHeldKeys.has('a') || twinHeldKeys.has('ArrowLeft')) panRight -= 1;
+        if (twinHeldKeys.has('d') || twinHeldKeys.has('ArrowRight')) panRight += 1;
+        if (twinHeldKeys.has('w') || twinHeldKeys.has('ArrowUp')) panFwd += 1;
+        if (twinHeldKeys.has('s') || twinHeldKeys.has('ArrowDown')) panFwd -= 1;
+        if (panRight !== 0 || panUp !== 0 || panFwd !== 0) {
+          const speed = 4.2 * dt;
+          translateTwinCameraRelative(panRight * speed, panUp * speed * 0.75, panFwd * speed);
+        }
+      }
+
+      twinControls.update();
+      twinRenderer.render(twinScene, twinCamera);
+
+      if (inspectorAutoSpin) {
+        inspectorTurntable.rotation.y += dt * 0.75;
+      }
+      inspectorControls.update();
+      inspectorRenderer.render(inspectorScene, inspectorCamera);
+    }
+
+    // Expose read-only state helper for verification & debugging
+    window.shopkeeperPortal = {
+      getCatalogCount: () => catalog.length,
+      getActiveTab: () => activeTab,
+      getSelectedSku: () => selectedSkuKey,
+      getAlerts: () => alertsStore,
+      getStock: (key) => stockMap.get(key),
+      selectProduct: (key) => selectProduct(key, { focusTwin: true }),
+      getSelectedHeatmapZone: () => selectedHeatmapZone ? { ...selectedHeatmapZone } : null,
+      getTwinCameraState: () => ({
+        position: { x: twinCamera.position.x, y: twinCamera.position.y, z: twinCamera.position.z },
+        target: { x: twinControls.target.x, y: twinControls.target.y, z: twinControls.target.z },
+        enablePan: twinControls.enablePan,
+        screenSpacePanning: twinControls.screenSpacePanning,
+        activeFloorFilter,
+        flying: Boolean(twinFlyState),
+      }),
+      isInspectorSpinning: () => inspectorAutoSpin,
+    };
+
+    initPortal();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+
+</html>

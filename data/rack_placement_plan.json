@@ -1,0 +1,4687 @@
+{
+  "total_categories": 8,
+  "products_per_category": 96,
+  "total_products": 768,
+  "categories": [
+    {
+      "category": "Fresh Produce",
+      "rack_id": "Floor1_RackA",
+      "floor": 1,
+      "aisle": "Aisle 1 (West)",
+      "strategy": "Bottom-to-top by weight and fragility: Shelf 1 heavy gourds/roots -> Shelf 2 everyday cooking veg -> Shelf 3 leafy greens & cruciferous -> Shelf 4 tree & tropical fruits -> Shelf 5 delicate berries & fresh herbs.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "Pumpkin"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Watermelon"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Red Apple"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Sliced Red Apple"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Fuerte Avocado"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Ripe Banana"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Beetroot"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Broccoli Crown"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Green Cabbage"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Fresh Carrot"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Cauliflower"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Celery Stick"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Potato Crate"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Red Potato"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "Yukon Gold Potato"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Cut Potato"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Sweet Cherries"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Fresh Ginger"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Whole Coconut"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Coconut Half"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Red Onion"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Yellow Onion"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Onion Crate"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Corn on the Cob"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Brown Onion"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Garlic Bulb"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "Organic Ginger Root"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Japanese Eggplant"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Roma Tomato"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Sliced Tomato"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Tomato Crate"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Cut Tomatoes"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Green Bell Pepper"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Red Chili Pepper"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Cayenne Chili Pepper"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "Valencia Orange"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Thai Chili Pepper"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Sweet Green Pepper"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Eggplant"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Orange Carrot"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Cut Carrot"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "Purple Grapes"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Red Radish"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Daikon Radish"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Turnip"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Fresh Leek"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Fresh Broccoli"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Meyer Lemon"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Lemon Half"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Green Apple"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Button Mushroom"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Sliced Mushroom"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Red Paprika"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Lettuce Crate"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Romaine Lettuce"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Sliced Paprika"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Anjou Pear"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Pear Half"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "English Cucumber"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Sliced Cucumber"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Golden Pineapple"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Mini Pumpkin"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Celery Stalk"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Asparagus"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Sweet Strawberry"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Reed Avocado"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Fresh Wasabi"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "Green Asparagus"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Sugar Beet"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Wild Blueberries"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Garden Cucumber"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "Fiddlehead Fern"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Ruby Grapefruit"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Queen Pineapple"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Green Jalapeno"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Spicy Jalapeno"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Cavendish Banana"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Green Kiwi"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Golden Kiwi"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Bartlett Pear"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Bosc Pear"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Navel Orange"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Blood Orange"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Mandarin"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Lemon"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Lime"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Grapefruit"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Alphonso Mango"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Pineapple"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Papaya"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Guava"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Pomegranate"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Kiwi"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Hass Avocado"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Strawberry"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Blueberry"
+        }
+      ]
+    },
+    {
+      "category": "Bakery & Dairy",
+      "rack_id": "Floor1_RackB",
+      "floor": 1,
+      "aisle": "Aisle 2 (West-Center)",
+      "strategy": "Shelf 1 bulk loaves & celebration cakes -> Shelf 2 daily breads & rolls -> Shelf 3 milk, curd & butter -> Shelf 4 cheeses, cream & yogurt -> Shelf 5 delicate pastries, muffins & tarts.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "French Baguette Loaf"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Multigrain Loaf"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Half Baguette"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Half Bread Loaf"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Brioche Loaf"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Crusty Bread Roll"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Sliced White Bread"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Artisan Baguette Loaf"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Birthday Cake (Cut)"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Birthday Cake Slice"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Whole Birthday Cake"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Chocolate Cake (Cut)"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Chocolate Cake Slice"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Baguette Slices"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "French Baguette"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Apple Pie (Cut)"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Apple Pie Slice"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Whole Apple Pie"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Cherry Pie (Cut)"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Classic White Bread"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Whole Chocolate Cake"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Strawberry Cake (Cut)"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Strawberry Cake Slice"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Strawberry Shortcake"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Cinnamon Roll"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Burger Buns Crate"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "Dairy Creamer"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Butter Cookie"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Country Bread Loaf"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Butter Croissant"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Chocolate Glazed Donut"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Strawberry Frosted Donut"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Classic Glazed Donut"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Golden Muffin"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Cherry Pie Slice"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "Whole Cherry Pie"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Belgian Waffle Stack"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Golden Waffle"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Confetti Birthday Cake"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Vanilla Sponge Cake"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Skim Milk"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "Toned Milk"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Cut Cheddar Wedge"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Double Chocolate Cookie"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Sugar Cookie"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Flaky Croissant"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Dark Chocolate Donut"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Sprinkle Donut"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Fried Egg"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Fresh Farm Egg"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Rustic Country Loaf"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Smooth Peanut Butter"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Natural Peanut Butter"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Iced Frappe"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Gingerbread Cookie"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Ice Cream Cone"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Mincemeat Pie"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Bakery Muffin"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "Homestyle Pie"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Caramel Pudding"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Bakery Rolling Pin"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Ice Cream Sundae"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Golden Crust Pie"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Swiss Cheese Slices"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Crisp Waffle"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Whipped Cream"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Toast Bread Slice"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "White Bread Loaf"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Soft Serve Ice Cream"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Ricotta Cheese"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Cottage Cheese (Paneer)"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "French Croissant"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Cheese Crate"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Waffle Ice Cream Cone"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Chocolate Ice Cream Scoop"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Ring Donut"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Sunny Side Up Egg"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Golden Croissant"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Choco Chip Cookie"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Whole Egg"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Pastry Rolling Pin"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Round Sourdough Boule"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Blueberry Muffin"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Chocolate Donut"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Toaster Waffle"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Halved Boiled Egg"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Assorted Fancy Donuts"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Soft White Loaf"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Layered Birthday Cake"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Cream Frosting Cake"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Small Milk Carton"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Fresh Milk Carton"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Belgian Waffle"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Sliced Cheese Wedge"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Mint Ice Cream Scoop"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Cheese Wheel"
+        }
+      ]
+    },
+    {
+      "category": "Beverages",
+      "rack_id": "Floor1_RackC",
+      "floor": 1,
+      "aisle": "Aisle 3 (East-Center)",
+      "strategy": "Shelf 1 heavy water jugs & 2L bottles -> Shelf 2 juice cartons & dairy-free milks -> Shelf 3 sodas & sparkling drinks -> Shelf 4 energy drinks, iced teas & RTD coffees -> Shelf 5 ground coffee, loose tea & specialty drinks.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "Milkshake Classic"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Milkjar Fresh"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Berry Smoothie"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Tropical Juice"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Fresh Lemonade"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Orange Juice Cup"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Chilled Soft Drink"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Craft Soda Can"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Fizz Soda Bottle"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Classic Cola Can"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Diet Cola Can"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Zero Sugar Soda Can"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Sparkling Soda Can"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Cherry Cola Can"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "Red Berry Soda Can"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Root Beer Bottle"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Hot Coffee Cup"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Roast Coffee Cup"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Latte Coffee Cup"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Americano Coffee"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Cappuccino Cup"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Espresso Cup"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Double Espresso"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Herbal Tea Cup"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Chamomile Tea Cup"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Matcha Green Tea"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "Cabernet Wine Bottle"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Merlot Wine Bottle"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Pinot Wine Bottle"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Rose Wine Bottle"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Shiraz Wine Bottle"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Chardonnay Bottle"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Sparkling Champagne"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Vintage Champagne"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Soju Bottle"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "Craft Beer Bottle"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Lager Beer Bottle"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Pilsner Beer Glass"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Draft Beer Glass"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Mineral Water Bottle"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Milk Jug Whole"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "Almond Milk Jug"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Fresh Milk Glass"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Artisan Baby Bottle"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Artisan Bottle"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Artisan Champagne Bottle"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Artisan Old Bottle"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Cafe Coffee Bean"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Cafe Cup Tea"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Cafe Frappe"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Cafe Mug"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Cafe Time Hotel 5.18 (Creamer)"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Cafe Water Bottle"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Bar Beer Mug"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Bar Champagne Flute"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Bar Cocktail Glass"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Bar Cognac Glass"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Bar Footed Pilsner"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "Bar Glass"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Bar Goblet"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Bar Hurricane Glass"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Bar Irish Coffee Glass"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Bar Margarita Glass"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Bar Mug"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Bar Mug Drink"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Bar Shot Glass"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Bar Teacup"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "Bar Vodka Glass"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Bar Weizen Glass"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Bar Wine Glass"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Fresh Can Open"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "Fresh Can Small"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Fresh Can"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Fresh Carton Small"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Fresh Carton"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Fresh Cocktail"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Fresh Cup Tea"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Fresh Glass Wine"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Fresh Mug"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Fresh Soda Can"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Fresh Soda Glass"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Fresh Soda"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Fresh Wine Red"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Classic Bottle"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Classic Bottle Drink"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Classic Soda"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Urban Bottle"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Trail Can Red"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Trail Can"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Trail Water Bottle"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Home Blue Mug"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Home Mug Yellow"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Home Red Mug"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Reserve Prop Bottle"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Reserve Prop Bottle Drink"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Select Can Open"
+        }
+      ]
+    },
+    {
+      "category": "Snacks & Confectionery",
+      "rack_id": "Floor1_RackD",
+      "floor": 1,
+      "aisle": "Aisle 4 (East)",
+      "strategy": "Shelf 1 large chip bags & popcorn tubs -> Shelf 2 savory namkeen, pretzels & crackers -> Shelf 3 cookies, biscuits & wafers -> Shelf 4 chocolates & candy bars -> Shelf 5 gummies, mints & impulse sweets.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "Chocolate Bar (Quaternius)"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Chocolate (jeremy)"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Chocolate Bars (Chris Ross)"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Truffle chocolate"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Chocolate Bar Squares"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Milk Chocolate Bar"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Chocolate Bar Break"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Chocolate Wrapper"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Artisan Chocolate Bar"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Dark Chocolate Bar"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Classic Chocolate"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Heart Chocolates"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Candy Bar Wrapper"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Wrapped Candy"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "Fruit Candy"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Candy Cane Classic"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Candy Cane Red"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Candy Cane Mint"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Peppermint Swirl"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Peppermint Candy"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Chewy Candy"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Hard Candy"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Gummy Bear"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Swirl Lollipop"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Strawberry Lollipop"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Cherry Lollipop"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "Blue Lollipop"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Rainbow Lollipop"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Lollipops Pack"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Ring Pop"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Candy Corn Classic"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Candy Corn Trio"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Candy Corn Mini"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Candy Corn Bag"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Cotton Candy Pink"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "Cotton Candy Blue"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Bubble Gum"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Marshmallows"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Love Candies"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Chocolate Chip Cookie"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Chocolate Chunk Cookie"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "Oatmeal Cookie"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Crunchy Cookie"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Butter Biscuit"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Oreos Pack"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Sandwich Cookie"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Fortune Cookie"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Crispy Fortune Cookie"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Gingerbread Man"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Box of Popcorn"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Salted Pretzel"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Pretzel Twist"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Potato Chips Bag"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Pop Tarts"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Toaster Pastry"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Sugar Donut"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Vanilla Donut"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Rainbow Donut"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "Chocolate Frosted Donut"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Glazed Donut"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Box O Donuts"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Triple Scoop Cone"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Single Scoop Cone"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Soft Serve Cone"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Choco Popsicle"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Fudge Popsicle"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Fruit Popsicle"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "Assorted Popsicles"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Round Crackers"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Square Crackers"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Cashew Pack"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "Roasted Peanuts"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Salted Peanuts"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Hazelnut Pack"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Raisin Pack"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Select Candy Bar Wrapper"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Select Candy Bar"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Select Chocolate Wrapper"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Select Chocolate"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Select Cookie"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Select Donut"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Select Donut Snack"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Select Fries Empty"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Select Fries"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Select Ginger Bread"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Select Ice Cream"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Select Lollypop"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Select Popsicle"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Select Popsicle Snack"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Select Pudding"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Select Rice Ball"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Select Sundae"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Select Whipped Cream"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Fresh Fries"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Fresh Lollypop"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Fresh Rice Ball"
+        }
+      ]
+    },
+    {
+      "category": "Dry Groceries & Staples",
+      "rack_id": "Floor2_RackA",
+      "floor": 2,
+      "aisle": "Aisle 5 (West)",
+      "strategy": "Shelf 1 heavy rice, flour & oil containers -> Shelf 2 pulses, lentils & beans -> Shelf 3 pasta, noodles & breakfast grains -> Shelf 4 spices, masalas, salt & sugar -> Shelf 5 honey, jams, nut butters & condiments.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "Classic Tomato Ketchup"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Heinz Style Ketchup"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Yellow Mustard Bottle"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Tangy Ketchup Squeeze"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Gourmet Sauce Bottle"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Dark Soy Sauce"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Dijon Mustard"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Rich Ketchup Bottle"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Chef Ketchup"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Sushi Sauces Pack"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Salt and Pepper Set"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Seasoning Shakers"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Fine Table Salt"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Iodized Salt Shaker"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "Black Pepper Mill"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Cinnamon Sticks"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Pantry Glass Jar"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Mason Spice Jar"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Dry Goods Jar"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Herb Jars Set"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Dill Pickle Jar"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Strawberry Jam Jar"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Mixed Fruit Jam"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Berry Jam Jar"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Wildflower Honey"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Pure Maple Syrup"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "PB&J Spread Jar"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Protein Powder Tub"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Spaghetti Pasta Bowl"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Penne Pasta Pack"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Fusilli Pasta"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Basmati Rice Bowl"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Jasmine Rice Bowl"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Steamed Rice Bowl"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Sushi Rice Pack"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "White Rice Bowl"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Cornflakes Cereal"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Oat Cereal Pack"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Choco Cereal Pack"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Crispy Cereal"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Honey Oat Cheerios"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "5kg Grain Sack"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Golden Wheat"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Whole Wheat Grain"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Select Bag Flat"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Select Bag"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Select Barrel"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Select Bottle Ketchup"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Select Bottle Musterd"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Select Bottle Oil"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Select Bowl Cereal"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Select Bowl"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Select Cup Saucer"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Select Honey"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Select Mortar Pestle"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Select Mortar"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Select Pepper Mill"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Select Shaker Pepper"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "Select Shaker Salt"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Select Soy"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Fresh Bag Flat"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Fresh Bag"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Fresh Barrel"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Fresh Cabbage"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Fresh Pepper"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Pantry Container Kitchen A"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Pantry Container Kitchen A Staple"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "Pantry Container Kitchen A Staple #68"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Pantry Container Kitchen B"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Pantry Container Kitchen B Staple"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Pantry Container Kitchen B Staple #71"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "Kitchen Bowl Small"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Kitchen Bowl"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Kitchen Crate"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Kitchen Mustard Bottle"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Kitchen Stew Bowl"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Chef Mixing Bowl"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Chef Mortar And Pestle"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Chef Pasta Spoon"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Chef Pepper Grinder"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Chef Rice Cooker"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Chef Rice Paddle"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Chef Sauce Pan"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Chef Sauce Pan Staple"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Chef Serving Bowl"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Chef Serving Bowl Staple"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Chef Serving Bowl Staple #87"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Asian Bowl"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Asian Ramen"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Asian Udon"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Bulk Bag Open"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Bulk Bag"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Bulk Barrel"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Bulk Container Green"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Bulk Container Red"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Bulk Crate"
+        }
+      ]
+    },
+    {
+      "category": "Packaged Goods",
+      "rack_id": "Floor2_RackB",
+      "floor": 2,
+      "aisle": "Aisle 6 (West-Center)",
+      "strategy": "Shelf 1 multipacks & family cartons -> Shelf 2 canned veg, beans & soups -> Shelf 3 ready-to-eat meals & curries -> Shelf 4 instant noodles & frozen/chilled packs -> Shelf 5 jarred antipasti, sauces & specialty tins.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "Select Bacon Raw"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Select Bacon"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Select Burger Cheese Double"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Select Burger Cheese"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Select Burger Double"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Select Burger"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Select Chinese"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Select Corn Dog"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Select Dim Sum"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Select Fish Bones"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Select Fish"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Select Frikandel"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Select Hot Dog Raw"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Select Hot Dog"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "Select Maki Roe"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Select Maki Salmon"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Select Meat Cooked"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Select Meat Patty"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Select Meat Raw"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Select Meat Ribs"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Select Meat Sausage"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Select Meat"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Select Mincemeat Pie"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Select Mussel Open"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Select Mussel"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Select Pan Stew"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "Select Pizza Box"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Select Pizza"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Select Plate Dinner"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Select Pot Stew Lid"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Select Pot Stew"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Select Salad"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Select Sandwich"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Select Sausage Half"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Select Sausage"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "Select Skewer"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Select Styrofoam Dinner"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Select Styrofoam"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Select Sub"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Select Sushi Egg"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Select Sushi Salmon"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "Select Taco"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Select Turkey"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Select Whole Ham"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Select Wholer Ham"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Fresh Bacon"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Fresh Burger Cheese"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Fresh Burger"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Fresh Chinese"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Fresh Fish Bones"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Fresh Fish"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Fresh Meat Patty"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Fresh Meat Raw"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Fresh Meat Ribs"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Fresh Meat Sausage"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Fresh Meat Tenderizer"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Fresh Mussel Open"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Fresh Pan Stew"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "Fresh Pizza Box"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Fresh Pizza"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Fresh Pot Stew"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Fresh Salad"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Fresh Sandwich"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Fresh Sausage"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Fresh Styrofoam Dinner"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Fresh Styrofoam"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Fresh Sub"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "Fresh Sushi Egg"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Fresh Sushi Salmon"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Fresh Taco"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Fresh Turkey"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "Fresh Whole Ham"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Classic Bacon"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Classic Burger"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Classic Cheeseburger"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Classic Chicken Leg"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Classic Corndog"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Classic Double Cheeseburger"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Classic Hotdog"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Classic Pizza Slice"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Classic Pizza"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Classic Steak"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Classic Sushi Nigiri"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Classic Sushi"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Classic Tentacle"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Tokyo Chukaman Steamer"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Tokyo Chukaman"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Tokyo Crabsticks"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Tokyo Dead Eel"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Tokyo Dead Fish"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Tokyo Dead Flounder"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Tokyo Dead Mackerel"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Tokyo Dead Octopus"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Tokyo Dead Salmon"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Tokyo Dead Tuna"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Tokyo Ebi Nigiri"
+        }
+      ]
+    },
+    {
+      "category": "Cookware & Kitchen",
+      "rack_id": "Floor2_RackC",
+      "floor": 2,
+      "aisle": "Aisle 7 (East-Center)",
+      "strategy": "Shelf 1 heavy cast-iron & stock pots -> Shelf 2 frying pans, woks & bakeware -> Shelf 3 bowls, plates & serving dishes -> Shelf 4 mugs, glasses & drinkware -> Shelf 5 knives, utensils & small kitchen tools.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "Pro Big Spoon"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Pro Big Spoon Tool"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Pro Blender"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Pro Boning Knife"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Pro Bottle Opener"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Pro Box Grater"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Pro Bread Knife"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Pro Bullet Blender"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Pro Butter Knife"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Pro Butter Knife Tool"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Pro Can Opener"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Pro Casserole Pot"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Pro Cast Iron Skillet"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Pro Ceramic Pot Large"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "Pro Charcuterie Board"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Pro Chef Knife"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Pro Chopsticks"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Pro Cloche"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Pro Cutensils Asian Turn"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Pro Cutting Board"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Pro Cutting Board Tool"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Pro Cutting Board Tool #22"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Pro Dutch Oven"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Pro Electric Oven"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Pro Filleting Knife"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Pro Food Thermometer"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "Pro Fork"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Pro Frying Pan"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Pro Funnel"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Pro Grater"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Pro Immersion Blender"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Pro Juicer"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Pro Juicer Tool"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Pro Kettle"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Pro Laddle"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "Pro Laddle Tool"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Pro Loaf Pan"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Pro Measuring Cup"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Pro Measuring Cup Tool"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Pro Measuring Spoon"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Pro Measuring Spoon Tool"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "Pro Measuring Spoon Tool #42"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Pro Measuring Spoon Tool #43"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Pro Measuring Spoons"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Pro Measuring Spoons Tool"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Pro Measuring Spoons Tool #46"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Pro Measuring Spoons Tool #47"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Pro Meat Mallet"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Pro Melon Baller"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Pro Mesh Strainer"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Pro Microwave"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Pro Misc Ice Tray"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Pro Muffin Tray"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Pro Naikiri Knife"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Pro Oven Mitts"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Pro Pan Saute Pan"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Pro Pan Skillet"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Pro Pan Wok"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "Pro Pan"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Pro Paring Knife"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Pro Peeler"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Pro Peeling Knife"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Pro Peeling Knife Tool"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Pro Peeling Knife Tool #64"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Pro Plate Oval"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Pro Plate Oval Tool"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Pro Plate Rectangle"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "Pro Pot Holder"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Pro Rolling Pin"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Pro Rubber Spatula"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Pro Salmon Knife"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "Pro Santoku Knife"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Pro Skimmer"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Pro Spatula"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Pro Spatula Tool"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Pro Spoon"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Pro Steak Knife"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Pro Stock Pot"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Pro Strainer"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Pro Toaster Oven"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Pro Toaster"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Pro Tomato Knife"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Pro Tongs"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Pro Tongs Tool"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Pro Utility Knife"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Pro Whisk"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Pro Wooden Spoon"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Home Cutting Board"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Home Dishrack Plates"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Home Dishrack"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Home Kettle"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Home Kitchen Knife"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Home Lid"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Home Oven Glove"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Home Pan"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Home Papertowel Holder"
+        }
+      ]
+    },
+    {
+      "category": "Household, Care & Lifestyle",
+      "rack_id": "Floor2_RackD",
+      "floor": 2,
+      "aisle": "Aisle 8 (East)",
+      "strategy": "Shelf 1 heavy detergents, cleaners & storage bins -> Shelf 2 paper goods, sponges & cleaning tools -> Shelf 3 bath, hair & skincare -> Shelf 4 oral care & personal hygiene -> Shelf 5 home decor, stationery & lifestyle.",
+      "placements": [
+        {
+          "rack_slot": 1,
+          "shelf_number": 1,
+          "shelf_slot": 1,
+          "product_name": "Beauty Bottle Lip Gloss"
+        },
+        {
+          "rack_slot": 2,
+          "shelf_number": 1,
+          "shelf_slot": 2,
+          "product_name": "Beauty Bottle Lipstick"
+        },
+        {
+          "rack_slot": 3,
+          "shelf_number": 1,
+          "shelf_slot": 3,
+          "product_name": "Beauty Bottle Lipstick Item"
+        },
+        {
+          "rack_slot": 4,
+          "shelf_number": 1,
+          "shelf_slot": 4,
+          "product_name": "Beauty Bottle Maskara"
+        },
+        {
+          "rack_slot": 5,
+          "shelf_number": 1,
+          "shelf_slot": 5,
+          "product_name": "Beauty Bottle Nail Polish"
+        },
+        {
+          "rack_slot": 6,
+          "shelf_number": 1,
+          "shelf_slot": 6,
+          "product_name": "Beauty Bottle Perfume"
+        },
+        {
+          "rack_slot": 7,
+          "shelf_number": 1,
+          "shelf_slot": 7,
+          "product_name": "Beauty Brush Angle Shader"
+        },
+        {
+          "rack_slot": 8,
+          "shelf_number": 1,
+          "shelf_slot": 8,
+          "product_name": "Beauty Brush Blender Sponge"
+        },
+        {
+          "rack_slot": 9,
+          "shelf_number": 1,
+          "shelf_slot": 9,
+          "product_name": "Beauty Brush Blender Sponge Item"
+        },
+        {
+          "rack_slot": 10,
+          "shelf_number": 1,
+          "shelf_slot": 10,
+          "product_name": "Beauty Brush Concealer"
+        },
+        {
+          "rack_slot": 11,
+          "shelf_number": 1,
+          "shelf_slot": 11,
+          "product_name": "Beauty Brush Large Blender"
+        },
+        {
+          "rack_slot": 12,
+          "shelf_number": 1,
+          "shelf_slot": 12,
+          "product_name": "Beauty Brush Large Blush"
+        },
+        {
+          "rack_slot": 13,
+          "shelf_number": 1,
+          "shelf_slot": 13,
+          "product_name": "Beauty Brush Large Fan"
+        },
+        {
+          "rack_slot": 14,
+          "shelf_number": 1,
+          "shelf_slot": 14,
+          "product_name": "Beauty Brush Lip Liner"
+        },
+        {
+          "rack_slot": 15,
+          "shelf_number": 1,
+          "shelf_slot": 15,
+          "product_name": "Beauty Brush Pencil"
+        },
+        {
+          "rack_slot": 16,
+          "shelf_number": 1,
+          "shelf_slot": 16,
+          "product_name": "Beauty Brush Shader"
+        },
+        {
+          "rack_slot": 17,
+          "shelf_number": 1,
+          "shelf_slot": 17,
+          "product_name": "Beauty Brush Spoole Maskara"
+        },
+        {
+          "rack_slot": 18,
+          "shelf_number": 1,
+          "shelf_slot": 18,
+          "product_name": "Beauty Brush Wooden Powder"
+        },
+        {
+          "rack_slot": 19,
+          "shelf_number": 1,
+          "shelf_slot": 19,
+          "product_name": "Beauty Cleaning Cotton Tip"
+        },
+        {
+          "rack_slot": 20,
+          "shelf_number": 1,
+          "shelf_slot": 20,
+          "product_name": "Beauty Cleaning Cotton Tips"
+        },
+        {
+          "rack_slot": 21,
+          "shelf_number": 2,
+          "shelf_slot": 1,
+          "product_name": "Beauty Cleaning Pads"
+        },
+        {
+          "rack_slot": 22,
+          "shelf_number": 2,
+          "shelf_slot": 2,
+          "product_name": "Beauty Container Bag Open"
+        },
+        {
+          "rack_slot": 23,
+          "shelf_number": 2,
+          "shelf_slot": 3,
+          "product_name": "Beauty Lotion Bottle Large"
+        },
+        {
+          "rack_slot": 24,
+          "shelf_number": 2,
+          "shelf_slot": 4,
+          "product_name": "Beauty Lotion Bottle Small"
+        },
+        {
+          "rack_slot": 25,
+          "shelf_number": 2,
+          "shelf_slot": 5,
+          "product_name": "Beauty Lotion Cylinder"
+        },
+        {
+          "rack_slot": 26,
+          "shelf_number": 2,
+          "shelf_slot": 6,
+          "product_name": "Beauty Lotion Tube"
+        },
+        {
+          "rack_slot": 27,
+          "shelf_number": 2,
+          "shelf_slot": 7,
+          "product_name": "Beauty Lotion Tube Item"
+        },
+        {
+          "rack_slot": 28,
+          "shelf_number": 2,
+          "shelf_slot": 8,
+          "product_name": "Beauty Lotion Upright Conta"
+        },
+        {
+          "rack_slot": 29,
+          "shelf_number": 2,
+          "shelf_slot": 9,
+          "product_name": "Beauty Make Up Cream"
+        },
+        {
+          "rack_slot": 30,
+          "shelf_number": 2,
+          "shelf_slot": 10,
+          "product_name": "Beauty Make Up Cream Item"
+        },
+        {
+          "rack_slot": 31,
+          "shelf_number": 2,
+          "shelf_slot": 11,
+          "product_name": "Beauty Make Up Pallete Open"
+        },
+        {
+          "rack_slot": 32,
+          "shelf_number": 2,
+          "shelf_slot": 12,
+          "product_name": "Beauty Make Up Pallete Open Item"
+        },
+        {
+          "rack_slot": 33,
+          "shelf_number": 2,
+          "shelf_slot": 13,
+          "product_name": "Beauty Make Up Pallete Open Item #33"
+        },
+        {
+          "rack_slot": 34,
+          "shelf_number": 2,
+          "shelf_slot": 14,
+          "product_name": "Beauty Make Up Pallete Open Item #34"
+        },
+        {
+          "rack_slot": 35,
+          "shelf_number": 2,
+          "shelf_slot": 15,
+          "product_name": "Beauty Make Up Pallete"
+        },
+        {
+          "rack_slot": 36,
+          "shelf_number": 2,
+          "shelf_slot": 16,
+          "product_name": "Beauty Make Up Pallete Item"
+        },
+        {
+          "rack_slot": 37,
+          "shelf_number": 2,
+          "shelf_slot": 17,
+          "product_name": "Beauty Make Up Powder Open"
+        },
+        {
+          "rack_slot": 38,
+          "shelf_number": 2,
+          "shelf_slot": 18,
+          "product_name": "Beauty Mirror"
+        },
+        {
+          "rack_slot": 39,
+          "shelf_number": 2,
+          "shelf_slot": 19,
+          "product_name": "Beauty Tools File"
+        },
+        {
+          "rack_slot": 40,
+          "shelf_number": 3,
+          "shelf_slot": 1,
+          "product_name": "Beauty Tools Finger Seperat"
+        },
+        {
+          "rack_slot": 41,
+          "shelf_number": 3,
+          "shelf_slot": 2,
+          "product_name": "Beauty Tools Lash Brush"
+        },
+        {
+          "rack_slot": 42,
+          "shelf_number": 3,
+          "shelf_slot": 3,
+          "product_name": "Beauty Tweezer"
+        },
+        {
+          "rack_slot": 43,
+          "shelf_number": 3,
+          "shelf_slot": 4,
+          "product_name": "Bath Bath"
+        },
+        {
+          "rack_slot": 44,
+          "shelf_number": 3,
+          "shelf_slot": 5,
+          "product_name": "Bath Candle"
+        },
+        {
+          "rack_slot": 45,
+          "shelf_number": 3,
+          "shelf_slot": 6,
+          "product_name": "Bath Container Bathroom A"
+        },
+        {
+          "rack_slot": 46,
+          "shelf_number": 3,
+          "shelf_slot": 7,
+          "product_name": "Bath Container Bathroom A Item"
+        },
+        {
+          "rack_slot": 47,
+          "shelf_number": 3,
+          "shelf_slot": 8,
+          "product_name": "Bath Container Bathroom A Item #47"
+        },
+        {
+          "rack_slot": 48,
+          "shelf_number": 3,
+          "shelf_slot": 9,
+          "product_name": "Bath Container Bathroom B"
+        },
+        {
+          "rack_slot": 49,
+          "shelf_number": 3,
+          "shelf_slot": 10,
+          "product_name": "Bath Container Bathroom B Item"
+        },
+        {
+          "rack_slot": 50,
+          "shelf_number": 3,
+          "shelf_slot": 11,
+          "product_name": "Bath Container Bathroom B Item #50"
+        },
+        {
+          "rack_slot": 51,
+          "shelf_number": 3,
+          "shelf_slot": 12,
+          "product_name": "Bath Container Bathroom C"
+        },
+        {
+          "rack_slot": 52,
+          "shelf_number": 3,
+          "shelf_slot": 13,
+          "product_name": "Bath Container Bathroom C Item"
+        },
+        {
+          "rack_slot": 53,
+          "shelf_number": 3,
+          "shelf_slot": 14,
+          "product_name": "Bath Container Bathroom C Item #53"
+        },
+        {
+          "rack_slot": 54,
+          "shelf_number": 3,
+          "shelf_slot": 15,
+          "product_name": "Bath Container Bathroom D"
+        },
+        {
+          "rack_slot": 55,
+          "shelf_number": 3,
+          "shelf_slot": 16,
+          "product_name": "Bath Container Bathroom D Item"
+        },
+        {
+          "rack_slot": 56,
+          "shelf_number": 3,
+          "shelf_slot": 17,
+          "product_name": "Bath Container Bathroom D Item #56"
+        },
+        {
+          "rack_slot": 57,
+          "shelf_number": 3,
+          "shelf_slot": 18,
+          "product_name": "Bath Ducky"
+        },
+        {
+          "rack_slot": 58,
+          "shelf_number": 3,
+          "shelf_slot": 19,
+          "product_name": "Bath Mat"
+        },
+        {
+          "rack_slot": 59,
+          "shelf_number": 4,
+          "shelf_slot": 1,
+          "product_name": "Bath Mirror"
+        },
+        {
+          "rack_slot": 60,
+          "shelf_number": 4,
+          "shelf_slot": 2,
+          "product_name": "Bath Plant"
+        },
+        {
+          "rack_slot": 61,
+          "shelf_number": 4,
+          "shelf_slot": 3,
+          "product_name": "Bath Slippers"
+        },
+        {
+          "rack_slot": 62,
+          "shelf_number": 4,
+          "shelf_slot": 4,
+          "product_name": "Bath Toothbrush Blue"
+        },
+        {
+          "rack_slot": 63,
+          "shelf_number": 4,
+          "shelf_slot": 5,
+          "product_name": "Bath Toothbrush Cup Decor"
+        },
+        {
+          "rack_slot": 64,
+          "shelf_number": 4,
+          "shelf_slot": 6,
+          "product_name": "Bath Toothbrush Cup"
+        },
+        {
+          "rack_slot": 65,
+          "shelf_number": 4,
+          "shelf_slot": 7,
+          "product_name": "Bath Toothbrush Pink"
+        },
+        {
+          "rack_slot": 66,
+          "shelf_number": 4,
+          "shelf_slot": 8,
+          "product_name": "Bath Towel Blue"
+        },
+        {
+          "rack_slot": 67,
+          "shelf_number": 4,
+          "shelf_slot": 9,
+          "product_name": "Bath Towel Pink"
+        },
+        {
+          "rack_slot": 68,
+          "shelf_number": 4,
+          "shelf_slot": 10,
+          "product_name": "Bath Towel Stacked"
+        },
+        {
+          "rack_slot": 69,
+          "shelf_number": 4,
+          "shelf_slot": 11,
+          "product_name": "Bath Towel Yellow"
+        },
+        {
+          "rack_slot": 70,
+          "shelf_number": 4,
+          "shelf_slot": 12,
+          "product_name": "Home Boots"
+        },
+        {
+          "rack_slot": 71,
+          "shelf_number": 4,
+          "shelf_slot": 13,
+          "product_name": "Home Cobblestones"
+        },
+        {
+          "rack_slot": 72,
+          "shelf_number": 4,
+          "shelf_slot": 14,
+          "product_name": "Home Fence Corner"
+        },
+        {
+          "rack_slot": 73,
+          "shelf_number": 4,
+          "shelf_slot": 15,
+          "product_name": "Home Fence Open Long"
+        },
+        {
+          "rack_slot": 74,
+          "shelf_number": 4,
+          "shelf_slot": 16,
+          "product_name": "Home Fence Open Wide Long"
+        },
+        {
+          "rack_slot": 75,
+          "shelf_number": 4,
+          "shelf_slot": 17,
+          "product_name": "Home Fence Open"
+        },
+        {
+          "rack_slot": 76,
+          "shelf_number": 4,
+          "shelf_slot": 18,
+          "product_name": "Home Fence Post"
+        },
+        {
+          "rack_slot": 77,
+          "shelf_number": 4,
+          "shelf_slot": 19,
+          "product_name": "Home Fence Rails Long"
+        },
+        {
+          "rack_slot": 78,
+          "shelf_number": 5,
+          "shelf_slot": 1,
+          "product_name": "Home Fence Rails"
+        },
+        {
+          "rack_slot": 79,
+          "shelf_number": 5,
+          "shelf_slot": 2,
+          "product_name": "Home Fence Straight Long"
+        },
+        {
+          "rack_slot": 80,
+          "shelf_number": 5,
+          "shelf_slot": 3,
+          "product_name": "Home Fence Straight"
+        },
+        {
+          "rack_slot": 81,
+          "shelf_number": 5,
+          "shelf_slot": 4,
+          "product_name": "Home Fence Wide Long"
+        },
+        {
+          "rack_slot": 82,
+          "shelf_number": 5,
+          "shelf_slot": 5,
+          "product_name": "Home Foliage A"
+        },
+        {
+          "rack_slot": 83,
+          "shelf_number": 5,
+          "shelf_slot": 6,
+          "product_name": "Home Foliage B"
+        },
+        {
+          "rack_slot": 84,
+          "shelf_number": 5,
+          "shelf_slot": 7,
+          "product_name": "Home Gate Double Left"
+        },
+        {
+          "rack_slot": 85,
+          "shelf_number": 5,
+          "shelf_slot": 8,
+          "product_name": "Home Gate Double Right"
+        },
+        {
+          "rack_slot": 86,
+          "shelf_number": 5,
+          "shelf_slot": 9,
+          "product_name": "Home Gate Single"
+        },
+        {
+          "rack_slot": 87,
+          "shelf_number": 5,
+          "shelf_slot": 10,
+          "product_name": "Home House"
+        },
+        {
+          "rack_slot": 88,
+          "shelf_number": 5,
+          "shelf_slot": 11,
+          "product_name": "Home Letter"
+        },
+        {
+          "rack_slot": 89,
+          "shelf_number": 5,
+          "shelf_slot": 12,
+          "product_name": "Home Mailbox"
+        },
+        {
+          "rack_slot": 90,
+          "shelf_number": 5,
+          "shelf_slot": 13,
+          "product_name": "Home Package"
+        },
+        {
+          "rack_slot": 91,
+          "shelf_number": 5,
+          "shelf_slot": 14,
+          "product_name": "Home Tree Large"
+        },
+        {
+          "rack_slot": 92,
+          "shelf_number": 5,
+          "shelf_slot": 15,
+          "product_name": "Home Tree"
+        },
+        {
+          "rack_slot": 93,
+          "shelf_number": 5,
+          "shelf_slot": 16,
+          "product_name": "Daily Alarm Clock"
+        },
+        {
+          "rack_slot": 94,
+          "shelf_number": 5,
+          "shelf_slot": 17,
+          "product_name": "Daily Barbecue"
+        },
+        {
+          "rack_slot": 95,
+          "shelf_number": 5,
+          "shelf_slot": 18,
+          "product_name": "Daily Baseball Bat"
+        },
+        {
+          "rack_slot": 96,
+          "shelf_number": 5,
+          "shelf_slot": 19,
+          "product_name": "Daily Bird House"
+        }
+      ]
+    }
+  ]
+}

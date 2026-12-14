@@ -1,0 +1,962 @@
+[
+  {
+    "plan_slot": 1,
+    "name": "Chocolate Bar (Quaternius)",
+    "side": "front",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_bar_quaternius.glb",
+    "price": 150
+  },
+  {
+    "plan_slot": 2,
+    "name": "Chocolate (jeremy)",
+    "side": "front",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_jeremy.glb",
+    "price": 127
+  },
+  {
+    "plan_slot": 3,
+    "name": "Chocolate Bars (Chris Ross)",
+    "side": "front",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_bars_chris_ross.glb",
+    "price": 189
+  },
+  {
+    "plan_slot": 4,
+    "name": "Truffle chocolate",
+    "side": "front",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_truffle_chocolate.glb",
+    "price": 156
+  },
+  {
+    "plan_slot": 5,
+    "name": "Chocolate Bar Squares",
+    "side": "front",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_bar_squares.glb",
+    "price": 193
+  },
+  {
+    "plan_slot": 6,
+    "name": "Milk Chocolate Bar",
+    "side": "front",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_milk_chocolate_bar.glb",
+    "price": 195
+  },
+  {
+    "plan_slot": 7,
+    "name": "Chocolate Bar Break",
+    "side": "front",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_bar_break.glb",
+    "price": 217
+  },
+  {
+    "plan_slot": 8,
+    "name": "Chocolate Wrapper",
+    "side": "front",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_wrapper.glb",
+    "price": 224
+  },
+  {
+    "plan_slot": 9,
+    "name": "Artisan Chocolate Bar",
+    "side": "front",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_artisan_chocolate_bar.glb",
+    "price": 21
+  },
+  {
+    "plan_slot": 10,
+    "name": "Dark Chocolate Bar",
+    "side": "front",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_dark_chocolate_bar.glb",
+    "price": 23
+  },
+  {
+    "plan_slot": 11,
+    "name": "Classic Chocolate",
+    "side": "front",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_classic_chocolate.glb",
+    "price": 35
+  },
+  {
+    "plan_slot": 12,
+    "name": "Heart Chocolates",
+    "side": "front",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_heart_chocolates.glb",
+    "price": 47
+  },
+  {
+    "plan_slot": 13,
+    "name": "Candy Bar Wrapper",
+    "side": "front",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_bar_wrapper.glb",
+    "price": 69
+  },
+  {
+    "plan_slot": 14,
+    "name": "Wrapped Candy",
+    "side": "front",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_wrapped_candy.glb",
+    "price": 66
+  },
+  {
+    "plan_slot": 15,
+    "name": "Fruit Candy",
+    "side": "front",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_fruit_candy.glb",
+    "price": 73
+  },
+  {
+    "plan_slot": 16,
+    "name": "Candy Cane Classic",
+    "side": "front",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_cane_classic.glb",
+    "price": 125
+  },
+  {
+    "plan_slot": 17,
+    "name": "Candy Cane Red",
+    "side": "front",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_cane_red.glb",
+    "price": 122
+  },
+  {
+    "plan_slot": 18,
+    "name": "Candy Cane Mint",
+    "side": "front",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_cane_mint.glb",
+    "price": 144
+  },
+  {
+    "plan_slot": 19,
+    "name": "Peppermint Swirl",
+    "side": "front",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_peppermint_swirl.glb",
+    "price": 166
+  },
+  {
+    "plan_slot": 20,
+    "name": "Peppermint Candy",
+    "side": "front",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_peppermint_candy.glb",
+    "price": 183
+  },
+  {
+    "plan_slot": 21,
+    "name": "Chewy Candy",
+    "side": "front",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chewy_candy.glb",
+    "price": 175
+  },
+  {
+    "plan_slot": 22,
+    "name": "Hard Candy",
+    "side": "front",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_hard_candy.glb",
+    "price": 187
+  },
+  {
+    "plan_slot": 23,
+    "name": "Gummy Bear",
+    "side": "front",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_gummy_bear.glb",
+    "price": 204
+  },
+  {
+    "plan_slot": 24,
+    "name": "Swirl Lollipop",
+    "side": "front",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_swirl_lollipop.glb",
+    "price": 241
+  },
+  {
+    "plan_slot": 25,
+    "name": "Strawberry Lollipop",
+    "side": "front",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_strawberry_lollipop.glb",
+    "price": 43
+  },
+  {
+    "plan_slot": 26,
+    "name": "Cherry Lollipop",
+    "side": "front",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_cherry_lollipop.glb",
+    "price": 40
+  },
+  {
+    "plan_slot": 27,
+    "name": "Blue Lollipop",
+    "side": "front",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_blue_lollipop.glb",
+    "price": 47
+  },
+  {
+    "plan_slot": 28,
+    "name": "Rainbow Lollipop",
+    "side": "front",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_rainbow_lollipop.glb",
+    "price": 79
+  },
+  {
+    "plan_slot": 29,
+    "name": "Lollipops Pack",
+    "side": "front",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_lollipops_pack.glb",
+    "price": 86
+  },
+  {
+    "plan_slot": 30,
+    "name": "Ring Pop",
+    "side": "front",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_ring_pop.glb",
+    "price": 73
+  },
+  {
+    "plan_slot": 31,
+    "name": "Candy Corn Classic",
+    "side": "front",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_corn_classic.glb",
+    "price": 140
+  },
+  {
+    "plan_slot": 32,
+    "name": "Candy Corn Trio",
+    "side": "front",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_corn_trio.glb",
+    "price": 142
+  },
+  {
+    "plan_slot": 33,
+    "name": "Candy Corn Mini",
+    "side": "front",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_corn_mini.glb",
+    "price": 159
+  },
+  {
+    "plan_slot": 34,
+    "name": "Candy Corn Bag",
+    "side": "front",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_candy_corn_bag.glb",
+    "price": 171
+  },
+  {
+    "plan_slot": 35,
+    "name": "Cotton Candy Pink",
+    "side": "front",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_cotton_candy_pink.glb",
+    "price": 203
+  },
+  {
+    "plan_slot": 36,
+    "name": "Cotton Candy Blue",
+    "side": "front",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_cotton_candy_blue.glb",
+    "price": 220
+  },
+  {
+    "plan_slot": 37,
+    "name": "Bubble Gum",
+    "side": "front",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_bubble_gum.glb",
+    "price": 202
+  },
+  {
+    "plan_slot": 38,
+    "name": "Marshmallows",
+    "side": "front",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_marshmallows.glb",
+    "price": 229
+  },
+  {
+    "plan_slot": 39,
+    "name": "Love Candies",
+    "side": "front",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_love_candies.glb",
+    "price": 246
+  },
+  {
+    "plan_slot": 40,
+    "name": "Chocolate Chip Cookie",
+    "side": "front",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_chip_cookie.glb",
+    "price": 68
+  },
+  {
+    "plan_slot": 41,
+    "name": "Chocolate Chunk Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_chunk_cookie.glb",
+    "price": 90
+  },
+  {
+    "plan_slot": 42,
+    "name": "Oatmeal Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_oatmeal_cookie.glb",
+    "price": 67
+  },
+  {
+    "plan_slot": 43,
+    "name": "Crunchy Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_crunchy_cookie.glb",
+    "price": 84
+  },
+  {
+    "plan_slot": 44,
+    "name": "Butter Biscuit",
+    "side": "front",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_butter_biscuit.glb",
+    "price": 101
+  },
+  {
+    "plan_slot": 45,
+    "name": "Oreos Pack",
+    "side": "front",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_oreos_pack.glb",
+    "price": 98
+  },
+  {
+    "plan_slot": 46,
+    "name": "Sandwich Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_sandwich_cookie.glb",
+    "price": 140
+  },
+  {
+    "plan_slot": 47,
+    "name": "Fortune Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_fortune_cookie.glb",
+    "price": 152
+  },
+  {
+    "plan_slot": 48,
+    "name": "Crispy Fortune Cookie",
+    "side": "front",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_crispy_fortune_cookie.glb",
+    "price": 204
+  },
+  {
+    "plan_slot": 49,
+    "name": "Gingerbread Man",
+    "side": "back",
+    "shelf": 1,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_gingerbread_man.glb",
+    "price": 191
+  },
+  {
+    "plan_slot": 50,
+    "name": "Box of Popcorn",
+    "side": "back",
+    "shelf": 1,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_box_of_popcorn.glb",
+    "price": 203
+  },
+  {
+    "plan_slot": 51,
+    "name": "Salted Pretzel",
+    "side": "back",
+    "shelf": 1,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_salted_pretzel.glb",
+    "price": 220
+  },
+  {
+    "plan_slot": 52,
+    "name": "Pretzel Twist",
+    "side": "back",
+    "shelf": 1,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_pretzel_twist.glb",
+    "price": 232
+  },
+  {
+    "plan_slot": 53,
+    "name": "Potato Chips Bag",
+    "side": "back",
+    "shelf": 1,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_potato_chips_bag.glb",
+    "price": 24
+  },
+  {
+    "plan_slot": 54,
+    "name": "Pop Tarts",
+    "side": "back",
+    "shelf": 1,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_pop_tarts.glb",
+    "price": 246
+  },
+  {
+    "plan_slot": 55,
+    "name": "Toaster Pastry",
+    "side": "back",
+    "shelf": 1,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_toaster_pastry.glb",
+    "price": 48
+  },
+  {
+    "plan_slot": 56,
+    "name": "Sugar Donut",
+    "side": "back",
+    "shelf": 1,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_sugar_donut.glb",
+    "price": 50
+  },
+  {
+    "plan_slot": 57,
+    "name": "Vanilla Donut",
+    "side": "back",
+    "shelf": 2,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_vanilla_donut.glb",
+    "price": 77
+  },
+  {
+    "plan_slot": 58,
+    "name": "Rainbow Donut",
+    "side": "back",
+    "shelf": 2,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_rainbow_donut.glb",
+    "price": 94
+  },
+  {
+    "plan_slot": 59,
+    "name": "Chocolate Frosted Donut",
+    "side": "back",
+    "shelf": 2,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_chocolate_frosted_donut.glb",
+    "price": 161
+  },
+  {
+    "plan_slot": 60,
+    "name": "Glazed Donut",
+    "side": "back",
+    "shelf": 2,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_glazed_donut.glb",
+    "price": 123
+  },
+  {
+    "plan_slot": 61,
+    "name": "Box O Donuts",
+    "side": "back",
+    "shelf": 2,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_box_o_donuts.glb",
+    "price": 140
+  },
+  {
+    "plan_slot": 62,
+    "name": "Triple Scoop Cone",
+    "side": "back",
+    "shelf": 2,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_triple_scoop_cone.glb",
+    "price": 182
+  },
+  {
+    "plan_slot": 63,
+    "name": "Single Scoop Cone",
+    "side": "back",
+    "shelf": 2,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_single_scoop_cone.glb",
+    "price": 199
+  },
+  {
+    "plan_slot": 64,
+    "name": "Soft Serve Cone",
+    "side": "back",
+    "shelf": 2,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_soft_serve_cone.glb",
+    "price": 206
+  },
+  {
+    "plan_slot": 65,
+    "name": "Choco Popsicle",
+    "side": "back",
+    "shelf": 3,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_choco_popsicle.glb",
+    "price": 218
+  },
+  {
+    "plan_slot": 66,
+    "name": "Fudge Popsicle",
+    "side": "back",
+    "shelf": 3,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_fudge_popsicle.glb",
+    "price": 235
+  },
+  {
+    "plan_slot": 67,
+    "name": "Fruit Popsicle",
+    "side": "back",
+    "shelf": 3,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_fruit_popsicle.glb",
+    "price": 252
+  },
+  {
+    "plan_slot": 68,
+    "name": "Assorted Popsicles",
+    "side": "back",
+    "shelf": 3,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_assorted_popsicles.glb",
+    "price": 49
+  },
+  {
+    "plan_slot": 69,
+    "name": "Round Crackers",
+    "side": "back",
+    "shelf": 3,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_round_crackers.glb",
+    "price": 46
+  },
+  {
+    "plan_slot": 70,
+    "name": "Square Crackers",
+    "side": "back",
+    "shelf": 3,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_square_crackers.glb",
+    "price": 68
+  },
+  {
+    "plan_slot": 71,
+    "name": "Cashew Pack",
+    "side": "back",
+    "shelf": 3,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_cashew_pack.glb",
+    "price": 65
+  },
+  {
+    "plan_slot": 72,
+    "name": "Roasted Peanuts",
+    "side": "back",
+    "shelf": 3,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_roasted_peanuts.glb",
+    "price": 102
+  },
+  {
+    "plan_slot": 73,
+    "name": "Salted Peanuts",
+    "side": "back",
+    "shelf": 4,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_salted_peanuts.glb",
+    "price": 114
+  },
+  {
+    "plan_slot": 74,
+    "name": "Hazelnut Pack",
+    "side": "back",
+    "shelf": 4,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_hazelnut_pack.glb",
+    "price": 126
+  },
+  {
+    "plan_slot": 75,
+    "name": "Raisin Pack",
+    "side": "back",
+    "shelf": 4,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/pp_raisin_pack.glb",
+    "price": 133
+  },
+  {
+    "plan_slot": 76,
+    "name": "Select Candy Bar Wrapper",
+    "side": "back",
+    "shelf": 4,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_candy_bar_wrapper.glb",
+    "price": 215
+  },
+  {
+    "plan_slot": 77,
+    "name": "Select Candy Bar",
+    "side": "back",
+    "shelf": 4,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_candy_bar.glb",
+    "price": 192
+  },
+  {
+    "plan_slot": 78,
+    "name": "Select Chocolate Wrapper",
+    "side": "back",
+    "shelf": 4,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_chocolate_wrapper.glb",
+    "price": 249
+  },
+  {
+    "plan_slot": 79,
+    "name": "Select Chocolate",
+    "side": "back",
+    "shelf": 4,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_chocolate.glb",
+    "price": 226
+  },
+  {
+    "plan_slot": 80,
+    "name": "Select Cookie",
+    "side": "back",
+    "shelf": 4,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_cookie.glb",
+    "price": 228
+  },
+  {
+    "plan_slot": 81,
+    "name": "Select Donut",
+    "side": "back",
+    "shelf": 5,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_donut_sprinkles.glb",
+    "price": 240
+  },
+  {
+    "plan_slot": 82,
+    "name": "Select Donut Snack",
+    "side": "back",
+    "shelf": 5,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_donut.glb",
+    "price": 47
+  },
+  {
+    "plan_slot": 83,
+    "name": "Select Fries Empty",
+    "side": "back",
+    "shelf": 5,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_fries_empty.glb",
+    "price": 64
+  },
+  {
+    "plan_slot": 84,
+    "name": "Select Fries",
+    "side": "back",
+    "shelf": 5,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_fries.glb",
+    "price": 51
+  },
+  {
+    "plan_slot": 85,
+    "name": "Select Ginger Bread",
+    "side": "back",
+    "shelf": 5,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_ginger_bread.glb",
+    "price": 103
+  },
+  {
+    "plan_slot": 86,
+    "name": "Select Ice Cream",
+    "side": "back",
+    "shelf": 5,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_ice_cream.glb",
+    "price": 105
+  },
+  {
+    "plan_slot": 87,
+    "name": "Select Lollypop",
+    "side": "back",
+    "shelf": 5,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_lollypop.glb",
+    "price": 117
+  },
+  {
+    "plan_slot": 88,
+    "name": "Select Popsicle",
+    "side": "back",
+    "shelf": 5,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_popsicle_chocolate.glb",
+    "price": 134
+  },
+  {
+    "plan_slot": 89,
+    "name": "Select Popsicle Snack",
+    "side": "back",
+    "shelf": 6,
+    "slot": 1,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_popsicle.glb",
+    "price": 181
+  },
+  {
+    "plan_slot": 90,
+    "name": "Select Pudding",
+    "side": "back",
+    "shelf": 6,
+    "slot": 2,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_pudding.glb",
+    "price": 163
+  },
+  {
+    "plan_slot": 91,
+    "name": "Select Rice Ball",
+    "side": "back",
+    "shelf": 6,
+    "slot": 3,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_rice_ball.glb",
+    "price": 190
+  },
+  {
+    "plan_slot": 92,
+    "name": "Select Sundae",
+    "side": "back",
+    "shelf": 6,
+    "slot": 4,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_sundae.glb",
+    "price": 192
+  },
+  {
+    "plan_slot": 93,
+    "name": "Select Whipped Cream",
+    "side": "back",
+    "shelf": 6,
+    "slot": 5,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kk_whipped_cream.glb",
+    "price": 244
+  },
+  {
+    "plan_slot": 94,
+    "name": "Fresh Fries",
+    "side": "back",
+    "shelf": 6,
+    "slot": 6,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kf_fries.glb",
+    "price": 216
+  },
+  {
+    "plan_slot": 95,
+    "name": "Fresh Lollypop",
+    "side": "back",
+    "shelf": 6,
+    "slot": 7,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kf_lollypop.glb",
+    "price": 248
+  },
+  {
+    "plan_slot": 96,
+    "name": "Fresh Rice Ball",
+    "side": "back",
+    "shelf": 6,
+    "slot": 8,
+    "shelf_total": 8,
+    "model_path": "./assets/rack_d_snacks/kf_rice_ball.glb",
+    "price": 30
+  }
+]
