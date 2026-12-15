@@ -270,7 +270,54 @@
     import { createMobileControls } from './assets/js/mobile-controls.js';
     import { createMinimap } from './assets/js/minimap.js?v=20261213c';
     import { createCheckoutStations } from './assets/js/checkout-station.js';
-    import { createNpcShopperManager } from './assets/js/npc-shoppers.js?v=20261213b';
+    import { createNpcShopperManager } from './assets/js/npc-shoppers.js?v=20261214a';
+    import {
+      RACK_DEFS,
+      RACK_CENTER_COORDS,
+      RACK_SIGN_META,
+      RACK_PREFIX_META,
+      NAV_COLS,
+      NAV_ROWS,
+      NAV_MIN_X,
+      NAV_MAX_X,
+      NAV_MIN_Z,
+      NAV_MAX_Z,
+      NAV_GRID_RES,
+      F2_FLOOR_LIFT,
+      DEFAULT_STAIR_BOUNDS,
+      getDefaultStockForMeta,
+      computeCartReturnPlan,
+      worldToCell,
+      computeZoneStats,
+    } from './assets/js/store-catalog-meta.js';
+    import {
+      PRODUCT_STOCK_KEY,
+      MINI_CART_KEY,
+      CHECKLIST_KEY,
+      SKU_TELEMETRY_V1_KEY,
+      SKU_TELEMETRY_V2_KEY,
+      HEATMAP_V1_KEY,
+      HEATMAP_V2_KEY,
+      RESTOCK_ALERTS_V1_KEY,
+      RESTOCK_ALERTS_V2_KEY,
+      SYNC_CHANNEL_NAME,
+      HEATMAP_HALF_LIFE_MS,
+      toLocalDateKey,
+      readTelemetryV2Store,
+      projectTelemetryV1FromV2,
+      commitTelemetryBatch,
+      createExposureAccumulator,
+      recordExposureTick,
+      flushExposureAccumulator,
+      readHeatmapV2Store,
+      writeHeatmapV2Store,
+      applyWallClockHeatmapDecay,
+      updateHeatmapDailyStore,
+      readRestockAlertsV2,
+      writeRestockAlertsV2,
+      syncAlertForStock as syncAlertForStockV2,
+      reconcileAllAlerts as reconcileAllAlertsV2,
+    } from './assets/js/telemetry-store.js';
     import {
       applySubtleFog,
       batchStaticStructuralMeshes,
@@ -331,7 +378,7 @@
     renderer.domElement.addEventListener('webglcontextrestored', () => {
       webglContextLost = false;
       const st = document.getElementById('loadStatus');
-      if (st && storeData) st.textContent = `Store Ready • ${storeData.products.length} Products`;
+      if (st && rackCatalog.length > 0) st.textContent = `Store Ready • ${rackCatalog.length} Products`;
     });
 
     const routeAssets = createRouteAssetPool();
@@ -460,8 +507,6 @@
       mesh.material = [rackSandalMat, rackEdgeMat];
     }
 
-    let storeData = null;
-    const productBySku = new Map();
     const productMeshes = [];
     const nodeBySku = new Map();
     const stairsWalkableMeshes = [];
@@ -484,22 +529,15 @@
     const _downDir = new THREE.Vector3(0, -1, 0);
     const _refPos = new THREE.Vector3();
     const _centerNdc = new THREE.Vector2(0, 0);
-    const rackCenters = [
-      { id: 'Floor1_RackA', floor: 1, label: 'Produce, Bakery & Dairy', pos: new THREE.Vector3(-2.55, 0.6, 0) },
-      { id: 'Floor1_RackB', floor: 1, label: 'Dry Groceries', pos: new THREE.Vector3(-0.85, 0.6, 0) },
-      { id: 'Floor1_RackC', floor: 1, label: 'Beverages & Snacks', pos: new THREE.Vector3(0.85, 0.6, 0) },
-      { id: 'Floor1_RackD', floor: 1, label: 'Dry Groceries', pos: new THREE.Vector3(2.55, 0.6, 0) },
-      { id: 'Floor2_RackA', floor: 2, label: 'Packaged Goods', pos: new THREE.Vector3(-2.55, 3.8, 0) },
-      { id: 'Floor2_RackB', floor: 2, label: 'Cookware & Confectionery', pos: new THREE.Vector3(-0.85, 3.8, 0) },
-      { id: 'Floor2_RackC', floor: 2, label: 'Packaged Goods', pos: new THREE.Vector3(0.85, 3.8, 0) },
-      { id: 'Floor2_RackD', floor: 2, label: 'Household, Care & Stationery', pos: new THREE.Vector3(2.55, 3.8, 0) },
-    ];
+    const rackCenters = RACK_CENTER_COORDS.map((rc) => ({
+      ...rc,
+      pos: new THREE.Vector3(rc.x, rc.y, rc.z),
+    }));
 
     let activeSku = null;
     let activeSessionId = null;
     let sessionStartPromise = null;
     let highlightBox = null;
-    const cart = [];
 
     async function ensureSession() {
       if (activeSessionId) return activeSessionId;
@@ -533,58 +571,6 @@
     raycaster.far = 3.2;
     const pointer = new THREE.Vector2(0, 0);
     const keys = {};
-
-    // Null-safe no-op stub for removed supermarket feature UI IDs (Cart, List, Route, Search, OCR/QR, Admin, Minimap)
-    {
-      const REMOVED_IDS = new Set([
-        'btnQrScan', 'btnOcrScan', 'btnAdmin', 'searchBox', 'searchDd', 'btnHudDrawer', 'btnHudDrawerClose',
-        'hudRightDrawer',
-        'lookPanel', 'lookBody', 'scanBtn', 'reportEmptyBtn', 'pathPanel', 'pathText', 'nextStopBanner',
-        'nextStopTitle', 'nextStopItem', 'nextStopMeta', 'bannerEmptyBtn', 'recalcRouteBtn', 'clearRouteBtn',
-        'cartPanel', 'cartCount', 'cartTotal', 'cartList', 'checkoutBtn', 'cartStatusMsg',
-        'shoppingListPanel', 'listCount', 'planRouteBtn', 'shoppingList', 'listValidation',
-        'adminModal', 'adminLoginForm', 'adminLoginBox', 'adminPinInput', 'adminLoginBtn', 'adminAuthStatus',
-        'adminSessionBar', 'adminLockBtn', 'adminBody', 'admTabRestocks', 'admWsStatus', 'admRefreshRestocks',
-        'admRestockList', 'admTabAnalysis', 'admAnalysisBody', 'admTabHeatmap', 'hmStart', 'hmEnd', 'hmApplyBtn',
-        'admHeatmapList', 'admTabReports', 'repDailyBtn', 'repMonthlyBtn', 'repDateInput', 'repLoadBtn',
-        'repCsvBtn', 'repJsonBtn', 'admReportBody', 'toggleHeatmapBtn',
-        'qrModal', 'qrVideo', 'qrCamStatus', 'qrInput', 'qrApplyBtn',
-        'ocrModal', 'ocrVideo', 'ocrCanvas', 'ocrCamStatus', 'ocrCaptureBtn', 'ocrFileInput', 'ocrRawInput', 'ocrMatchBtn', 'ocrMatchResults',
-        'nearBanner', 'localizationHud', 'locSource', 'locDrift', 'locSteps', 'btnImuToggle'
-      ]);
-      const noop = () => { };
-      const stub2d = new Proxy({}, { get: () => noop });
-      const stubCache = new Map();
-      const makeStub = () => {
-        const s = {
-          style: {},
-          value: '',
-          textContent: '',
-          innerHTML: '',
-          disabled: false,
-          classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
-          setAttribute: noop,
-          addEventListener: noop,
-          removeEventListener: noop,
-          appendChild: noop,
-          querySelector: () => null,
-          querySelectorAll: () => [],
-          getContext: () => stub2d,
-          getBoundingClientRect: () => ({ left: 0, top: 0, width: 0, height: 0 }),
-        };
-        return s;
-      };
-      const origGetById = document.getElementById.bind(document);
-      document.getElementById = (id) => {
-        const el = origGetById(id);
-        if (el) return el;
-        if (REMOVED_IDS.has(id)) {
-          if (!stubCache.has(id)) stubCache.set(id, makeStub());
-          return stubCache.get(id);
-        }
-        return null;
-      };
-    }
 
     let stairDbg = { groundY: 0, grounded: true, vy: 0, hitMesh: 'none', headHit: 'none', blockedDir: 'none', camY: 1.32 };
     let dbgColEnabled = false;
@@ -904,14 +890,10 @@
     }
 
     window.focusFloor = (fl) => {
-      document.getElementById('btnFloor1').classList.toggle('active', fl === 1);
-      document.getElementById('btnFloor2').classList.toggle('active', fl === 2);
+      document.getElementById('btnFloor1')?.classList.toggle('active', fl === 1);
+      document.getElementById('btnFloor2')?.classList.toggle('active', fl === 2);
       activeSku = null;
       forceAimRecheck = true;
-      document.getElementById('lookBody').innerHTML = 'Point at any product on a shelf and click or press <strong>E</strong> to scan.';
-      document.getElementById('scanBtn').style.display = 'none';
-      const emptyBtn = document.getElementById('reportEmptyBtn');
-      if (emptyBtn) emptyBtn.style.display = 'none';
       man.vx = 0; man.vz = 0;
       if (fl === 1) {
         man.floor = 1; man.y = 0.0;
@@ -930,44 +912,9 @@
       updateChecklistNavigation();
     };
 
-    function applyLiveProductsStock(data) {
-      const items = data?.products;
-      if (!Array.isArray(items)) return;
-      for (const lp of items) {
-        const existing = productBySku.get(lp.sku);
-        if (existing) {
-          if (Number.isFinite(Number(lp.stock_qty))) existing.stock = Number(lp.stock_qty);
-          if (Number.isFinite(Number(lp.price))) existing.price = Number(lp.price);
-        }
-        if (storeData && Array.isArray(storeData.products)) {
-          const sp = storeData.products.find(x => x.sku === lp.sku);
-          if (sp) {
-            if (Number.isFinite(Number(lp.stock_qty))) sp.stock = Number(lp.stock_qty);
-            if (Number.isFinite(Number(lp.price))) sp.price = Number(lp.price);
-          }
-        }
-      }
-      if (activeSku) showProduct(activeSku);
-      if (typeof renderShoppingList === 'function' && Array.isArray(shoppingList) && shoppingList.length > 0) {
-        renderShoppingList();
-      }
-    }
-
-    async function syncLiveProductsFromApi() {
-      const apiBase = urlParams.get('api');
-      if (!apiBase || !apiBase.trim()) return null;
-      try {
-        const resp = await fetch(resolveApiUrl('/api/products?limit=200'));
-        if (!resp.ok) return null;
-        const data = await resp.json();
-        applyLiveProductsStock(data);
-        return data;
-      } catch (_e) {
-        return null;
-      }
-    }
-
     let storeReady = false;
+    let lastHeatmapTickWallMs = 0;
+    let lastExposureFlushWallMs = 0;
 
     async function init() {
       storeReady = false;
@@ -999,15 +946,10 @@
         const gltfLoader = new GLTFLoader();
         gltfLoader.setDRACOLoader(dracoLoader);
 
-        const storeJsonPromise = fetch('./data/store.json').then((res) => {
-          if (!res.ok) throw new Error(`store.json HTTP ${res.status}`);
-          return res.json();
-        });
         const modelsJsonPromise = fetch('./data/product_models.json').then((res) => {
           if (!res.ok) throw new Error(`product_models.json HTTP ${res.status}`);
           return res.json();
         });
-        const liveProductsPromise = syncLiveProductsFromApi();
         const glbPromise = new Promise((resolve, reject) => {
           gltfLoader.load(
             './models/supermarket_labeled.glb',
@@ -1033,10 +975,8 @@
           );
         });
 
-        const [loadedStoreData, productModelsData, liveProductsData, gltf] = await Promise.all([
-          storeJsonPromise,
+        const [productModelsData, gltf] = await Promise.all([
           modelsJsonPromise,
-          liveProductsPromise,
           glbPromise,
         ]);
 
@@ -1044,18 +984,15 @@
         if (barEl) barEl.style.width = '96%';
         if (progTextEl) progTextEl.textContent = '96% • Building store navigation';
 
-        storeData = loadedStoreData;
-        for (const p of storeData.products) {
-          productBySku.set(p.sku, { ...p });
-        }
-        if (liveProductsData) {
-          applyLiveProductsStock(liveProductsData);
+        const manifestList = Array.isArray(productModelsData?.products) ? productModelsData.products : [];
+        const manifestFloorBySku = new Map();
+        for (const entry of manifestList) {
+          if (entry?.sku) manifestFloorBySku.set(entry.sku, Number(entry.floor));
         }
 
         scene.add(gltf.scene);
         // Floor 2 walkable slab top surface is at Y=3.28m (3.12..3.28), whereas Floor 2 racks/products were placed at Y=3.20m.
         // Lift Floor 2 rack structures and product groups by +0.08m so racks sit flush on the Floor 2 floor instead of sinking.
-        const F2_FLOOR_LIFT = 0.08;
         const liftedRoots = new Set();
         gltf.scene.traverse((obj) => {
           const nm = (obj.name || '').toLowerCase();
@@ -1072,8 +1009,13 @@
         });
         gltf.scene.traverse((obj) => {
           if (obj.userData && obj.userData.sku) {
-            const pInfo = productBySku.get(obj.userData.sku);
-            if (pInfo && Number(pInfo.floor) === 2 && !nodeBySku.has(obj.userData.sku)) {
+            const sku = obj.userData.sku;
+            const fl = manifestFloorBySku.get(sku);
+            const isF2 = fl === 2 || (fl === undefined && (
+              String(obj.name || '').toLowerCase().includes('floor2') ||
+              new THREE.Box3().setFromObject(obj).min.y >= 2.8
+            ));
+            if (isF2 && !nodeBySku.has(sku)) {
               let cur = obj, underLifted = false;
               while (cur) {
                 if (liftedRoots.has(cur)) { underLifted = true; break; }
@@ -1092,7 +1034,6 @@
         const dynamicProductsRoot = new THREE.Group();
         dynamicProductsRoot.name = 'Rack_Dynamic_Products';
         scene.add(dynamicProductsRoot);
-        const manifestList = Array.isArray(productModelsData?.products) ? productModelsData.products : [];
         for (const entry of manifestList) {
           const pl = Array.isArray(entry.placements) && entry.placements.length > 0
             ? entry.placements[0]
@@ -1516,16 +1457,7 @@
         }
 
         const tRacksStart = performance.now();
-        await Promise.all([
-          populateRackFromLayout({ layoutUrl: './data/rack_a_layout.json', rackCenterX: -2.55, rackPrefix: 'Floor1_RackA', category: 'Fresh Produce' }),
-          populateRackFromLayout({ layoutUrl: './data/rack_b_layout.json', rackCenterX: -0.85, rackPrefix: 'Floor1_RackB', category: 'Bakery & Dairy' }),
-          populateRackFromLayout({ layoutUrl: './data/rack_c_layout.json', rackCenterX: 0.85, rackPrefix: 'Floor1_RackC', category: 'Beverages' }),
-          populateRackFromLayout({ layoutUrl: './data/rack_d_layout.json', rackCenterX: 2.55, rackPrefix: 'Floor1_RackD', category: 'Snacks & Confectionery' }),
-          populateRackFromLayout({ layoutUrl: './data/rack2_a_layout.json', rackCenterX: -2.55, rackPrefix: 'Floor2_RackA', category: 'Dry Groceries & Staples', floorBaseY: 3.28 }),
-          populateRackFromLayout({ layoutUrl: './data/rack2_b_layout.json', rackCenterX: -0.85, rackPrefix: 'Floor2_RackB', category: 'Packaged Goods', floorBaseY: 3.28 }),
-          populateRackFromLayout({ layoutUrl: './data/rack2_c_layout.json', rackCenterX: 0.85, rackPrefix: 'Floor2_RackC', category: 'Cookware & Kitchen', floorBaseY: 3.28 }),
-          populateRackFromLayout({ layoutUrl: './data/rack2_d_layout.json', rackCenterX: 2.55, rackPrefix: 'Floor2_RackD', category: 'Household, Care & Lifestyle', floorBaseY: 3.28 }),
-        ]);
+        await Promise.all(RACK_DEFS.map((def) => populateRackFromLayout(def)));
         console.log(`[Perf] All 8 racks populated in ${((performance.now() - tRacksStart) / 1000).toFixed(2)}s`);
         hydrateRackProductStock();
 
@@ -1656,16 +1588,7 @@
         });
 
         // Fix hanging aisle & rack signs so both sides read left-to-right on Floor 1 & Floor 2
-        const rackSignMeta = {
-          floor1_racka: ['FRESH PRODUCE', 'Floor 1 • Rack A'],
-          floor1_rackb: ['BAKERY & DAIRY', 'Floor 1 • Rack B'],
-          floor1_rackc: ['BEVERAGES', 'Floor 1 • Rack C'],
-          floor1_rackd: ['SNACKS & CONFECTIONERY', 'Floor 1 • Rack D'],
-          floor2_racka: ['DRY GROCERIES & STAPLES', 'Floor 2 • Rack A'],
-          floor2_rackb: ['PACKAGED GOODS', 'Floor 2 • Rack B'],
-          floor2_rackc: ['COOKWARE & KITCHEN', 'Floor 2 • Rack C'],
-          floor2_rackd: ['HOUSEHOLD, CARE & LIFESTYLE', 'Floor 2 • Rack D'],
-        };
+        const rackSignMeta = RACK_SIGN_META;
         for (const sign of aisleSignNodes) {
           const snm = (sign.name || '').toLowerCase();
           if (snm.startsWith('label_rack_')) {
@@ -1819,6 +1742,38 @@
           getProductStock,
           adjustProductStock,
           onProductStockChanged,
+          onShopperPick: (item) => {
+            if (!item?.key) return;
+            emitTelemetryAndBroadcast([
+              {
+                type: 'PICK_DIRECT',
+                key: item.key,
+                qty: 1,
+                price: Number(item.price) || 0,
+                floor: Number(item.floor) === 2 ? 2 : 1,
+                source: 'shopper_pick',
+              },
+            ]);
+          },
+          onShopperCheckout: (aggregatedItems, _npc, pulseFloor) => {
+            if (!Array.isArray(aggregatedItems) || aggregatedItems.length === 0) return;
+            const events = [];
+            for (const it of aggregatedItems) {
+              const qty = Math.max(0, Math.floor(Number(it?.qty) || 0));
+              const price = Number(it?.price) || 0;
+              if (!it?.key || qty <= 0) continue;
+              events.push({
+                type: 'CHECKOUT',
+                key: it.key,
+                qty,
+                price,
+                revenue: qty * price,
+                floor: Number(it.floor || pulseFloor) === 2 ? 2 : 1,
+                source: 'checkout_station',
+              });
+            }
+            if (events.length > 0) emitTelemetryAndBroadcast(events);
+          },
           isPointWalkable,
           computeWalkableSegmentBetween: (sFloor, sx, sz, sy, eFloor, ex, ez, opts = {}, allowStair = false) =>
             computeWalkableSegmentBetween(sFloor, sx, sz, sy, eFloor, ex, ez, { ...(opts || {}), ignoreCrowd: true }, allowStair),
@@ -1837,14 +1792,16 @@
           man.z - Math.cos(man.yaw) * 4
         );
         renderer.compile(scene, camera);
+        lastHeatmapTickWallMs = Date.now();
+        lastExposureFlushWallMs = Date.now();
         storeReady = true;
         console.log(`[Perf] Store init complete in ${((performance.now() - tInitStart) / 1000).toFixed(2)}s`);
         if (statusEl) {
-          statusEl.textContent = `Store Ready • ${storeData.products.length} Products`;
+          statusEl.textContent = `Store Ready • ${rackCatalog.length} Products`;
         }
         if (stageEl) stageEl.textContent = 'Store ready!';
         if (barEl) barEl.style.width = '100%';
-        if (progTextEl) progTextEl.textContent = `100% • ${storeData.products.length} Products`;
+        if (progTextEl) progTextEl.textContent = `100% • ${rackCatalog.length} Products`;
         if (overlayEl) {
           overlayEl.classList.add('is-ready');
           overlayEl.setAttribute('aria-hidden', 'true');
@@ -2142,9 +2099,11 @@
       list.querySelectorAll('button[data-cart-del]').forEach(b => { b.onclick = () => removeFromCart(b.dataset.cartDel, null); });
     }
 
-    document.getElementById('checkoutBtn').onclick = checkoutCart;
+    const _chkBtnEl = document.getElementById('checkoutBtn');
+    if (_chkBtnEl) _chkBtnEl.onclick = checkoutCart;
 
-    document.getElementById('scanBtn').onclick = scanActiveProduct;
+    const _scanBtnEl = document.getElementById('scanBtn');
+    if (_scanBtnEl) _scanBtnEl.onclick = scanActiveProduct;
     function closeAllTopOverlays() {
       const dd = document.getElementById('searchDd');
       if (dd) dd.style.display = 'none';
@@ -2252,20 +2211,16 @@
     const miniCartTotalEl = document.getElementById('miniCartTotal');
     const cartToastEl = document.getElementById('cartToast');
 
-    const MINI_CART_KEY = 'sp_mini_cart_v1';
     const miniCart = new Map();
-    const PRODUCT_STOCK_KEY = 'sp_product_stock_v1';
     const RESTOCK_ALERTS_KEY = 'sp_restock_alerts_v1';
     const SKU_TELEMETRY_KEY = 'sp_sku_telemetry_v1';
     const AISLE_HEATMAP_KEY = 'sp_aisle_heatmap_v1';
-    const SYNC_CHANNEL_NAME = 'storepilot_stock_sync_v1';
     const TAB_ID = `cust_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const productStock = new Map();
     const lastStockTransition = new Map();
     const recentlyOutOfStockKeys = new Set();
     let lastHoveredMeta = null;
     let lastSearchQuery = '';
-    const CHECKLIST_KEY = 'sp_checklist_v1';
     const shoppingChecklist = new Map();
     const checklistBtnEl = document.getElementById('checklistBtn');
     const checklistDrawerEl = document.getElementById('checklistDrawer');
@@ -2545,13 +2500,6 @@
       }
     } catch (_e) { }
 
-    function getDefaultStockForMeta(meta) {
-      const isBack =
-        String(meta?.side || '').toLowerCase() === 'back' ||
-        String(meta?.key || '').includes('_back_');
-      return isBack ? 4 : 6;
-    }
-
     function parseValidStockValue(raw) {
       if (typeof raw !== 'number' && !(typeof raw === 'string' && raw.trim() !== '')) {
         return null;
@@ -2701,73 +2649,19 @@
 
     function syncAlertForStock(key, stock, prevStock = null, reason = '') {
       if (!key) return null;
-      const nStock = Math.max(0, Math.floor(Number(stock) || 0));
-      const store = readRestockAlertsStore();
-      const now = Date.now();
       const meta = rackCatalog.find((x) => x.key === key) || miniCart.get(key) || null;
-      if (nStock <= 2) {
-        const existing = store.alerts[key] || null;
-        const alertObj = buildAlertRecord(key, meta, nStock, existing, reason, now);
-        store.alerts[key] = alertObj;
-        saveRestockAlertsStore(store);
-        return alertObj;
-      }
-      const existing = store.alerts[key];
-      if (existing) {
-        delete store.alerts[key];
-        const createdAt = Number(existing.createdAt) || now;
-        store.resolvedHistory.unshift({
-          key,
-          name: String(existing.name || meta?.name || key),
-          floor: Number(existing.floor || meta?.floor || 1),
-          rack: String(existing.rack || meta?.rack || ''),
-          restockedTo: nStock,
-          resolvedAt: now,
-          responseSeconds: Math.max(0, Math.round((now - createdAt) / 1000)),
-        });
-        if (store.resolvedHistory.length > 50) store.resolvedHistory.length = 50;
-        saveRestockAlertsStore(store);
-      }
-      return null;
+      return syncAlertForStockV2(localStorage, key, stock, { meta, reason, nowMs: Date.now() });
     }
 
     function reconcileAllAlerts() {
-      const store = readRestockAlertsStore();
-      const now = Date.now();
-      const catalogByKey = new Map();
-      for (const meta of rackCatalog) {
-        if (meta?.key) catalogByKey.set(meta.key, meta);
-      }
-      for (const k of Object.keys(store.alerts)) {
-        const curStock = getProductStock(k);
-        if (curStock > 2) {
-          const existing = store.alerts[k];
-          delete store.alerts[k];
-          const meta = catalogByKey.get(k);
-          const createdAt = Number(existing?.createdAt) || now;
-          store.resolvedHistory.unshift({
-            key: k,
-            name: String(existing?.name || meta?.name || k),
-            floor: Number(existing?.floor || meta?.floor || 1),
-            rack: String(existing?.rack || meta?.rack || ''),
-            restockedTo: curStock,
-            resolvedAt: now,
-            responseSeconds: Math.max(0, Math.round((now - createdAt) / 1000)),
-          });
-        }
-      }
-      if (store.resolvedHistory.length > 50) store.resolvedHistory.length = 50;
+      const store = reconcileAllAlertsV2(localStorage, productStock, Date.now(), { catalog: rackCatalog });
       for (const meta of rackCatalog) {
         if (!meta?.key) continue;
         const curStock = getProductStock(meta.key);
         if (curStock === 0) recentlyOutOfStockKeys.add(meta.key);
         else if (curStock > 2) recentlyOutOfStockKeys.delete(meta.key);
-        if (curStock <= 2) {
-          const existing = store.alerts[meta.key] || null;
-          store.alerts[meta.key] = buildAlertRecord(meta.key, meta, curStock, existing, existing?.reason || '', now);
-        }
       }
-      return saveRestockAlertsStore(store);
+      return store;
     }
 
     function setProductStock(keyOrMeta, qty, opts = {}) {
@@ -6073,16 +5967,8 @@
     }
 
     // Walkable Aisle Grid, 8-Connected A* Navigation & Horizontal 3D Shelf Pointer
-    const NAV_GRID_RES = 0.20;
-    const NAV_MIN_X = -3.95;
-    const NAV_MAX_X = 3.70;
-    const NAV_MIN_Z = -3.35;
-    const NAV_MAX_Z = 2.75;
-    const NAV_COLS = 39;
-    const NAV_ROWS = 31;
     const RACK_CENTERS_X = [-2.55, -0.85, 0.85, 2.55];
     const FLOOR_SURFACE_Y = { 1: 0.0, 2: 3.28 };
-    const DEFAULT_STAIR_BOUNDS = { minX: -3.96, maxX: -2.84, minZ: -1.36, maxZ: 1.36 };
     const navGrids = { 1: null, 2: null };
 
     const checklistTubeMat = new THREE.MeshStandardMaterial({
@@ -6151,12 +6037,6 @@
 
     function cellZ(r) {
       return NAV_MIN_Z + r * NAV_GRID_RES;
-    }
-
-    function worldToCell(x, z) {
-      const c = Math.max(0, Math.min(NAV_COLS - 1, Math.round((x - NAV_MIN_X) / NAV_GRID_RES)));
-      const r = Math.max(0, Math.min(NAV_ROWS - 1, Math.round((z - NAV_MIN_Z) / NAV_GRID_RES)));
-      return { c, r };
     }
 
     function isPointWalkable(floor, x, z) {
@@ -7596,13 +7476,15 @@
         optimizeRoute();
       }
     }
-    document.getElementById('planRouteBtn').onclick = () => optimizeRoute();
-    document.getElementById('recalcRouteBtn').onclick = () => optimizeRoute();
-    document.getElementById('clearRouteBtn').onclick = () => clearRoute();
-    document.getElementById('bannerEmptyBtn').onclick = () => {
-      const nextStop = routeState.routeData?.stops?.[0];
-      if (nextStop?.sku) reportEmptyShelf(nextStop.sku);
-    };
+    {
+      const _b = document.getElementById('planRouteBtn'); if (_b) _b.onclick = () => optimizeRoute();
+      const _r = document.getElementById('recalcRouteBtn'); if (_r) _r.onclick = () => optimizeRoute();
+      const _c = document.getElementById('clearRouteBtn'); if (_c) _c.onclick = () => clearRoute();
+      const _e = document.getElementById('bannerEmptyBtn'); if (_e) _e.onclick = () => {
+        const nextStop = routeState.routeData?.stops?.[0];
+        if (nextStop?.sku) reportEmptyShelf(nextStop.sku);
+      };
+    }
 
     // QR Onboarding & Payload Decoder (WALK-001) & Programmatic Highlight (WALK-002)
     let qrStream = null;
@@ -7694,7 +7576,7 @@
       if (video) video.srcObject = null;
       if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
     };
-    document.getElementById('qrApplyBtn').onclick = () => applyQrAnchor(document.getElementById('qrInput').value);
+    { const _q = document.getElementById('qrApplyBtn'); if (_q) _q.onclick = () => applyQrAnchor(document.getElementById('qrInput')?.value || ''); }
 
     // OCR Shelf-Tag Scanner (OCR-001) & Scan-as-Sensor Empty-Shelf Reroute (OCR-003)
     let ocrStream = null;
@@ -7860,8 +7742,8 @@
       if (video) video.srcObject = null;
       if (ocrStream) { ocrStream.getTracks().forEach(t => t.stop()); ocrStream = null; }
     };
-    document.getElementById('ocrMatchBtn').onclick = () => matchOcrText(document.getElementById('ocrRawInput').value);
-    document.getElementById('ocrCaptureBtn').onclick = () => {
+    { const _om = document.getElementById('ocrMatchBtn'); if (_om) _om.onclick = () => matchOcrText(document.getElementById('ocrRawInput')?.value || ''); }
+    if (document.getElementById('ocrCaptureBtn')) document.getElementById('ocrCaptureBtn').onclick = () => {
       const video = document.getElementById('ocrVideo');
       const canvas = document.getElementById('ocrCanvas');
       if (!video.srcObject || video.videoWidth === 0) {
@@ -7873,7 +7755,7 @@
       canvas.getContext('2d').drawImage(video, 0, 0);
       runTesseractOnImageSource(canvas);
     };
-    document.getElementById('ocrFileInput').onchange = (ev) => {
+    if (document.getElementById('ocrFileInput')) document.getElementById('ocrFileInput').onchange = (ev) => {
       const file = ev.target.files?.[0];
       if (file) runTesseractOnImageSource(file);
     };
@@ -8094,12 +7976,13 @@
     const searchBox = document.getElementById('searchBox');
     const searchDd = document.getElementById('searchDd');
     document.addEventListener('click', (ev) => {
-      if (!ev.target.closest('.search-wrap')) searchDd.style.display = 'none';
+      if (searchDd && !ev.target.closest('.search-wrap')) searchDd.style.display = 'none';
     });
-    searchBox.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') searchDd.style.display = 'none';
-    });
-    searchBox.addEventListener('input', () => {
+    if (searchBox && searchDd) {
+      searchBox.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') searchDd.style.display = 'none';
+      });
+      searchBox.addEventListener('input', () => {
       const q = searchBox.value.trim().toLowerCase();
       if (!q || !storeData) { searchDd.style.display = 'none'; return; }
       const matches = storeData.products.filter(p =>
@@ -8172,6 +8055,7 @@
         };
       });
     });
+    }
 
     function handleViewportResize() {
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -9014,12 +8898,12 @@
       }
     }
 
-    document.getElementById('toggleHeatmapBtn').onclick = () => {
+    if (document.getElementById('toggleHeatmapBtn')) document.getElementById('toggleHeatmapBtn').onclick = () => {
       heatmapVisible = !heatmapVisible;
       document.getElementById('toggleHeatmapBtn').textContent = `3D Traffic Map: ${heatmapVisible ? 'ON' : 'OFF'}`;
       if (heatmapVisible) loadAdminHeatmap(); else renderHeatmap3D([]);
     };
-    document.getElementById('hmApplyBtn').onclick = () => { heatmapVisible = true; document.getElementById('toggleHeatmapBtn').textContent = '3D Traffic Map: ON'; loadAdminHeatmap(); };
+    if (document.getElementById('hmApplyBtn')) document.getElementById('hmApplyBtn').onclick = () => { heatmapVisible = true; const _tb = document.getElementById('toggleHeatmapBtn'); if (_tb) _tb.textContent = '3D Traffic Map: ON'; loadAdminHeatmap(); };
 
     async function loadAdminReport() {
       if (!adminToken) return;
@@ -9042,17 +8926,17 @@
         if (bodyEl) bodyEl.innerHTML = '<div style="color:#f87171;">Server offline / unreachable.</div>';
       }
     }
-    document.getElementById('repDailyBtn').onclick = () => { reportPeriod = 'daily'; document.getElementById('repDailyBtn').classList.add('active'); document.getElementById('repMonthlyBtn').classList.remove('active'); loadAdminReport(); };
-    document.getElementById('repMonthlyBtn').onclick = () => { reportPeriod = 'monthly'; document.getElementById('repMonthlyBtn').classList.add('active'); document.getElementById('repDailyBtn').classList.remove('active'); loadAdminReport(); };
-    document.getElementById('repLoadBtn').onclick = loadAdminReport;
-    document.getElementById('repJsonBtn').onclick = () => {
+    if (document.getElementById('repDailyBtn')) document.getElementById('repDailyBtn').onclick = () => { reportPeriod = 'daily'; document.getElementById('repDailyBtn')?.classList.add('active'); document.getElementById('repMonthlyBtn')?.classList.remove('active'); loadAdminReport(); };
+    if (document.getElementById('repMonthlyBtn')) document.getElementById('repMonthlyBtn').onclick = () => { reportPeriod = 'monthly'; document.getElementById('repMonthlyBtn')?.classList.add('active'); document.getElementById('repDailyBtn')?.classList.remove('active'); loadAdminReport(); };
+    if (document.getElementById('repLoadBtn')) document.getElementById('repLoadBtn').onclick = loadAdminReport;
+    if (document.getElementById('repJsonBtn')) document.getElementById('repJsonBtn').onclick = () => {
       if (!lastReportData) return;
       const blob = new Blob([JSON.stringify(lastReportData, null, 2)], { type: 'application/json' });
       const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = blobUrl; a.download = `report_${lastReportData.period}_${lastReportData.date_label}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     };
-    document.getElementById('repCsvBtn').onclick = async () => {
+    if (document.getElementById('repCsvBtn')) document.getElementById('repCsvBtn').onclick = async () => {
       if (!adminToken) return;
       try {
         const dt = document.getElementById('repDateInput').value.trim();
@@ -9067,8 +8951,8 @@
       } catch (_err) { }
     };
 
-    document.getElementById('admRefreshRestocks').onclick = loadAdminRestocks;
-    document.getElementById('adminLockBtn').onclick = () => {
+    if (document.getElementById('admRefreshRestocks')) document.getElementById('admRefreshRestocks').onclick = loadAdminRestocks;
+    if (document.getElementById('adminLockBtn')) document.getElementById('adminLockBtn').onclick = () => {
       adminToken = null;
       if (adminWs) { adminWs.close(); adminWs = null; }
       document.getElementById('adminLoginBox').style.display = 'flex';

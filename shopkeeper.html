@@ -880,6 +880,53 @@
       flex: 0 0 auto;
     }
 
+    .sk-analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .sk-pagination-bar {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-top: 1px solid rgba(51, 65, 85, 0.72);
+      background: rgba(15, 23, 42, 0.72);
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .sk-demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(180, 83, 9, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.75);
+      color: #fde68a;
+    }
+
+    .sk-sla-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 4px;
+      font-size: 10.5px;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+    }
+
     .sk-mini-list {
       padding: 8px 11px;
       display: flex;
@@ -990,7 +1037,7 @@
           <button class="sk-tab-btn active" type="button" role="tab" aria-selected="true" data-tab="restock">3D Restock Queue</button>
           <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="dropoff">Drop-Off Tracking</button>
           <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="heatmap">Aisle Heatmaps</button>
-          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="reports">Daily &amp; Monthly Reports</button>
+          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="reports">Daily, Weekly &amp; Monthly Reports</button>
         </nav>
 
         <div class="sk-header-actions">
@@ -1004,7 +1051,7 @@
           <div class="sk-kpi-pill is-amber">Low-Stock: <strong id="kpiLowStock">0</strong></div>
           <div class="sk-kpi-pill is-teal">Total SKUs: <strong id="kpiTotalSkus">752</strong></div>
           <div class="sk-kpi-pill">Avg Drop-Off %: <strong id="kpiAvgDropOff">0.0%</strong></div>
-          <div class="sk-kpi-pill">Live Shoppers/NPCs: <strong id="kpiLiveShoppers">0</strong></div>
+          <div class="sk-kpi-pill">Live Shoppers: <strong id="kpiLiveShoppers">0</strong></div>
         </div>
         <div id="headerMetaStatus" style="font-size:11px;color:#94a3b8;">Loading store catalog...</div>
       </div>
@@ -1086,11 +1133,17 @@
               </div>
             </div>
             <div id="queueListEl" class="sk-queue-list" tabindex="0"></div>
+            <div class="sk-pagination-bar" id="queuePaginationBar">
+              <button class="btn btn-xs" id="queuePagePrevBtn" type="button">← Prev</button>
+              <span id="queuePageInfo" style="font-variant-numeric:tabular-nums;">Page 1 of 1</span>
+              <button class="btn btn-xs" id="queuePageNextBtn" type="button">Next →</button>
+            </div>
             <div class="sk-recently-strip" id="recentlyRestockedStrip">
               <button class="sk-recently-toggle" id="recentlyRestockedToggleBtn" type="button" aria-expanded="false" aria-controls="recentlyRestockedBody">
                 <span id="recentlyRestockedLabel">Recently Restocked (0)</span>
                 <span id="recentlyRestockedChevron" aria-hidden="true">▸</span>
               </button>
+              <div id="recentlyRestockedSlaBar" class="sk-sla-pill-strip" hidden></div>
               <div id="recentlyRestockedBody" class="sk-recently-body" hidden></div>
             </div>
           </div>
@@ -1169,9 +1222,9 @@
             <div class="sk-stat-sub">Checklist &amp; route additions</div>
           </div>
           <div class="sk-stat-card">
-            <div class="sk-stat-label">Picked / Scanned</div>
+            <div class="sk-stat-label">Routed Picked</div>
             <div class="sk-stat-value" id="doTotalPicked" style="color:#5eead4;">0</div>
-            <div class="sk-stat-sub">Added to customer cart</div>
+            <div class="sk-stat-sub" id="doDirectPickedSub">Direct Picked: 0</div>
           </div>
           <div class="sk-stat-card">
             <div class="sk-stat-label">Checked Out</div>
@@ -1179,9 +1232,9 @@
             <div class="sk-stat-sub">Completed purchases</div>
           </div>
           <div class="sk-stat-card">
-            <div class="sk-stat-label">Overall Drop-Off Rate %</div>
+            <div class="sk-stat-label">Store Routed Drop-Off %</div>
             <div class="sk-stat-value" id="doOverallRate" style="color:#fde68a;">0.0%</div>
-            <div class="sk-stat-sub">Routed but not picked</div>
+            <div class="sk-stat-sub">Routed but not routed-picked</div>
           </div>
           <div class="sk-stat-card">
             <div class="sk-stat-label">Highest Drop-Off SKU</div>
@@ -1194,9 +1247,14 @@
           <div class="sk-card-head">
             <div>
               <div class="sk-card-title">SKU Funnel &amp; Drop-Off Tracking</div>
-              <div class="sk-card-sub">Live <code>sp_sku_telemetry_v1</code> joined with 752-SKU catalog</div>
+              <div class="sk-card-sub" id="doStatusSub">Live <code>sp_sku_telemetry_v2</code> joined with 752-SKU catalog</div>
             </div>
             <div class="sk-row-flex">
+              <select id="doWindowSelect" class="sk-select" aria-label="Drop-off window">
+                <option value="today" selected>Window: Today</option>
+                <option value="7d">Window: Last 7 Days</option>
+                <option value="30d">Window: Last 30 Days</option>
+              </select>
               <input id="dropoffSearchInput" class="sk-input" type="search" placeholder="Filter SKU, product, category..." />
               <select id="dropoffFloorSelect" class="sk-select" aria-label="Drop-off floor filter">
                 <option value="all">All Floors</option>
@@ -1204,9 +1262,10 @@
                 <option value="2">Floor 2</option>
               </select>
               <select id="dropoffSortSelect" class="sk-select" aria-label="Sort drop-off table">
-                <option value="dropoff">Sort: Drop-Off %</option>
+                <option value="dropoff">Sort: Routed Drop-Off %</option>
                 <option value="routed">Sort: Routed in 3D</option>
-                <option value="picked">Sort: Picked / Scanned</option>
+                <option value="picked">Sort: Routed Picked</option>
+                <option value="directPicked">Sort: Direct Picked</option>
                 <option value="checkedOut">Sort: Checked Out</option>
                 <option value="stockouts">Sort: Stockout Hits</option>
               </select>
@@ -1225,12 +1284,19 @@
               <div class="sk-card-sub" id="hmStatusSub">Grid 39×31 • World bounds [-3.95, 3.70] × [-3.35, 2.75]</div>
             </div>
             <div class="sk-row-flex">
+              <select id="hmWindowSelect" class="sk-select" aria-label="Heatmap window">
+                <option value="live" selected>Live (sp_aisle_heatmap_v2)</option>
+                <option value="today">Today (Daily Rollup)</option>
+                <option value="7d">Last 7 Days (Mean Concurrent)</option>
+                <option value="30d">Last 30 Days (Zone Summary)</option>
+                <option value="sim">Simulated Peak</option>
+              </select>
               <div class="sk-row-flex" role="group" aria-label="Heatmap source mode">
-                <button class="btn btn-xs active" id="hmModeLiveBtn" type="button" data-hm-source="live">Live (sp_aisle_heatmap_v1)</button>
+                <button class="btn btn-xs active" id="hmModeLiveBtn" type="button" data-hm-source="live">Live (sp_aisle_heatmap_v2)</button>
                 <button class="btn btn-xs" id="hmModeSimBtn" type="button" data-hm-source="sim">Simulated Peak</button>
               </div>
               <div class="sk-row-flex" id="hmSubModeWrap" role="group" aria-label="Live snapshot type">
-                <button class="btn btn-xs active" id="hmSubCumulativeBtn" type="button" data-hm-layer="floors">Cumulative</button>
+                <button class="btn btn-xs active" id="hmSubCumulativeBtn" type="button" data-hm-layer="floors">Cumulative EMA</button>
                 <button class="btn btn-xs" id="hmSubInstantBtn" type="button" data-hm-layer="instantFloors">Instant</button>
               </div>
             </div>
@@ -1284,21 +1350,47 @@
         </div>
       </section>
 
-      <!-- VIEW 4: Daily & Monthly Product Reports -->
+      <!-- VIEW 4: Daily, Weekly & Monthly Product Reports -->
       <section id="view-reports" class="sk-view sk-view-scroll" role="tabpanel">
         <div class="sk-card" style="flex:0 0 auto;">
           <div class="sk-card-head">
             <div>
-              <div class="sk-card-title">Daily &amp; Monthly Product Performance Reports</div>
-              <div class="sk-card-sub">Combines deterministic SKU baseline history with live <code>sp_sku_telemetry_v1</code></div>
+              <div class="sk-card-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>Daily, Weekly &amp; Monthly Product Performance Reports</span>
+                <span id="repDemoBadge" class="sk-demo-pill" hidden>SYNTHETIC DEMO</span>
+              </div>
+              <div class="sk-card-sub" id="repSubHeader">Reads bucketed <code>sp_sku_telemetry_v2</code> (Live Telemetry Only by default; opt-in Synthetic Demo Baseline)</div>
             </div>
             <div class="sk-row-flex">
               <div class="sk-row-flex" role="group" aria-label="Report period">
-                <button class="btn btn-xs active" id="repDailyBtn" type="button" data-rep-period="daily">Daily Report</button>
-                <button class="btn btn-xs" id="repMonthlyBtn" type="button" data-rep-period="monthly">Monthly Report</button>
+                <button class="btn btn-xs active" id="repDailyBtn" type="button" data-rep-period="daily">Daily</button>
+                <button class="btn btn-xs" id="repWeeklyBtn" type="button" data-rep-period="weekly">Weekly</button>
+                <button class="btn btn-xs" id="repMonthlyBtn" type="button" data-rep-period="monthly">Monthly</button>
               </div>
-              <button class="btn btn-xs btn-teal-soft" id="exportDailyCsvBtn" type="button">Export Daily CSV</button>
-              <button class="btn btn-xs btn-teal-soft" id="exportMonthlyCsvBtn" type="button">Export Monthly CSV</button>
+              <input id="repDateInput" class="sk-input" type="date" aria-label="Daily report date" />
+              <div id="repWeekControls" class="sk-row-flex" style="display:none;">
+                <select id="repWeekModeSelect" class="sk-select" aria-label="Weekly mode">
+                  <option value="rolling_7d" selected>Rolling 7 Days</option>
+                  <option value="iso_week">ISO Week (YYYY-Www)</option>
+                </select>
+                <input id="repWeekInput" class="sk-input" type="week" aria-label="ISO week" style="display:none;" />
+              </div>
+              <div id="repMonthControls" class="sk-row-flex" style="display:none;">
+                <select id="repMonthModeSelect" class="sk-select" aria-label="Monthly mode">
+                  <option value="calendar_month" selected>Calendar Month</option>
+                  <option value="rolling_30d">Rolling 30 Days</option>
+                </select>
+                <input id="repMonthInput" class="sk-input" type="month" aria-label="Report month" />
+              </div>
+              <select id="repDataModeSelect" class="sk-select" aria-label="Report data mode">
+                <option value="live" selected>Data Mode: Live Telemetry Only</option>
+                <option value="demo">Data Mode: Live + Synthetic Demo Baseline</option>
+              </select>
+              <button class="btn btn-xs btn-teal-soft" id="exportReportCsvBtn" type="button">Export CSV</button>
+              <button class="btn btn-xs btn-teal-soft" id="exportReportJsonBtn" type="button">Export JSON</button>
+              <button class="btn btn-xs" id="exportDailyCsvBtn" type="button" title="Export Daily CSV">Daily CSV</button>
+              <button class="btn btn-xs" id="exportWeeklyCsvBtn" type="button" title="Export Weekly CSV">Weekly CSV</button>
+              <button class="btn btn-xs" id="exportMonthlyCsvBtn" type="button" title="Export Monthly CSV">Monthly CSV</button>
             </div>
           </div>
         </div>
@@ -1310,9 +1402,9 @@
             <div class="sk-stat-sub" id="repPeriodLabel">Daily window</div>
           </div>
           <div class="sk-stat-card">
-            <div class="sk-stat-label">Est. Lost Revenue (Stockouts)</div>
+            <div class="sk-stat-label">Net Lost Revenue (Stockouts)</div>
             <div class="sk-stat-value" id="repLostRevenue" style="color:#fca5a5;">₹0</div>
-            <div class="sk-stat-sub">Stockout hits × price</div>
+            <div class="sk-stat-sub" id="repLostRevenueSub">Conversion-adjusted net loss</div>
           </div>
           <div class="sk-stat-card">
             <div class="sk-stat-label">Best-Selling SKUs</div>
@@ -1327,7 +1419,63 @@
           <div class="sk-stat-card">
             <div class="sk-stat-label">Slow-Moving Items</div>
             <div class="sk-stat-value" id="repSlowCount" style="color:#fde68a;">0</div>
-            <div class="sk-stat-sub">Overstocked • low velocity</div>
+            <div class="sk-stat-sub">Low velocity • overstocked</div>
+          </div>
+        </div>
+
+        <!-- Weekly Summary & Diagnostic Panels -->
+        <div id="repWeeklyPanels" style="display:none;flex-direction:column;gap:12px;">
+          <div id="repWowSummaryRow" class="sk-summary-grid"></div>
+          <div class="sk-analytics-grid">
+            <div class="sk-card" id="repWeekendSplitCard">
+              <div class="sk-card-head">
+                <div class="sk-card-title">Weekday vs Weekend Split</div>
+                <span class="sk-card-sub">Traffic &amp; checkout lift</span>
+              </div>
+              <div id="repWeekendSplitBody" class="sk-mini-list"></div>
+            </div>
+            <div class="sk-card" id="repPositionBiasCard">
+              <div class="sk-card-head">
+                <div class="sk-card-title">Floor, Side &amp; Shelf (S1–S6) Bias</div>
+                <span class="sk-card-sub">Normalized turnover &amp; tier index</span>
+              </div>
+              <div id="repPositionBiasBody" class="sk-mini-list"></div>
+            </div>
+            <div class="sk-card" id="repFrictionMatrixCard">
+              <div class="sk-card-head">
+                <div class="sk-card-title">Findability Friction vs Slow-Movers</div>
+                <span class="sk-card-sub">Actionable weekly matrix</span>
+              </div>
+              <div id="repFrictionMatrixBody" class="sk-mini-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Summary & Diagnostic Panels -->
+        <div id="repMonthlyPanels" style="display:none;flex-direction:column;gap:12px;">
+          <div id="repMomSummaryRow" class="sk-summary-grid"></div>
+          <div class="sk-analytics-grid">
+            <div class="sk-card" id="repCategoryProductivityCard">
+              <div class="sk-card-head">
+                <div class="sk-card-title">8-Rack &amp; Floor 1/2 Productivity</div>
+                <span class="sk-card-sub">Revenue, units &amp; net lost demand</span>
+              </div>
+              <div id="repCategoryProductivityBody" class="sk-mini-list"></div>
+            </div>
+            <div class="sk-card" id="repAbcAuditCard">
+              <div class="sk-card-head">
+                <div class="sk-card-title">ABC Pareto &amp; Dead-Stock Audit</div>
+                <span class="sk-card-sub">80 / 15 / 5 revenue tiers</span>
+              </div>
+              <div id="repAbcAuditBody" class="sk-mini-list"></div>
+            </div>
+            <div class="sk-card" id="repFunnelWaterfallCard">
+              <div class="sk-card-head">
+                <div class="sk-card-title">Funnel Waterfall &amp; Recovery Opportunity</div>
+                <span class="sk-card-sub">Drop-off root causes &amp; duration-adjusted upside</span>
+              </div>
+              <div id="repFunnelWaterfallBody" class="sk-mini-list"></div>
+            </div>
           </div>
         </div>
 
@@ -1349,7 +1497,7 @@
           <div class="sk-card">
             <div class="sk-card-head">
               <div class="sk-card-title" style="color:#fde68a;">Slow-Moving Items</div>
-              <span class="sk-card-sub">Stock ≥ 3 &amp; low sales</span>
+              <span class="sk-card-sub">Low velocity</span>
             </div>
             <div id="repSlowList" class="sk-mini-list"></div>
           </div>
@@ -1359,7 +1507,7 @@
           <div class="sk-card-head">
             <div>
               <div class="sk-card-title">Full SKU Performance Ledger</div>
-              <div class="sk-card-sub" id="repTableCount">752 SKUs</div>
+              <div class="sk-card-sub" id="repTableCount">Showing 0–0 of 0 matching SKUs (daily)</div>
             </div>
             <div class="sk-row-flex">
               <input id="repSearchInput" class="sk-input" type="search" placeholder="Search SKU, name, category..." />
@@ -1367,17 +1515,30 @@
                 <option value="all">All Classifications</option>
                 <option value="best_selling">Best-Selling</option>
                 <option value="stockout_starved">Stockout-Starved</option>
+                <option value="findability_friction">Findability Friction</option>
+                <option value="cart_abandoned">Cart-Abandoned</option>
                 <option value="slow_moving">Slow-Moving</option>
                 <option value="steady">Steady</option>
+                <option value="inactive">Inactive</option>
               </select>
               <select id="repFloorSelect" class="sk-select" aria-label="Filter report by floor">
                 <option value="all">All Floors</option>
                 <option value="1">Floor 1</option>
                 <option value="2">Floor 2</option>
               </select>
+              <select id="repPageSizeSelect" class="sk-select" aria-label="Rows per page">
+                <option value="50" selected>50 / page</option>
+                <option value="100">100 / page</option>
+                <option value="250">250 / page</option>
+              </select>
             </div>
           </div>
           <div id="repTableWrap" class="sk-table-wrap"></div>
+          <div class="sk-pagination-bar" id="repPaginationBar">
+            <button class="btn btn-xs" id="repPagePrevBtn" type="button">← Prev</button>
+            <span id="repPageInfo" style="font-variant-numeric:tabular-nums;">Page 1 of 1</span>
+            <button class="btn btn-xs" id="repPageNextBtn" type="button">Next →</button>
+          </div>
         </div>
       </section>
     </main>
@@ -1391,43 +1552,69 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+    import {
+      NAV_COLS,
+      NAV_ROWS,
+      NAV_CELL_COUNT,
+      NAV_MIN_X,
+      NAV_MAX_X,
+      NAV_MIN_Z,
+      NAV_MAX_Z,
+      NAV_GRID_RES,
+      F2_FLOOR_LIFT,
+      RACK_DEFS,
+      FALLBACK_SHELF_OFFSETS,
+      getDefaultStockForMeta,
+      getFloorZoneDefs,
+      resolveZoneForCell,
+      getZoneStatusLabel,
+      computeZoneStats,
+      getAisleTrafficAt,
+    } from './assets/js/store-catalog-meta.js';
+    import {
+      PRODUCT_STOCK_KEY,
+      MINI_CART_KEY,
+      SKU_TELEMETRY_V1_KEY,
+      SKU_TELEMETRY_V2_KEY,
+      HEATMAP_V1_KEY,
+      HEATMAP_V2_KEY,
+      HEATMAP_DAILY_KEY,
+      RESTOCK_ALERTS_V1_KEY,
+      RESTOCK_ALERTS_V2_KEY,
+      SYNC_CHANNEL_NAME,
+      HEATMAP_STALE_MS,
+      toLocalDateKey,
+      getRollingDateKeys,
+      getIsoWeekKey,
+      toLocalMonthKey,
+      createEmptyTelemetryV2Store,
+      readTelemetryV2Store,
+      commitTelemetryBatch,
+      readRestockAlertsV2,
+      writeRestockAlertsV2,
+      syncAlertForStock,
+      reconcileAllAlerts,
+      createEmptyHeatmapV2Store,
+      readHeatmapV2Store,
+      readHeatmapDailyStore,
+      queryHistoricalHeatmapGrid,
+      buildPeriodReport,
+      buildDailyCsv,
+      buildWeeklyCsv,
+      buildMonthlyCsv,
+      buildReportCsv,
+      buildReportJson,
+    } from './assets/js/telemetry-store.js';
 
     THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
     THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
     THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
     // -------------------------------------------------------------------------
-    // Constants & Shared Contracts (matches index.html & SPEC.md)
+    // Constants & Shared Contracts (matches store-catalog-meta.js & telemetry-store.js)
     // -------------------------------------------------------------------------
-    const PRODUCT_STOCK_KEY = 'sp_product_stock_v1';
-    const RESTOCK_ALERTS_KEY = 'sp_restock_alerts_v1';
-    const SKU_TELEMETRY_KEY = 'sp_sku_telemetry_v1';
-    const AISLE_HEATMAP_KEY = 'sp_aisle_heatmap_v1';
-    const SYNC_CHANNEL_NAME = 'storepilot_stock_sync_v1';
     const TAB_ID = `shop_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-
-    const F2_FLOOR_LIFT = 0.08;
-    const NAV_COLS = 39;
-    const NAV_ROWS = 31;
-    const NAV_CELL_COUNT = NAV_COLS * NAV_ROWS; // 1209
-    const NAV_MIN_X = -3.95;
-    const NAV_MAX_X = 3.70;
-    const NAV_MIN_Z = -3.35;
-    const NAV_MAX_Z = 2.75;
-    const NAV_GRID_RES = 0.20;
-
-    const RACK_DEFS = [
-      { rackPrefix: 'Floor1_RackA', layoutUrl: './data/rack_a_layout.json', floor: 1, rack: 'Rack A', rackCenterX: -2.55, floorBaseY: 0.0, category: 'Fresh Produce' },
-      { rackPrefix: 'Floor1_RackB', layoutUrl: './data/rack_b_layout.json', floor: 1, rack: 'Rack B', rackCenterX: -0.85, floorBaseY: 0.0, category: 'Bakery & Dairy' },
-      { rackPrefix: 'Floor1_RackC', layoutUrl: './data/rack_c_layout.json', floor: 1, rack: 'Rack C', rackCenterX: 0.85, floorBaseY: 0.0, category: 'Beverages' },
-      { rackPrefix: 'Floor1_RackD', layoutUrl: './data/rack_d_layout.json', floor: 1, rack: 'Rack D', rackCenterX: 2.55, floorBaseY: 0.0, category: 'Snacks & Confectionery' },
-      { rackPrefix: 'Floor2_RackA', layoutUrl: './data/rack2_a_layout.json', floor: 2, rack: 'Rack A', rackCenterX: -2.55, floorBaseY: 3.28, category: 'Dry Groceries & Staples' },
-      { rackPrefix: 'Floor2_RackB', layoutUrl: './data/rack2_b_layout.json', floor: 2, rack: 'Rack B', rackCenterX: -0.85, floorBaseY: 3.28, category: 'Packaged Goods' },
-      { rackPrefix: 'Floor2_RackC', layoutUrl: './data/rack2_c_layout.json', floor: 2, rack: 'Rack C', rackCenterX: 0.85, floorBaseY: 3.28, category: 'Cookware & Kitchen' },
-      { rackPrefix: 'Floor2_RackD', layoutUrl: './data/rack2_d_layout.json', floor: 2, rack: 'Rack D', rackCenterX: 2.55, floorBaseY: 3.28, category: 'Household, Care & Lifestyle' },
-    ];
-
-    const FALLBACK_SHELF_OFFSETS = [0.0287, 0.2319, 0.4268, 0.6221, 0.8171, 1.0124];
+    const QUEUE_PAGE_SIZE = 50;
 
     // -------------------------------------------------------------------------
     // Utility & Safe Storage Helpers
@@ -1468,13 +1655,6 @@
       }
     }
 
-    function getDefaultStockForMeta(meta) {
-      const isBack =
-        String(meta?.side || '').toLowerCase() === 'back' ||
-        String(meta?.key || '').includes('_back_');
-      return isBack ? 4 : 6;
-    }
-
     function parseValidStockValue(raw) {
       if (typeof raw !== 'number' && !(typeof raw === 'string' && raw.trim() !== '')) {
         return null;
@@ -1489,7 +1669,7 @@
     }
 
     function sanitizeHeatmapArray(arr) {
-      if (!Array.isArray(arr) || arr.length !== NAV_CELL_COUNT) {
+      if ((!Array.isArray(arr) && !ArrayBuffer.isView(arr)) || arr.length !== NAV_CELL_COUNT) {
         return makeZeroHeatmapGrid();
       }
       const out = new Array(NAV_CELL_COUNT);
@@ -1500,96 +1680,23 @@
       return out;
     }
 
-    function createEmptyAlertsStore() {
-      return { version: 1, updatedAt: Date.now(), alerts: {}, resolvedHistory: [] };
-    }
-
-    function readAlertsStore() {
-      const parsed = safeJsonParse(safeStorageGet(RESTOCK_ALERTS_KEY), null);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        return createEmptyAlertsStore();
-      }
-      const alerts = (parsed.alerts && typeof parsed.alerts === 'object' && !Array.isArray(parsed.alerts))
-        ? { ...parsed.alerts }
-        : {};
-      const resolvedHistory = Array.isArray(parsed.resolvedHistory)
-        ? parsed.resolvedHistory.slice(0, 50)
-        : [];
-      return {
-        version: 1,
-        updatedAt: Number.isFinite(Number(parsed.updatedAt)) ? Number(parsed.updatedAt) : Date.now(),
-        alerts,
-        resolvedHistory,
-      };
-    }
-
-    function writeAlertsStore(store) {
-      store.version = 1;
-      store.updatedAt = Date.now();
-      if (Array.isArray(store.resolvedHistory) && store.resolvedHistory.length > 50) {
-        store.resolvedHistory = store.resolvedHistory.slice(0, 50);
-      }
-      safeStorageSet(RESTOCK_ALERTS_KEY, JSON.stringify(store));
-    }
-
-    function createEmptyTelemetryStore() {
-      return { version: 1, updatedAt: Date.now(), skus: {} };
-    }
-
-    function readTelemetryStore() {
-      const parsed = safeJsonParse(safeStorageGet(SKU_TELEMETRY_KEY), null);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        return createEmptyTelemetryStore();
-      }
-      const rawSkus = (parsed.skus && typeof parsed.skus === 'object' && !Array.isArray(parsed.skus))
-        ? parsed.skus
-        : {};
-      const cleanSkus = {};
-      for (const [k, v] of Object.entries(rawSkus)) {
-        if (!v || typeof v !== 'object') continue;
-        cleanSkus[k] = {
-          routedCount: Math.max(0, Math.floor(Number(v.routedCount) || 0)),
-          pickedCount: Math.max(0, Math.floor(Number(v.pickedCount) || 0)),
-          checkedOutCount: Math.max(0, Math.floor(Number(v.checkedOutCount) || 0)),
-          stockoutHits: Math.max(0, Math.floor(Number(v.stockoutHits) || 0)),
-          revenue: Math.max(0, Number(v.revenue) || 0),
-          lastEventAt: Number(v.lastEventAt) || 0,
-        };
-      }
-      return {
-        version: 1,
-        updatedAt: Number.isFinite(Number(parsed.updatedAt)) ? Number(parsed.updatedAt) : 0,
-        skus: cleanSkus,
-      };
-    }
-
-    function createEmptyHeatmapStore() {
-      return {
-        version: 1,
-        updatedAt: 0,
-        cols: NAV_COLS,
-        rows: NAV_ROWS,
-        bounds: { minX: NAV_MIN_X, maxX: NAV_MAX_X, minZ: NAV_MIN_Z, maxZ: NAV_MAX_Z, res: NAV_GRID_RES },
-        sampleCount: 0,
-        npcCount: 0,
-        shopperFloor: 1,
-        floors: { '1': makeZeroHeatmapGrid(), '2': makeZeroHeatmapGrid() },
-        instantFloors: { '1': makeZeroHeatmapGrid(), '2': makeZeroHeatmapGrid() },
-      };
-    }
-
-    function validateHeatmapSnapshot(raw) {
+    function normalizeIncomingHeatmapSnapshot(raw) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
       const floors = raw.floors && typeof raw.floors === 'object' ? raw.floors : {};
       const instantFloors = raw.instantFloors && typeof raw.instantFloors === 'object' ? raw.instantFloors : {};
+      const updatedAt = Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0;
+      const activeShopperCount = Number.isFinite(Number(raw.activeShopperCount))
+        ? Math.max(0, Math.floor(Number(raw.activeShopperCount)))
+        : (updatedAt > 0 ? Math.max(0, Math.floor(Number(raw.npcCount) || 0)) + 1 : 0);
       return {
-        version: 1,
-        updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0,
+        version: 2,
+        updatedAt,
         cols: NAV_COLS,
         rows: NAV_ROWS,
         bounds: { minX: NAV_MIN_X, maxX: NAV_MAX_X, minZ: NAV_MIN_Z, maxZ: NAV_MAX_Z, res: NAV_GRID_RES },
+        halfLifeMs: Math.max(1, Math.floor(Number(raw.halfLifeMs) || 60000)),
         sampleCount: Math.max(0, Math.floor(Number(raw.sampleCount) || 0)),
-        npcCount: Math.max(0, Math.floor(Number(raw.npcCount) || 0)),
+        activeShopperCount,
         shopperFloor: Number(raw.shopperFloor) === 2 ? 2 : 1,
         floors: {
           '1': sanitizeHeatmapArray(floors['1']),
@@ -1600,11 +1707,6 @@
           '2': sanitizeHeatmapArray(instantFloors['2']),
         },
       };
-    }
-
-    function readHeatmapStore() {
-      const parsed = safeJsonParse(safeStorageGet(AISLE_HEATMAP_KEY), null);
-      return validateHeatmapSnapshot(parsed) || createEmptyHeatmapStore();
     }
 
     function readStockCache() {
@@ -1618,29 +1720,106 @@
       safeStorageSet(PRODUCT_STOCK_KEY, JSON.stringify(obj));
     }
 
+    function readMiniCartHoldMap() {
+      const parsed = safeJsonParse(safeStorageGet(MINI_CART_KEY), null);
+      const map = new Map();
+      if (!Array.isArray(parsed)) return map;
+      for (const entry of parsed) {
+        if (!entry || !entry.key) continue;
+        const qty = Math.max(0, Math.floor(Number(entry.qty) || 0));
+        if (qty > 0) {
+          map.set(entry.key, (map.get(entry.key) || 0) + qty);
+        }
+      }
+      return map;
+    }
+
+    function computeSkuCumulativeTotals(v2Store) {
+      const map = new Map();
+      const addBucket = (skusObj) => {
+        if (!skusObj || typeof skusObj !== 'object') return;
+        for (const [k, raw] of Object.entries(skusObj)) {
+          if (!k || !raw || typeof raw !== 'object') continue;
+          let acc = map.get(k);
+          if (!acc) {
+            acc = {
+              routedCount: 0,
+              routedPickedCount: 0,
+              directPickedCount: 0,
+              pickedCount: 0,
+              cartRemovedCount: 0,
+              checklistRemovedCount: 0,
+              checkedOutCount: 0,
+              stockoutHitsRaw: 0,
+              stockoutHitsDeduped: 0,
+              stockoutHitsSubstituted: 0,
+              revenue: 0,
+            };
+            map.set(k, acc);
+          }
+          const rp = Math.max(0, Math.floor(Number(raw.routedPickedCount ?? raw.rp) || 0));
+          const dp = Math.max(0, Math.floor(Number(raw.directPickedCount ?? raw.dp) || 0));
+          acc.routedCount += Math.max(0, Math.floor(Number(raw.routedCount ?? raw.r) || 0));
+          acc.routedPickedCount += rp;
+          acc.directPickedCount += dp;
+          acc.pickedCount += rp + dp;
+          acc.cartRemovedCount += Math.max(0, Math.floor(Number(raw.cartRemovedCount ?? raw.cr) || 0));
+          acc.checklistRemovedCount += Math.max(0, Math.floor(Number(raw.checklistRemovedCount ?? raw.lr) || 0));
+          acc.checkedOutCount += Math.max(0, Math.floor(Number(raw.checkedOutCount ?? raw.co) || 0));
+          acc.stockoutHitsRaw += Math.max(0, Math.floor(Number(raw.stockoutHitsRaw ?? raw.shr) || 0));
+          acc.stockoutHitsDeduped += Math.max(0, Math.floor(Number(raw.stockoutHitsDeduped ?? raw.shd) || 0));
+          acc.stockoutHitsSubstituted += Math.max(0, Math.floor(Number(raw.stockoutHitsSubstituted ?? raw.shs) || 0));
+          acc.revenue += Math.max(0, Number(raw.revenue ?? raw.rev) || 0);
+        }
+      };
+      for (const arch of Object.values(v2Store?.monthlyArchive || {})) {
+        addBucket(arch?.skus);
+      }
+      for (const day of Object.values(v2Store?.daily || {})) {
+        addBucket(day?.skus);
+      }
+      return map;
+    }
+
     // -------------------------------------------------------------------------
     // Portal State
     // -------------------------------------------------------------------------
     const catalog = [];
     const catalogByKey = new Map();
     const stockMap = new Map();
-    let alertsStore = readAlertsStore();
-    let telemetryStore = readTelemetryStore();
-    let heatmapStore = readHeatmapStore();
+    let alertsStore = readRestockAlertsV2(localStorage);
+    let telemetryStore = readTelemetryV2Store(localStorage);
+    let telemetryTotalsMap = computeSkuCumulativeTotals(telemetryStore);
+    let heatmapStore = readHeatmapV2Store(localStorage);
+    let heatmapDailyStore = readHeatmapDailyStore(localStorage);
     let lastHeatmapUpdatedAt = heatmapStore.updatedAt || 0;
 
     let activeTab = 'restock';
     let activeFloorFilter = 'all'; // 'all' | '1' | '2'
     let queueMode = 'alerts'; // 'alerts' | 'catalog'
+    let queuePage = 1;
     let selectedSkuKey = null;
     let storeInitialized = false;
 
+    let hmWindowMode = 'live'; // 'live' | 'today' | '7d' | '30d' | 'sim'
     let hmSourceMode = 'live'; // 'live' | 'sim'
     let hmLiveLayer = 'floors'; // 'floors' | 'instantFloors'
     let selectedHeatmapZone = null;
-    let reportPeriod = 'daily'; // 'daily' | 'monthly'
+
+    let doWindow = 'today'; // 'today' | '7d' | '30d'
     let dropoffSort = 'dropoff';
-    let reportSort = { col: 'checkedOut', dir: -1 };
+
+    let reportPeriod = 'daily'; // 'daily' | 'weekly' | 'monthly'
+    let reportDataMode = 'live'; // 'live' | 'demo'
+    let reportDateKey = toLocalDateKey();
+    let reportWeekMode = 'rolling_7d'; // 'rolling_7d' | 'iso_week'
+    let reportWeekKey = getIsoWeekKey();
+    let reportMonthMode = 'calendar_month'; // 'calendar_month' | 'rolling_30d'
+    let reportMonthKey = toLocalMonthKey();
+    let reportPage = 1;
+    let reportPageSize = 50;
+    let reportSort = { col: 'checkedOutCount', dir: -1 };
+    let currentReportCache = null;
 
     let chimeEnabled = false;
     let chimeAudioCtx = null;
@@ -1649,6 +1828,11 @@
     let twinFlyState = null;
     const twinHeldKeys = new Set();
     const twinPadMove = { x: 0, y: 0, z: 0 };
+
+    function reloadTelemetryStore() {
+      telemetryStore = readTelemetryV2Store(localStorage);
+      telemetryTotalsMap = computeSkuCumulativeTotals(telemetryStore);
+    }
 
     function ensureChimeAudioCtx() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1734,94 +1918,15 @@
     }
 
     // -------------------------------------------------------------------------
-    // Alert & Stock Business Logic
+    // Alert & Stock Business Logic (Alerts v2 + Unified Reconciler)
     // -------------------------------------------------------------------------
-    function buildAlertRecord(item, stock, prevCreatedAt = null, reason = null) {
-      const now = Date.now();
-      return {
-        key: item.key,
-        name: item.name,
-        category: item.category,
-        floor: item.floor,
-        rack: item.rack,
-        rackPrefix: item.rackPrefix,
-        side: item.side,
-        shelf: item.shelf,
-        slot: item.slot,
-        worldX: item.worldX,
-        worldY: item.worldY,
-        worldZ: item.worldZ,
-        stock,
-        severity: stock === 0 ? 'out_of_stock' : 'low_stock',
-        reason: reason || (stock === 0 ? 'stockout' : 'low_stock'),
-        status: 'active',
-        createdAt: prevCreatedAt || now,
-        updatedAt: now,
-      };
-    }
-
-    function updateAlertForStock(item, nextStock, reason = null) {
-      if (!item) return;
-      const existing = alertsStore.alerts[item.key];
-      if (nextStock <= 2) {
-        alertsStore.alerts[item.key] = buildAlertRecord(
-          item,
-          nextStock,
-          existing?.createdAt || null,
-          reason
-        );
-      } else if (existing) {
-        const now = Date.now();
-        const createdAt = Number(existing.createdAt) || now;
-        alertsStore.resolvedHistory.unshift({
-          key: item.key,
-          name: item.name,
-          floor: item.floor,
-          rack: item.rack,
-          restockedTo: nextStock,
-          resolvedAt: now,
-          responseSeconds: Math.max(0, Math.round((now - createdAt) / 1000)),
-        });
-        if (alertsStore.resolvedHistory.length > 50) {
-          alertsStore.resolvedHistory.length = 50;
-        }
-        delete alertsStore.alerts[item.key];
-      }
-    }
-
-    function reconcileAllAlerts(persist = true) {
-      let changed = false;
-      const validKeys = new Set(catalog.map((it) => it.key));
-
-      for (const key of Object.keys(alertsStore.alerts)) {
-        if (!validKeys.has(key)) {
-          delete alertsStore.alerts[key];
-          changed = true;
-          continue;
-        }
-        const curStock = stockMap.get(key) ?? 0;
-        if (curStock > 2) {
-          delete alertsStore.alerts[key];
-          changed = true;
-        }
-      }
-
-      for (const item of catalog) {
-        const curStock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
-        const existing = alertsStore.alerts[item.key];
-        if (curStock <= 2) {
-          const expectedSev = curStock === 0 ? 'out_of_stock' : 'low_stock';
-          if (!existing || existing.stock !== curStock || existing.severity !== expectedSev) {
-            alertsStore.alerts[item.key] = buildAlertRecord(item, curStock, existing?.createdAt || null);
-            changed = true;
-          }
-        }
-      }
-
-      if (persist && changed) {
-        writeAlertsStore(alertsStore);
-      }
-      return changed;
+    function reconcilePortalAlerts(persist = true) {
+      alertsStore = reconcileAllAlerts(localStorage, stockMap, Date.now(), {
+        store: alertsStore,
+        catalog,
+        persist,
+      });
+      return Boolean(alertsStore?.changed);
     }
 
     function hydrateStockFromStorage() {
@@ -1857,11 +1962,43 @@
       }
       stockMap.set(key, nextQty);
       item.stock = nextQty;
-      updateAlertForStock(item, nextQty, nextQty === 0 ? 'shopkeeper_test_stockout' : 'restock');
+      const reason = nextQty === 0 ? 'shopkeeper_test_stockout' : 'restock';
+      syncAlertForStock(localStorage, key, nextQty, {
+        meta: item,
+        reason,
+        store: alertsStore,
+        persist: false,
+      });
 
       // Write-Before-Broadcast invariant
       writeStockMap(stockMap);
-      writeAlertsStore(alertsStore);
+      alertsStore = writeRestockAlertsV2(localStorage, alertsStore);
+      commitTelemetryBatch(
+        [
+          {
+            type: nextQty === 0 ? 'STOCK_SET_ZERO' : 'STOCK_RESTOCK',
+            key,
+            qty: nextQty === 0 ? 1 : Math.max(1, Math.abs(nextQty - prevQty)),
+            price: item.price,
+            floor: item.floor,
+            inStockObserved: nextQty > 0 ? 1 : 0,
+            source: 'shopkeeper_portal',
+          },
+        ],
+        {
+          storage: localStorage,
+          source: 'shopkeeper_portal',
+          onCommitted: (batchInfo) => {
+            reloadTelemetryStore();
+            broadcastSyncMessage({
+              type: 'TELEMETRY_BATCH_SYNC',
+              rev: batchInfo.rev,
+              dateKey: batchInfo.dateKey,
+              touchedKeys: batchInfo.touchedKeys,
+            });
+          },
+        }
+      );
 
       broadcastSyncMessage({
         type: 'RESTOCK',
@@ -1883,6 +2020,7 @@
 
     function restockAllOutOfStock() {
       const updates = {};
+      const telemetryEvents = [];
       let count = 0;
       for (const item of catalog) {
         const cur = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
@@ -1890,8 +2028,22 @@
           const target = getDefaultStockForMeta(item);
           stockMap.set(item.key, target);
           item.stock = target;
-          updateAlertForStock(item, target, 'bulk_restock');
+          syncAlertForStock(localStorage, item.key, target, {
+            meta: item,
+            reason: 'bulk_restock',
+            store: alertsStore,
+            persist: false,
+          });
           updates[item.key] = target;
+          telemetryEvents.push({
+            type: 'STOCK_RESTOCK',
+            key: item.key,
+            qty: target,
+            price: item.price,
+            floor: item.floor,
+            inStockObserved: 1,
+            source: 'shopkeeper_bulk_restock',
+          });
           count += 1;
         }
       }
@@ -1902,7 +2054,20 @@
 
       // Write-Before-Broadcast invariant
       writeStockMap(stockMap);
-      writeAlertsStore(alertsStore);
+      alertsStore = writeRestockAlertsV2(localStorage, alertsStore);
+      commitTelemetryBatch(telemetryEvents, {
+        storage: localStorage,
+        source: 'shopkeeper_bulk_restock',
+        onCommitted: (batchInfo) => {
+          reloadTelemetryStore();
+          broadcastSyncMessage({
+            type: 'TELEMETRY_BATCH_SYNC',
+            rev: batchInfo.rev,
+            dateKey: batchInfo.dateKey,
+            touchedKeys: batchInfo.touchedKeys,
+          });
+        },
+      });
       broadcastSyncMessage({
         type: 'RESTOCK_BULK',
         updates,
@@ -1915,37 +2080,16 @@
     }
 
     // -------------------------------------------------------------------------
-    // Priority Scoring & Heatmap Traffic Lookup
+    // Priority Scoring & Side-Aware Heatmap Traffic Lookup
     // -------------------------------------------------------------------------
-    function getAisleTrafficAt(floor, worldX, worldZ) {
-      const fKey = Number(floor) === 2 ? '2' : '1';
-      const grid = heatmapStore.floors?.[fKey];
-      if (!Array.isArray(grid) || grid.length !== NAV_CELL_COUNT) return 0;
-      const c = Math.max(0, Math.min(NAV_COLS - 1, Math.round((worldX - NAV_MIN_X) / NAV_GRID_RES)));
-      const r = Math.max(0, Math.min(NAV_ROWS - 1, Math.round((worldZ - NAV_MIN_Z) / NAV_GRID_RES)));
-      let sum = 0;
-      let count = 0;
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          const rr = r + dr;
-          const cc = c + dc;
-          if (rr >= 0 && rr < NAV_ROWS && cc >= 0 && cc < NAV_COLS) {
-            sum += Number(grid[rr * NAV_COLS + cc]) || 0;
-            count += 1;
-          }
-        }
-      }
-      return count > 0 ? sum / count : 0;
-    }
-
     function computePriorityScore(item) {
       const stock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
-      const t = telemetryStore.skus[item.key] || {};
+      const t = telemetryTotalsMap.get(item.key) || {};
       const routedCount = Number(t.routedCount) || 0;
-      const stockoutHits = Number(t.stockoutHits) || 0;
-      const aisleTraffic = getAisleTrafficAt(item.floor, item.worldX, item.worldZ);
+      const stockoutHitsDeduped = Number(t.stockoutHitsDeduped) || 0;
+      const aisleTraffic = getAisleTrafficAt(item.floor, item, heatmapStore);
       const stockComponent = stock === 0 ? 1000 : (stock <= 2 ? (3 - stock) * 250 : 0);
-      return Math.round(stockComponent + routedCount * 15 + stockoutHits * 40 + aisleTraffic * 10);
+      return Math.round(stockComponent + routedCount * 15 + stockoutHitsDeduped * 40 + aisleTraffic * 10);
     }
 
     // -------------------------------------------------------------------------
@@ -2684,6 +2828,11 @@
     // -------------------------------------------------------------------------
     // Inspector UI & Selection
     // -------------------------------------------------------------------------
+    function getTodaySkusMap() {
+      const todayKey = toLocalDateKey(Date.now());
+      return telemetryStore?.daily?.[todayKey]?.skus || telemetryStore?.skus || {};
+    }
+
     function updateInspectorPanel() {
       const item = selectedSkuKey ? catalogByKey.get(selectedSkuKey) : null;
       const nameEl = document.getElementById('inspectorName');
@@ -2704,7 +2853,7 @@
       }
 
       const stock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
-      const t = telemetryStore.skus[item.key] || {};
+      const t = getTodaySkusMap()[item.key] || {};
 
       if (keyEl) keyEl.textContent = item.key;
       if (nameEl) nameEl.textContent = item.name;
@@ -2712,8 +2861,10 @@
       if (priceEl) priceEl.textContent = `₹${item.price}`;
       if (locEl) locEl.textContent = `Floor ${item.floor} • ${item.rack} • ${item.side} • Shelf ${item.shelf} • Slot ${item.slot}`;
       if (coordsEl) coordsEl.textContent = `(${item.worldX.toFixed(4)}, ${item.worldY.toFixed(4)}, ${item.worldZ.toFixed(4)})`;
-      if (rpEl) rpEl.textContent = `${t.routedCount || 0} / ${t.pickedCount || 0}`;
-      if (csEl) csEl.textContent = `${t.checkedOutCount || 0} / ${t.stockoutHits || 0}`;
+      const pickedTotal = (t.routedPickedCount || 0) + (t.directPickedCount || 0) || (t.pickedCount || 0);
+      const stockoutTotal = t.stockoutHitsDeduped ?? t.stockoutHits ?? 0;
+      if (rpEl) rpEl.textContent = `${t.routedCount || 0} / ${pickedTotal}`;
+      if (csEl) csEl.textContent = `${t.checkedOutCount || 0} / ${stockoutTotal}`;
 
       if (badgeEl) {
         badgeEl.className = 'sk-badge ' + (stock === 0 ? 'sk-badge-out' : (stock <= 2 ? 'sk-badge-low' : 'sk-badge-in'));
@@ -2847,7 +2998,7 @@
         item,
         stock: stockMap.get(item.key) ?? getDefaultStockForMeta(item),
         score: computePriorityScore(item),
-        telemetry: telemetryStore.skus[item.key] || {},
+        telemetry: getTodaySkusMap()[item.key] || {},
       }));
 
       scored.sort((a, b) => b.score - a.score || a.stock - b.stock || a.item.name.localeCompare(b.item.name));
@@ -2993,7 +3144,7 @@
 
       const joined = [];
       for (const item of catalog) {
-        const t = telemetryStore.skus[item.key];
+        const t = getTodaySkusMap()[item.key];
         if (!t) continue;
         const routed = Number(t.routedCount) || 0;
         const picked = Number(t.pickedCount) || 0;
@@ -3388,49 +3539,6 @@
       }
     }
 
-    function getFloorZoneDefs(floor) {
-      return [
-        { id: `F${floor}_Aisle_West`, name: `Floor ${floor} • West Aisle (Rack A)`, minX: -2.95, maxX: -1.70, minZ: -1.8, maxZ: 1.8 },
-        { id: `F${floor}_Aisle_CenterW`, name: `Floor ${floor} • Center-West Aisle (Rack A/B)`, minX: -2.10, maxX: -0.95, minZ: -1.8, maxZ: 1.8 },
-        { id: `F${floor}_Aisle_Center`, name: `Floor ${floor} • Center Aisle (Rack B/C)`, minX: -0.55, maxX: 0.55, minZ: -1.8, maxZ: 1.8 },
-        { id: `F${floor}_Aisle_East`, name: `Floor ${floor} • East Aisle (Rack C/D)`, minX: 1.15, maxX: 2.25, minZ: -1.8, maxZ: 1.8 },
-        { id: `F${floor}_Checkout`, name: `Floor ${floor} • Checkout & Queue Zone`, minX: -2.15, maxX: 2.15, minZ: -3.35, maxZ: -2.25 },
-        { id: `F${floor}_Stairwell`, name: `Floor ${floor} • West Stairwell`, minX: -3.95, maxX: -2.90, minZ: -1.8, maxZ: 1.8 },
-      ];
-    }
-
-    function computeZoneStats(floor, grid) {
-      const zones = getFloorZoneDefs(floor);
-
-      return zones.map((z) => {
-        let sum = 0;
-        let peak = 0;
-        let cnt = 0;
-        for (let r = 0; r < NAV_ROWS; r++) {
-          const wz = NAV_MIN_Z + r * NAV_GRID_RES;
-          if (wz < z.minZ || wz > z.maxZ) continue;
-          for (let c = 0; c < NAV_COLS; c++) {
-            const wx = NAV_MIN_X + c * NAV_GRID_RES;
-            if (wx < z.minX || wx > z.maxX) continue;
-            const v = grid[r * NAV_COLS + c] || 0;
-            sum += v;
-            if (v > peak) peak = v;
-            cnt += 1;
-          }
-        }
-        return {
-          ...z,
-          floor,
-          mean: cnt > 0 ? sum / cnt : 0,
-          peak,
-        };
-      });
-    }
-
-    function getZoneStatusLabel(peak) {
-      return peak >= 3.0 ? 'Congested' : (peak >= 1.5 ? 'Moderate' : 'Clear');
-    }
-
     function zoneDataAttrsHtml(z, status) {
       return `data-hm-zone="1" data-zone-id="${escapeHtml(z.id)}" data-floor="${z.floor}" data-min-x="${z.minX}" data-max-x="${z.maxX}" data-min-z="${z.minZ}" data-max-z="${z.maxZ}" data-label="${escapeHtml(z.name)}" data-status="${escapeHtml(status)}"`;
     }
@@ -3443,7 +3551,7 @@
       if (subEl) {
         const liveNotice = hmSourceMode === 'live' && heatmapStore.sampleCount === 0
           ? ' • Waiting for live samples from index.html (switch to Simulated Peak to preview)'
-          : ` • Samples: ${heatmapStore.sampleCount} • Active NPCs: ${heatmapStore.npcCount}`;
+          : ` • Samples: ${heatmapStore.sampleCount || 0} • Active Shoppers: ${heatmapStore.activeShopperCount ?? heatmapStore.npcCount ?? 0}`;
         subEl.textContent = `Grid 39×31 • World [-3.95, 3.70] × [-3.35, 2.75]${hmSourceMode === 'live' ? liveNotice : ' • Simulated Peak Scenario'}`;
       }
 
@@ -3706,7 +3814,7 @@
           baseStockouts = baseDailyStockouts * Math.max(4, Math.round(monthMult * 0.35));
         }
 
-        const live = telemetryStore.skus[item.key] || {};
+        const live = getTodaySkusMap()[item.key] || {};
         const liveRouted = Number(live.routedCount) || 0;
         const livePicked = Number(live.pickedCount) || 0;
         const liveCheckedOut = Number(live.checkedOutCount) || 0;
@@ -4009,14 +4117,14 @@
 
       let totalRouted = 0;
       let totalPicked = 0;
-      for (const t of Object.values(telemetryStore.skus || {})) {
+      for (const t of Object.values(getTodaySkusMap() || {})) {
         totalRouted += Number(t.routedCount) || 0;
         totalPicked += Number(t.pickedCount) || 0;
       }
       const avgDropPct = totalRouted > 0 ? Math.max(0, ((totalRouted - totalPicked) / totalRouted) * 100) : 0;
 
       const isHeatmapFresh = heatmapStore.updatedAt > 0 && (Date.now() - heatmapStore.updatedAt) < 60000;
-      const liveShoppers = isHeatmapFresh ? (heatmapStore.npcCount + 1) : (heatmapStore.npcCount || 0);
+      const liveShoppers = isHeatmapFresh ? (heatmapStore.activeShopperCount ?? ((heatmapStore.npcCount || 0) + 1)) : 0;
 
       document.getElementById('kpiOutOfStock').textContent = String(oosCount);
       document.getElementById('kpiLowStock').textContent = String(lowCount);
@@ -4089,8 +4197,8 @@
         }
       }
 
-      alertsStore = readAlertsStore();
-      reconcileAllAlerts(false);
+      alertsStore = readRestockAlertsV2(localStorage);
+      alertsStore = reconcileAllAlerts(localStorage, stockMap, Date.now(), { catalog });
 
       if (changedCount > 0 || showAlertToast) {
         syncAllViewsAfterDataChange();
@@ -4116,11 +4224,11 @@
             if (prevQty !== nextQty) {
               stockMap.set(key, nextQty);
               item.stock = nextQty;
-              alertsStore = readAlertsStore();
+              alertsStore = readRestockAlertsV2(localStorage);
               if (msg.alert && nextQty <= 2) {
                 alertsStore.alerts[key] = msg.alert;
               } else {
-                reconcileAllAlerts(false);
+                alertsStore = reconcileAllAlerts(localStorage, stockMap, Date.now(), { catalog });
               }
               syncAllViewsAfterDataChange();
               updateSyncIndicator('Live customer event');
@@ -4133,7 +4241,7 @@
         } else if (msg.type === 'STOCK_BULK_SYNC' || msg.type === 'RESTOCK' || msg.type === 'RESTOCK_BULK') {
           applyRemoteStockDiffAndReconcile(true);
         } else if (msg.type === 'TELEMETRY_SYNC') {
-          telemetryStore = readTelemetryStore();
+          telemetryStore = readTelemetryV2Store(localStorage);
           updateHeaderKpis();
           updateInspectorPanel();
           if (activeTab === 'restock') renderRestockQueue();
@@ -4175,12 +4283,12 @@
       if (ev.key === PRODUCT_STOCK_KEY) {
         applyRemoteStockDiffAndReconcile(true);
       } else if (ev.key === RESTOCK_ALERTS_KEY) {
-        alertsStore = readAlertsStore();
-        reconcileAllAlerts(false);
+        alertsStore = readRestockAlertsV2(localStorage);
+        alertsStore = reconcileAllAlerts(localStorage, stockMap, Date.now(), { catalog });
         syncAllViewsAfterDataChange();
         updateSyncIndicator('Alerts updated');
       } else if (ev.key === SKU_TELEMETRY_KEY) {
-        telemetryStore = readTelemetryStore();
+        telemetryStore = readTelemetryV2Store(localStorage);
         updateHeaderKpis();
         updateInspectorPanel();
         if (activeTab === 'restock') renderRestockQueue();
@@ -4188,7 +4296,7 @@
         else if (activeTab === 'reports') renderReportsView();
         updateSyncIndicator('Telemetry updated');
       } else if (ev.key === AISLE_HEATMAP_KEY) {
-        const latest = readHeatmapStore();
+        const latest = readHeatmapV2Store(localStorage);
         if (latest.updatedAt > lastHeatmapUpdatedAt) {
           lastHeatmapUpdatedAt = latest.updatedAt;
           heatmapStore = latest;
@@ -4517,10 +4625,9 @@
         }
 
         hydrateStockFromStorage();
-        alertsStore = readAlertsStore();
-        reconcileAllAlerts(true);
-        telemetryStore = readTelemetryStore();
-        heatmapStore = readHeatmapStore();
+        alertsStore = reconcileAllAlerts(localStorage, stockMap, Date.now(), { catalog });
+        telemetryStore = readTelemetryV2Store(localStorage);
+        heatmapStore = readHeatmapV2Store(localStorage);
         lastHeatmapUpdatedAt = heatmapStore.updatedAt || 0;
 
         // STEP 5: Apply active Floor filter visibility AFTER shelf-Y extraction

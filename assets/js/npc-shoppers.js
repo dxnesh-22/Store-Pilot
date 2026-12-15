@@ -135,6 +135,8 @@ export function createNpcShopperManager({
   getProductStock,
   adjustProductStock,
   onProductStockChanged = null,
+  onShopperPick = null,
+  onShopperCheckout = null,
   isPointWalkable,
   computeWalkableSegmentBetween,
   getEffectiveStairBounds,
@@ -604,6 +606,7 @@ export function createNpcShopperManager({
       checkoutFloor: 1,
       scanTriggered: false,
       pickedCount: 0,
+      pickedItems: [],
       stuckTimer: 0,
       lastProgressX: spawnX,
       lastProgressY: spawnY,
@@ -845,6 +848,15 @@ export function createNpcShopperManager({
               : Number(npc.currentItem.stock ?? 0);
             if (curStock > 0 && typeof adjustProductStock === 'function') {
               adjustProductStock(npc.currentItem.key, -1, { persist: false, refresh: true });
+              npc.pickedItems.push({
+                key: npc.currentItem.key,
+                name: npc.currentItem.name || npc.currentItem.key,
+                price: Number(npc.currentItem.price) || 0,
+                floor: Number(npc.currentItem.floor) === 2 ? 2 : 1,
+              });
+              if (typeof onShopperPick === 'function') {
+                onShopperPick(npc.currentItem, npc);
+              }
               if (typeof onProductStockChanged === 'function') {
                 onProductStockChanged(npc.currentItem.key);
               }
@@ -880,6 +892,30 @@ export function createNpcShopperManager({
           if (checkoutStations && typeof checkoutStations.triggerScanPulse === 'function') {
             checkoutStations.triggerScanPulse(pulseFloor);
             scanPulses++;
+          }
+          if (Array.isArray(npc.pickedItems) && npc.pickedItems.length > 0) {
+            const byKey = new Map();
+            for (let k = 0; k < npc.pickedItems.length; k++) {
+              const pi = npc.pickedItems[k];
+              if (!pi || !pi.key) continue;
+              const existing = byKey.get(pi.key);
+              if (existing) {
+                existing.qty += 1;
+              } else {
+                byKey.set(pi.key, {
+                  key: pi.key,
+                  name: pi.name,
+                  price: Number(pi.price) || 0,
+                  floor: Number(pi.floor) === 2 ? 2 : 1,
+                  qty: 1,
+                });
+              }
+            }
+            const aggregatedItems = Array.from(byKey.values());
+            if (aggregatedItems.length > 0 && typeof onShopperCheckout === 'function') {
+              onShopperCheckout(aggregatedItems, npc, pulseFloor);
+            }
+            npc.pickedItems.length = 0;
           }
         }
         if (npc.waitTimer >= npc.waitDuration) {
@@ -949,6 +985,10 @@ export function createNpcShopperManager({
     if (!(curStock > 0)) return false;
     adjustProductStock(key, -1, { persist: false, refresh: true });
     stockDeductions++;
+    const resolvedItem = (Array.isArray(rackCatalog) && rackCatalog.find((x) => x && x.key === key)) || { key };
+    if (typeof onShopperPick === 'function') {
+      onShopperPick(resolvedItem, null);
+    }
     if (typeof onProductStockChanged === 'function') {
       onProductStockChanged(key);
     }
