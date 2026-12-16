@@ -15,5 +15,11 @@ for (const file of ['index.html', 'shopkeeper.html', 'manifest.webmanifest', 'sw
   fs.copyFileSync(src, path.join(outDir, file));
 }
 
-fs.cpSync(path.join(root, 'assets'), path.join(outDir, 'assets'), { recursive: true });
-console.log('Prepared Capacitor web assets in www/');
+for (const dir of ['assets', 'data', 'models']) {
+  const srcDir = path.join(root, dir);
+  if (!fs.existsSync(srcDir)) {
+    throw new Error(`Missing required web directory: ${dir}`);
+  }
+  fs.cpSync(srcDir, path.join(outDir, dir), { recursive: true });
+}
+console.log('Prepared Capacitor web assets in www/ (assets, data, models)');
