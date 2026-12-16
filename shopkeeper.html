@@ -4,8 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Store Pilot Staff" />
   <title>StorePilot • Shopkeeper Operations &amp; 3D Restock Portal</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="stylesheet" href="./assets/css/storepilot.css" />
@@ -20,6 +27,10 @@
   </script>
   <style>
     :root {
+      --sp-sat: env(safe-area-inset-top, 0px);
+      --sp-sar: env(safe-area-inset-right, 0px);
+      --sp-sab: env(safe-area-inset-bottom, 0px);
+      --sp-sal: env(safe-area-inset-left, 0px);
       --sk-bg: #0f172a;
       --sk-bg-deep: #020617;
       --sk-panel: rgba(15, 23, 42, 0.92);
@@ -39,8 +50,41 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       background: radial-gradient(circle at top left, #132238 0%, #0f172a 48%, #020617 100%);
       color: #f8fafc;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .btn,
+    .sk-tab-btn,
+    .sk-twin-pad-btn,
+    .sk-recently-toggle,
+    .sk-queue-item,
+    .sk-hm-selectable {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sk-view-scroll,
+    .sk-queue-list,
+    .sk-inspector-body,
+    .sk-mini-list,
+    .sk-recently-body {
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #twinCanvas,
+    #inspectorCanvas,
+    #hmCanvas1,
+    #hmCanvas2 {
+      touch-action: none;
     }
 
     .sk-shell {
@@ -58,7 +102,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 10px 16px;
+      padding: max(10px, var(--sp-sat, env(safe-area-inset-top, 0px))) max(16px, var(--sp-sar, env(safe-area-inset-right, 0px))) 10px max(16px, var(--sp-sal, env(safe-area-inset-left, 0px)));
       background: rgba(15, 23, 42, 0.96);
       border-bottom: 1px solid rgba(45, 212, 191, 0.25);
       backdrop-filter: blur(12px);
@@ -226,7 +270,7 @@
       min-height: 0;
       position: relative;
       overflow: hidden;
-      padding: 12px 16px;
+      padding: 12px max(16px, var(--sp-sar, env(safe-area-inset-right, 0px))) max(12px, var(--sp-sab, env(safe-area-inset-bottom, 0px))) max(16px, var(--sp-sal, env(safe-area-inset-left, 0px)));
     }
 
     .sk-view {
@@ -650,6 +694,7 @@
       height: 100%;
       display: block;
       cursor: grab;
+      touch-action: none;
     }
 
     .sk-inspector-canvas-wrap canvas:active {
@@ -744,7 +789,10 @@
       flex: 1 1 auto;
       min-height: 460px;
       max-height: 68vh;
+      max-height: 68dvh;
       overflow: auto;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
     }
 
     table.sk-table {
@@ -810,6 +858,7 @@
       width: 100%;
       height: 100%;
       display: block;
+      touch-action: none;
     }
 
     .sk-hm-tooltip {
@@ -960,9 +1009,12 @@
 
     .sk-toast {
       position: fixed;
-      bottom: 18px;
-      left: 50%;
+      bottom: max(18px, calc(var(--sp-sab, env(safe-area-inset-bottom, 0px)) + 12px));
+      left: calc(50% + (var(--sp-sal, env(safe-area-inset-left, 0px)) - var(--sp-sar, env(safe-area-inset-right, 0px))) * 0.5);
       transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100vw - 24px - var(--sp-sal, env(safe-area-inset-left, 0px)) - var(--sp-sar, env(safe-area-inset-right, 0px)));
+      text-align: center;
       z-index: 80;
       display: none;
       padding: 8px 16px;
@@ -976,11 +1028,116 @@
       pointer-events: none;
     }
 
+    .sk-badge-inactive {
+      background: rgba(51, 65, 85, 0.65);
+      border: 1px solid rgba(100, 116, 139, 0.6);
+      color: #cbd5e1;
+    }
+
+    .sk-kpi-toggle-btn {
+      display: none;
+    }
+
+    .sk-inspector-collapse-btn {
+      display: none;
+    }
+
+    .sk-inspector-collapsed-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .sk-inspector-collapsed-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sk-inspector-collapsed-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .sk-twin-tap-banner {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.94);
+      border: 1px solid var(--sk-teal-bright);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+    }
+
+    .sk-twin-tap-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sk-twin-tap-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sk-twin-tap-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .sk-twin-tap-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sk-twin-tap-actions .btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    #twinCanvasWrap.has-tap-banner .sk-twin-overlay-bottom {
+      display: none;
+    }
+
     @media (max-width: 1220px) {
       .sk-restock-grid {
         grid-template-columns: minmax(320px, 1.15fr) minmax(300px, 1fr);
         grid-template-rows: minmax(300px, 1fr) auto;
         overflow-y: auto;
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
       }
 
       .sk-inspector-card {
@@ -988,17 +1145,381 @@
       }
     }
 
-    @media (max-width: 920px) {
+    @media (pointer: coarse) {
+      .sk-twin-pad {
+        grid-template-columns: repeat(3, 44px);
+        gap: 3px;
+        padding: 4px;
+        top: 6px;
+        right: 6px;
+      }
+
+      .sk-twin-pad-btn,
+      #floorAllBtn,
+      #floor1Btn,
+      #floor2Btn,
+      #resetTwinViewBtn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      .sk-twin-pad-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 920px), (max-height: 520px) and (orientation: landscape), (max-height: 500px) and (pointer: coarse) {
+      .sk-header {
+        gap: 6px;
+        padding: max(8px, var(--sp-sat, env(safe-area-inset-top, 0px))) max(12px, var(--sp-sar, env(safe-area-inset-right, 0px))) 8px max(12px, var(--sp-sal, env(safe-area-inset-left, 0px)));
+      }
+
+      .sk-header-top {
+        gap: 6px;
+      }
+
+      .sk-brand-group {
+        order: 1;
+        min-width: 0;
+        gap: 6px;
+        flex: 1 1 auto;
+      }
+
+      .sk-header-actions {
+        order: 2;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .sk-nav-tabs {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+      }
+
+      .sk-nav-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .sk-tab-btn {
+        min-height: 44px;
+        min-width: 44px;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+      }
+
+      #syncStatusText {
+        display: none;
+      }
+
+      .sk-sync-pill {
+        padding: 6px 8px;
+      }
+
+      .sk-header a[href="./index.html"],
+      #btnRestockAllOos,
+      #kpiCollapseToggleBtn {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+      }
+
+      .sk-kpi-toggle-btn {
+        display: inline-flex;
+      }
+
+      .sk-kpi-strip {
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+
+      .sk-kpi-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
+      }
+
+      .sk-kpi-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .sk-kpi-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      #headerMetaStatus {
+        display: none;
+      }
+
+      .sk-main {
+        padding: 8px max(10px, var(--sp-sar, env(safe-area-inset-right, 0px))) max(10px, var(--sp-sab, env(safe-area-inset-bottom, 0px))) max(10px, var(--sp-sal, env(safe-area-inset-left, 0px)));
+      }
+
       .sk-restock-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: 340px auto auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        height: 100%;
+        min-height: 0;
         overflow-y: auto;
+        overflow-x: hidden;
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+      }
+
+      .sk-restock-grid > .sk-card {
+        flex: 0 0 auto;
+        min-height: auto;
+        height: auto;
+        overflow: hidden;
+      }
+
+      .sk-twin-wrap {
+        height: clamp(240px, 42dvh, 360px);
+        min-height: 240px;
+        flex: 0 0 auto;
+      }
+
+      .sk-twin-pad {
+        grid-template-columns: repeat(3, 44px);
+        gap: 3px;
+        padding: 4px;
+        top: 6px;
+        right: 6px;
+      }
+
+      .sk-twin-pad-btn,
+      #floorAllBtn,
+      #floor1Btn,
+      #floor2Btn,
+      #resetTwinViewBtn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      .sk-twin-pad-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .sk-queue-list {
+        max-height: min(420px, 50dvh);
+      }
+
+      .sk-inspector-collapse-btn {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #inspCollapsedAdd6Btn,
+      #inspCollapsedAdd10Btn,
+      #inspSpinToggleBtn,
+      #inspAdd6Btn,
+      #inspAdd10Btn,
+      #inspFocusBtn,
+      #inspSetZeroBtn,
+      #inspCustomApplyBtn,
+      [data-q-act],
+      #modeAlertsBtn,
+      #modeCatalogBtn,
+      #queueChimeToggleBtn,
+      #queuePagePrevBtn,
+      #queuePageNextBtn,
+      #recentlyRestockedToggleBtn,
+      #emptySwitchCatalogBtn,
+      #hmModeLiveBtn,
+      #hmModeSimBtn,
+      #hmSubCumulativeBtn,
+      #hmSubInstantBtn,
+      #repDailyBtn,
+      #repWeeklyBtn,
+      #repMonthlyBtn,
+      #exportReportCsvBtn,
+      #exportReportJsonBtn,
+      #exportDailyCsvBtn,
+      #exportWeeklyCsvBtn,
+      #exportMonthlyCsvBtn,
+      [data-inspect-sku],
+      [data-rep-inspect],
+      [data-rep-restock],
+      #repPagePrevBtn,
+      #repPageNextBtn,
+      #doJumpRestockBtn,
+      .sk-empty-state a.btn {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #queueSearchInput,
+      #queueFloorSelect,
+      #queueRackSelect,
+      #queueSeveritySelect,
+      #inspCustomQtyInput,
+      #inspCustomModeSelect,
+      #hmWindowSelect,
+      #doWindowSelect,
+      #dropoffSearchInput,
+      #dropoffFloorSelect,
+      #dropoffSortSelect,
+      #repDateInput,
+      #repWeekModeSelect,
+      #repWeekInput,
+      #repMonthModeSelect,
+      #repMonthInput,
+      #repDataModeSelect,
+      #repSearchInput,
+      #repClassSelect,
+      #repFloorSelect,
+      #repPageSizeSelect {
+        font-size: 16px;
+        min-height: 44px;
       }
 
       .sk-heatmap-grid,
       .sk-hm-bottom-grid,
-      .sk-report-highlights {
-        grid-template-columns: 1fr;
+      .sk-report-highlights,
+      .sk-analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sk-hm-canvas-box {
+        max-height: 280px;
+      }
+
+      .sk-hm-tooltip {
+        max-width: calc(100% - 16px);
+        white-space: normal;
+        line-height: 1.3;
+      }
+
+      .sk-hm-selectable {
+        min-height: 44px;
+        padding: 10px 10px;
+      }
+
+      .sk-table-wrap {
+        min-height: 180px;
+        max-height: 62dvh;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+      }
+
+      #dropoffContentWrap table.sk-table {
+        min-width: 680px;
+      }
+
+      #repTableWrap table.sk-table {
+        min-width: 820px;
+      }
+
+      table.sk-table th:first-child,
+      table.sk-table td:first-child {
+        position: sticky;
+        left: 0;
+        background: #0f172a;
+        z-index: 1;
+        max-width: 170px;
+      }
+
+      table.sk-table tr:hover td:first-child {
+        background: #162033;
+      }
+
+      table.sk-table thead th:first-child {
+        z-index: 3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sk-brand-badge {
+        font-size: 12px;
+        padding: 4px 8px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .sk-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) and (orientation: landscape), (max-height: 520px) and (orientation: landscape), (max-height: 500px) and (pointer: coarse) {
+      .sk-header {
+        gap: 4px;
+        padding: max(4px, var(--sp-sat, env(safe-area-inset-top, 0px))) max(10px, var(--sp-sar, env(safe-area-inset-right, 0px))) 4px max(10px, var(--sp-sal, env(safe-area-inset-left, 0px)));
+      }
+
+      .sk-header-top {
+        gap: 4px 6px;
+      }
+
+      .sk-brand-group {
+        flex-wrap: nowrap;
+      }
+
+      .sk-brand-badge {
+        font-size: 11.5px;
+        padding: 4px 8px;
+        white-space: nowrap;
+      }
+
+      .sk-header a[href="./index.html"],
+      #btnRestockAllOos,
+      #kpiCollapseToggleBtn {
+        font-size: 11px;
+        padding: 6px 8px;
+      }
+
+      .sk-twin-wrap {
+        height: clamp(210px, 62dvh, 300px);
+        min-height: 210px;
+        flex: 0 0 auto;
+      }
+
+      .sk-queue-list {
+        max-height: min(260px, 58dvh);
+      }
+
+      .sk-hm-canvas-box {
+        max-height: 250px;
+      }
+
+      .sk-table-wrap {
+        max-height: 56dvh;
+      }
+
+      .sk-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
   </style>
@@ -1046,10 +1567,12 @@
 
         <div class="sk-header-actions">
           <button class="btn btn-teal-soft" id="btnRestockAllOos" type="button">Restock All Out-of-Stock</button>
+          <button class="btn btn-xs sk-kpi-toggle-btn" id="kpiCollapseToggleBtn" type="button" aria-expanded="false"
+            aria-controls="skKpiStripBody"><span id="kpiCompactSummary">0 OOS • 0 Low</span> ▾</button>
         </div>
       </div>
 
-      <div class="sk-kpi-strip">
+      <div class="sk-kpi-strip" id="skKpiStripBody">
         <div class="sk-kpi-pills">
           <div class="sk-kpi-pill is-red">Out-of-Stock: <strong id="kpiOutOfStock">0</strong></div>
           <div class="sk-kpi-pill is-amber">Low-Stock: <strong id="kpiLowStock">0</strong></div>
@@ -1098,6 +1621,20 @@
                   title="Pan right (D / ArrowRight)">▶</button>
               </div>
               <div id="twinPinTooltip" class="sk-twin-tooltip" role="tooltip"></div>
+              <div id="twinTapPinBanner" class="sk-twin-tap-banner" hidden>
+                <div class="sk-twin-tap-info">
+                  <div class="sk-twin-tap-title" id="twinTapPinTitle">—</div>
+                  <div class="sk-twin-tap-meta">
+                    <span id="twinTapPinBadge" class="sk-badge sk-badge-in">—</span>
+                    <span id="twinTapPinLoc">—</span>
+                  </div>
+                </div>
+                <div class="sk-twin-tap-actions">
+                  <button class="btn btn-xs active" id="twinTapAdd6Btn" type="button">+6</button>
+                  <button class="btn btn-xs btn-teal-soft" id="twinTapInspectBtn" type="button">Inspect</button>
+                  <button class="btn btn-xs" id="twinTapDismissBtn" type="button" aria-label="Dismiss pin info">✕</button>
+                </div>
+              </div>
               <div class="sk-twin-overlay-bottom">
                 <div class="sk-legend">
                   <span><span class="sk-dot"
@@ -1175,9 +1712,23 @@
                 <div class="sk-card-title">3D Product .glb Inspector</div>
                 <div class="sk-card-sub" id="inspectorSkuKey">—</div>
               </div>
-              <span id="inspectorStockBadge" class="sk-badge sk-badge-in">In Stock</span>
+              <div class="sk-row-flex" style="flex-shrink:0;">
+                <span id="inspectorStockBadge" class="sk-badge sk-badge-in">In Stock</span>
+                <button class="btn btn-xs sk-inspector-collapse-btn" id="inspectorCollapseBtn" type="button"
+                  aria-expanded="false" aria-controls="inspectorCardBody">Expand ▾</button>
+              </div>
             </div>
-            <div class="sk-inspector-body">
+            <div id="inspectorCollapsedBar" class="sk-inspector-collapsed-bar" hidden>
+              <div class="sk-inspector-collapsed-meta">
+                <div id="inspectorCollapsedName" class="sk-inspector-collapsed-name">Select a product</div>
+                <span id="inspectorCollapsedBadge" class="sk-badge sk-badge-in">In Stock</span>
+              </div>
+              <div class="sk-row-flex" style="flex-shrink:0;">
+                <button class="btn btn-xs active" id="inspCollapsedAdd6Btn" type="button">+6</button>
+                <button class="btn btn-xs active" id="inspCollapsedAdd10Btn" type="button">+10</button>
+              </div>
+            </div>
+            <div class="sk-inspector-body" id="inspectorCardBody">
               <div class="sk-inspector-canvas-wrap" id="inspectorCanvasWrap">
                 <canvas id="inspectorCanvas"></canvas>
                 <button id="inspSpinToggleBtn" class="btn btn-xs sk-insp-spin-btn" type="button" aria-pressed="false"
@@ -1862,9 +2413,64 @@
     let chimeAudioCtx = null;
     let recentlyRestockedExpanded = false;
     let inspectorAutoSpin = true;
+    let kpiStripExpanded = false;
+    let inspectorExpanded = false;
+    let twinTapBannerSku = null;
+    let lastHistoricalHeatmapCache = null;
     let twinFlyState = null;
     const twinHeldKeys = new Set();
     const twinPadMove = { x: 0, y: 0, z: 0 };
+
+    const mobileViewportMql = window.matchMedia('(max-width: 920px), (max-height: 520px) and (orientation: landscape), (max-height: 500px) and (pointer: coarse)');
+    function isMobileViewport() {
+      return mobileViewportMql.matches;
+    }
+
+    function syncMobileShellLayout(resetToDefault = false) {
+      const mobile = isMobileViewport();
+      const kpiBody = document.getElementById('skKpiStripBody');
+      const kpiToggleBtn = document.getElementById('kpiCollapseToggleBtn');
+      if (mobile) {
+        if (resetToDefault) kpiStripExpanded = false;
+        if (kpiBody) kpiBody.hidden = !kpiStripExpanded;
+        if (kpiToggleBtn) {
+          kpiToggleBtn.setAttribute('aria-expanded', kpiStripExpanded ? 'true' : 'false');
+        }
+      } else {
+        if (kpiBody) kpiBody.hidden = false;
+        if (kpiToggleBtn) kpiToggleBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      const inspBody = document.getElementById('inspectorCardBody');
+      const inspBar = document.getElementById('inspectorCollapsedBar');
+      const inspBtn = document.getElementById('inspectorCollapseBtn');
+      if (mobile) {
+        if (resetToDefault) inspectorExpanded = false;
+        if (inspBody) inspBody.hidden = !inspectorExpanded;
+        if (inspBar) inspBar.hidden = inspectorExpanded;
+        if (inspBtn) {
+          inspBtn.setAttribute('aria-expanded', inspectorExpanded ? 'true' : 'false');
+          inspBtn.textContent = inspectorExpanded ? 'Collapse ▴' : 'Expand ▾';
+        }
+        if (inspectorExpanded) {
+          requestAnimationFrame(() => syncCanvasRendererSize(inspectorCanvasWrap, inspectorRenderer, inspectorCamera));
+        }
+      } else {
+        if (inspBody) inspBody.hidden = false;
+        if (inspBar) inspBar.hidden = true;
+        if (inspBtn) inspBtn.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(() => syncCanvasRendererSize(inspectorCanvasWrap, inspectorRenderer, inspectorCamera));
+      }
+    }
+
+    function setInspectorExpanded(expanded, { scroll = false } = {}) {
+      inspectorExpanded = Boolean(expanded);
+      syncMobileShellLayout(false);
+      if (scroll && inspectorExpanded) {
+        const card = document.querySelector('.sk-inspector-card');
+        card?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
 
     function reloadTelemetryStore() {
       telemetryStore = readTelemetryV2Store(localStorage);
@@ -2438,27 +3044,72 @@
       );
     }
 
-    // OrbitControls Click-vs-Drag Guard (< 5px travel)
+    // OrbitControls Multi-Touch Pinch & Click-vs-Drag Guard (< 12px travel)
     const twinRaycaster = new THREE.Raycaster();
     const twinNdc = new THREE.Vector2();
+    const twinActivePointers = new Set();
     let pointerDownPos = null;
+    let twinPinchSuppressClick = false;
+
+    function showTwinTapBanner(item) {
+      const banner = document.getElementById('twinTapPinBanner');
+      const titleEl = document.getElementById('twinTapPinTitle');
+      const badgeEl = document.getElementById('twinTapPinBadge');
+      const locEl = document.getElementById('twinTapPinLoc');
+      if (!banner || !item) return;
+      twinTapBannerSku = item.key;
+      const stock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
+      if (titleEl) titleEl.textContent = item.name;
+      if (badgeEl) {
+        badgeEl.className = 'sk-badge ' + (stock === 0 ? 'sk-badge-out' : (stock <= 2 ? 'sk-badge-low' : 'sk-badge-in'));
+        badgeEl.textContent = stock === 0 ? 'OOS (0)' : (stock <= 2 ? `Low (${stock})` : `Stock (${stock})`);
+      }
+      if (locEl) locEl.textContent = `F${item.floor}/${item.rack}/S${item.shelf}`;
+      banner.hidden = false;
+      twinCanvasWrap?.classList.add('has-tap-banner');
+    }
+
+    function hideTwinTapBanner() {
+      const banner = document.getElementById('twinTapPinBanner');
+      twinTapBannerSku = null;
+      if (banner) banner.hidden = true;
+      twinCanvasWrap?.classList.remove('has-tap-banner');
+    }
 
     twinCanvas.addEventListener('pointerdown', (ev) => {
-      if (ev.button !== 0) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) {
         pointerDownPos = null;
         return;
       }
-      pointerDownPos = { x: ev.clientX, y: ev.clientY };
+      twinActivePointers.add(ev.pointerId);
+      if (twinActivePointers.size > 1) {
+        pointerDownPos = null;
+        twinPinchSuppressClick = true;
+        return;
+      }
+      pointerDownPos = { x: ev.clientX, y: ev.clientY, pointerId: ev.pointerId, pointerType: ev.pointerType };
     });
 
-    twinCanvas.addEventListener('pointerup', (ev) => {
-      if (!pointerDownPos || ev.button !== 0) {
+    function handleTwinPointerEnd(ev) {
+      twinActivePointers.delete(ev.pointerId);
+      if (
+        ev.type === 'pointercancel' ||
+        twinPinchSuppressClick ||
+        twinActivePointers.size > 0 ||
+        !pointerDownPos ||
+        (ev.pointerType === 'mouse' && ev.button !== 0) ||
+        (pointerDownPos.pointerId !== undefined && pointerDownPos.pointerId !== ev.pointerId)
+      ) {
         pointerDownPos = null;
+        if (twinActivePointers.size === 0) {
+          twinPinchSuppressClick = false;
+        }
         return;
       }
       const dist = Math.hypot(ev.clientX - pointerDownPos.x, ev.clientY - pointerDownPos.y);
+      const downType = pointerDownPos.pointerType || ev.pointerType;
       pointerDownPos = null;
-      if (dist >= 5) return; // Dragged camera — ignore click
+      if (dist >= 12) return; // Dragged camera — ignore click
 
       const rect = twinCanvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
@@ -2470,16 +3121,32 @@
       const hits = twinRaycaster.intersectObjects(visibleHits, false);
       if (hits.length > 0) {
         const key = hits[0].object?.userData?.skuKey;
-        if (key && catalogByKey.has(key)) {
-          selectProduct(key, { focusTwin: true });
+        const item = key ? catalogByKey.get(key) : null;
+        if (item) {
+          selectProduct(key, { focusTwin: true, scrollInspector: false });
+          if (downType === 'touch' || isMobileViewport()) {
+            showTwinTapBanner(item);
+          }
         }
       }
+    }
+
+    twinCanvas.addEventListener('pointerup', handleTwinPointerEnd);
+    twinCanvas.addEventListener('pointercancel', handleTwinPointerEnd);
+    twinCanvas.addEventListener('lostpointercapture', () => {
+      twinActivePointers.clear();
+      pointerDownPos = null;
+      twinPinchSuppressClick = false;
     });
 
     // 3D Pin Hover Tooltip (#twinPinTooltip)
     const twinPinTooltip = document.getElementById('twinPinTooltip');
     twinCanvas.addEventListener('pointermove', (ev) => {
       if (!twinPinTooltip || !storeInitialized || activeTab !== 'restock') return;
+      if (ev.pointerType === 'touch') {
+        twinPinTooltip.style.display = 'none';
+        return;
+      }
       const rect = twinCanvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       twinNdc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
@@ -2625,6 +3292,12 @@
     window.addEventListener('blur', () => {
       twinHeldKeys.clear();
       clearTwinPadMove();
+      twinActivePointers.clear();
+      pointerDownPos = null;
+      twinPinchSuppressClick = false;
+      inspActivePointers.clear();
+      inspPointerDownPos = null;
+      inspPinchSuppressClick = false;
     });
 
     window.addEventListener('focusin', (ev) => {
@@ -2693,24 +3366,50 @@
       toggleInspectorSpin();
     });
 
+    const inspActivePointers = new Set();
     let inspPointerDownPos = null;
+    let inspPinchSuppressClick = false;
     inspectorCanvas.addEventListener('pointerdown', (ev) => {
-      if (ev.button !== 0) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) {
         inspPointerDownPos = null;
         return;
       }
-      inspPointerDownPos = { x: ev.clientX, y: ev.clientY };
-    });
-    inspectorCanvas.addEventListener('pointerup', (ev) => {
-      if (!inspPointerDownPos || ev.button !== 0) {
+      inspActivePointers.add(ev.pointerId);
+      if (inspActivePointers.size > 1) {
         inspPointerDownPos = null;
+        inspPinchSuppressClick = true;
+        return;
+      }
+      inspPointerDownPos = { x: ev.clientX, y: ev.clientY, pointerId: ev.pointerId };
+    });
+    function handleInspectorPointerEnd(ev) {
+      inspActivePointers.delete(ev.pointerId);
+      if (
+        ev.type === 'pointercancel' ||
+        inspPinchSuppressClick ||
+        inspActivePointers.size > 0 ||
+        !inspPointerDownPos ||
+        (ev.pointerType === 'mouse' && ev.button !== 0) ||
+        (inspPointerDownPos.pointerId !== undefined && inspPointerDownPos.pointerId !== ev.pointerId)
+      ) {
+        inspPointerDownPos = null;
+        if (inspActivePointers.size === 0) {
+          inspPinchSuppressClick = false;
+        }
         return;
       }
       const dist = Math.hypot(ev.clientX - inspPointerDownPos.x, ev.clientY - inspPointerDownPos.y);
       inspPointerDownPos = null;
-      if (dist < 5) {
+      if (dist < 12) {
         toggleInspectorSpin();
       }
+    }
+    inspectorCanvas.addEventListener('pointerup', handleInspectorPointerEnd);
+    inspectorCanvas.addEventListener('pointercancel', handleInspectorPointerEnd);
+    inspectorCanvas.addEventListener('lostpointercapture', () => {
+      inspActivePointers.clear();
+      inspPointerDownPos = null;
+      inspPinchSuppressClick = false;
     });
 
     const pedestalMesh = new THREE.Mesh(
@@ -2857,9 +3556,13 @@
       inspRo.observe(inspectorCanvasWrap);
     }
     window.addEventListener('resize', () => {
+      syncMobileShellLayout(false);
       syncCanvasRendererSize(twinCanvasWrap, twinRenderer, twinCamera);
       syncCanvasRendererSize(inspectorCanvasWrap, inspectorRenderer, inspectorCamera);
       if (activeTab === 'heatmap') renderHeatmaps();
+    });
+    mobileViewportMql.addEventListener('change', () => {
+      syncMobileShellLayout(true);
     });
 
     // -------------------------------------------------------------------------
@@ -2881,10 +3584,17 @@
       const rpEl = document.getElementById('inspectorRoutedPicked');
       const csEl = document.getElementById('inspectorCheckoutStockout');
       const badgeEl = document.getElementById('inspectorStockBadge');
+      const colNameEl = document.getElementById('inspectorCollapsedName');
+      const colBadgeEl = document.getElementById('inspectorCollapsedBadge');
 
       if (!item) {
         if (nameEl) nameEl.textContent = 'No SKU selected';
         if (keyEl) keyEl.textContent = '—';
+        if (colNameEl) colNameEl.textContent = 'No SKU selected';
+        if (colBadgeEl) {
+          colBadgeEl.className = 'sk-badge sk-badge-inactive';
+          colBadgeEl.textContent = '—';
+        }
         selectedRingGroup.visible = false;
         return;
       }
@@ -2894,18 +3604,37 @@
 
       if (keyEl) keyEl.textContent = item.key;
       if (nameEl) nameEl.textContent = item.name;
+      if (colNameEl) colNameEl.textContent = item.name;
       if (catEl) catEl.textContent = item.category;
       if (priceEl) priceEl.textContent = `₹${item.price}`;
       if (locEl) locEl.textContent = `Floor ${item.floor} • ${item.rack} • ${item.side} • Shelf ${item.shelf} • Slot ${item.slot}`;
       if (coordsEl) coordsEl.textContent = `(${item.worldX.toFixed(4)}, ${item.worldY.toFixed(4)}, ${item.worldZ.toFixed(4)})`;
-      const pickedTotal = (t.routedPickedCount || 0) + (t.directPickedCount || 0) || (t.pickedCount || 0);
-      const stockoutTotal = t.stockoutHitsDeduped ?? t.stockoutHits ?? 0;
-      if (rpEl) rpEl.textContent = `${t.routedCount || 0} / ${pickedTotal}`;
-      if (csEl) csEl.textContent = `${t.checkedOutCount || 0} / ${stockoutTotal}`;
+      const pickedTotal = (Number(t.routedPickedCount) || 0) + (Number(t.directPickedCount) || 0);
+      const stockoutTotal = Number(t.stockoutHitsDeduped) || 0;
+      if (rpEl) rpEl.textContent = `${Number(t.routedCount) || 0} / ${pickedTotal}`;
+      if (csEl) csEl.textContent = `${Number(t.checkedOutCount) || 0} / ${stockoutTotal}`;
 
+      const badgeClass = 'sk-badge ' + (stock === 0 ? 'sk-badge-out' : (stock <= 2 ? 'sk-badge-low' : 'sk-badge-in'));
+      const badgeText = stock === 0 ? 'Out of Stock (0)' : (stock <= 2 ? `Low Stock (${stock})` : `In Stock (${stock})`);
       if (badgeEl) {
-        badgeEl.className = 'sk-badge ' + (stock === 0 ? 'sk-badge-out' : (stock <= 2 ? 'sk-badge-low' : 'sk-badge-in'));
-        badgeEl.textContent = stock === 0 ? 'Out of Stock (0)' : (stock <= 2 ? `Low Stock (${stock})` : `In Stock (${stock})`);
+        badgeEl.className = badgeClass;
+        badgeEl.textContent = badgeText;
+      }
+      if (colBadgeEl) {
+        colBadgeEl.className = badgeClass;
+        colBadgeEl.textContent = badgeText;
+      }
+
+      if (twinTapBannerSku) {
+        const bannerItem = catalogByKey.get(twinTapBannerSku);
+        if (bannerItem) {
+          const bStock = stockMap.get(bannerItem.key) ?? getDefaultStockForMeta(bannerItem);
+          const tapBadge = document.getElementById('twinTapPinBadge');
+          if (tapBadge) {
+            tapBadge.className = 'sk-badge ' + (bStock === 0 ? 'sk-badge-out' : (bStock <= 2 ? 'sk-badge-low' : 'sk-badge-in'));
+            tapBadge.textContent = bStock === 0 ? 'OOS (0)' : (bStock <= 2 ? `Low (${bStock})` : `Stock (${bStock})`);
+          }
+        }
       }
 
       const selSideSign = item.side === 'Front' ? -1 : 1;
@@ -2916,7 +3645,7 @@
       selectedRingGroup.position.set(item.worldX, item.worldY + 0.015, item.worldZ);
     }
 
-    function selectProduct(key, { focusTwin = false, reloadModel = true } = {}) {
+    function selectProduct(key, { focusTwin = false, reloadModel = true, expandInspector = focusTwin, scrollInspector = false } = {}) {
       const item = catalogByKey.get(key);
       if (!item) return;
       const modelChanged = selectedSkuKey !== key;
@@ -2924,6 +3653,9 @@
       updateInspectorPanel();
       if (reloadModel && modelChanged) {
         loadInspectorProductModel(item);
+      }
+      if (expandInspector) {
+        setInspectorExpanded(true, { scroll: scrollInspector });
       }
       if (focusTwin) {
         focusTwinOnItem(item);
@@ -2967,6 +3699,7 @@
     function renderRecentlyRestocked() {
       const labelEl = document.getElementById('recentlyRestockedLabel');
       const bodyEl = document.getElementById('recentlyRestockedBody');
+      const slaBarEl = document.getElementById('recentlyRestockedSlaBar');
       const toggleBtn = document.getElementById('recentlyRestockedToggleBtn');
       const chevEl = document.getElementById('recentlyRestockedChevron');
       const history = Array.isArray(alertsStore.resolvedHistory) ? alertsStore.resolvedHistory : [];
@@ -2974,6 +3707,24 @@
       if (labelEl) labelEl.textContent = `Recently Restocked (${history.length})`;
       if (toggleBtn) toggleBtn.setAttribute('aria-expanded', recentlyRestockedExpanded ? 'true' : 'false');
       if (chevEl) chevEl.textContent = recentlyRestockedExpanded ? '▾' : '▸';
+      if (slaBarEl) {
+        slaBarEl.hidden = !recentlyRestockedExpanded;
+        if (recentlyRestockedExpanded) {
+          const todaySla = alertsStore?.dailySla?.[toLocalDateKey()] || {};
+          const oosCount = Number(todaySla.oosResolvedCount) || 0;
+          const lowCount = Number(todaySla.lowResolvedCount) || 0;
+          const avgResp = oosCount > 0 ? Math.round((Number(todaySla.totalStockoutResponseSec) || 0) / oosCount) : 0;
+          const within5mPct = oosCount > 0 ? Math.round(((Number(todaySla.slaWithin5mCount) || 0) / oosCount) * 100) : 100;
+          const maxResp = Number(todaySla.maxStockoutResponseSec) || 0;
+          slaBarEl.innerHTML = `
+            <span class="sk-badge sk-badge-score">Alerts Today: ${Number(todaySla.alertsCreated) || 0}</span>
+            <span class="sk-badge sk-badge-in">Resolved OOS: ${oosCount} • Low: ${lowCount}</span>
+            <span>Avg OOS SLA: <strong>${avgResp}s</strong></span>
+            <span>≤5m SLA: <strong>${within5mPct}%</strong></span>
+            <span>Max: <strong>${maxResp}s</strong></span>
+          `;
+        }
+      }
       if (!bodyEl) return;
 
       bodyEl.hidden = !recentlyRestockedExpanded;
@@ -3001,6 +3752,9 @@
     function renderRestockQueue() {
       const listEl = document.getElementById('queueListEl');
       const subEl = document.getElementById('queueSubtitle');
+      const pageInfoEl = document.getElementById('queuePageInfo');
+      const prevBtn = document.getElementById('queuePagePrevBtn');
+      const nextBtn = document.getElementById('queuePageNextBtn');
       if (!listEl) return;
 
       const shouldRestoreQueueFocus = document.activeElement === listEl || listEl.contains(document.activeElement);
@@ -3031,23 +3785,34 @@
         return true;
       });
 
+      const todaySkus = getTodaySkusMap();
       const scored = rows.map((item) => ({
         item,
         stock: stockMap.get(item.key) ?? getDefaultStockForMeta(item),
         score: computePriorityScore(item),
-        telemetry: getTodaySkusMap()[item.key] || {},
+        telemetry: todaySkus[item.key] || {},
       }));
 
       scored.sort((a, b) => b.score - a.score || a.stock - b.stock || a.item.name.localeCompare(b.item.name));
 
       const totalMatched = scored.length;
-      const maxRender = queueMode === 'catalog' ? 160 : 300;
-      const visibleRows = scored.slice(0, maxRender);
+      const totalPages = Math.max(1, Math.ceil(totalMatched / QUEUE_PAGE_SIZE));
+      queuePage = Math.max(1, Math.min(totalPages, queuePage));
+      const startIdx = (queuePage - 1) * QUEUE_PAGE_SIZE;
+      const visibleRows = scored.slice(startIdx, startIdx + QUEUE_PAGE_SIZE);
+
+      if (pageInfoEl) {
+        pageInfoEl.textContent = totalMatched === 0
+          ? 'Page 1 of 1 (0 items)'
+          : `Page ${queuePage} of ${totalPages} (${startIdx + 1}–${startIdx + visibleRows.length} of ${totalMatched})`;
+      }
+      if (prevBtn) prevBtn.disabled = queuePage <= 1;
+      if (nextBtn) nextBtn.disabled = queuePage >= totalPages;
 
       if (subEl) {
         subEl.textContent = queueMode === 'alerts'
           ? `${totalMatched} active alert${totalMatched === 1 ? '' : 's'} ranked by Demand & Traffic Score`
-          : `Showing ${visibleRows.length} of ${totalMatched} SKUs (752 total catalog)`;
+          : `Showing ${visibleRows.length} of ${totalMatched} matching SKUs (${catalog.length || 752} total catalog)`;
       }
 
       if (visibleRows.length === 0) {
@@ -3071,8 +3836,9 @@
         const badgeCls = stock === 0 ? 'sk-badge-out' : (stock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
         const badgeText = stock === 0 ? 'Out of Stock' : (stock <= 2 ? `Low (${stock})` : `In Stock (${stock})`);
         const isSelected = item.key === selectedSkuKey;
-        const routed = telemetry.routedCount || 0;
-        const hits = telemetry.stockoutHits || 0;
+        const routed = Number(telemetry.routedCount) || 0;
+        const picked = (Number(telemetry.routedPickedCount) || 0) + (Number(telemetry.directPickedCount) || 0);
+        const hits = Number(telemetry.stockoutHitsDeduped) || 0;
         return `
           <div class="sk-queue-item${isSelected ? ' is-selected' : ''}" data-sku="${escapeHtml(item.key)}">
             <div class="sk-queue-top">
@@ -3085,7 +3851,7 @@
             <div class="sk-queue-meta">
               <span>Floor ${item.floor} • ${escapeHtml(item.rack)} • ${escapeHtml(item.side)} • S${item.shelf} • P${item.slot}</span>
               <span>₹${item.price}</span>
-              ${routed > 0 || hits > 0 ? `<span style="color:#cbd5e1;">Routed:${routed} • Hits:${hits}</span>` : ''}
+              ${routed > 0 || picked > 0 || hits > 0 ? `<span style="color:#cbd5e1;">Routed:${routed} • Picked:${picked} • Hits:${hits}</span>` : ''}
             </div>
             <div class="sk-queue-actions">
               <button class="btn btn-xs btn-teal-soft" type="button" data-q-act="locate" data-sku="${escapeHtml(item.key)}">Locate in 3D</button>
@@ -3105,6 +3871,7 @@
 
     function setQueueMode(mode) {
       queueMode = mode === 'catalog' ? 'catalog' : 'alerts';
+      queuePage = 1;
       document.querySelectorAll('[data-queue-mode]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.queueMode === queueMode);
       });
@@ -3119,7 +3886,7 @@
         const act = actBtn.dataset.qAct;
         const cur = stockMap.get(key) ?? 0;
         if (act === 'locate') {
-          selectProduct(key, { focusTwin: true });
+          selectProduct(key, { focusTwin: true, scrollInspector: false });
         } else if (act === 'add6') {
           selectProduct(key, { focusTwin: false });
           applyStockChange(key, cur + 6, 'add', 6);
@@ -3127,7 +3894,7 @@
           selectProduct(key, { focusTwin: false });
           applyStockChange(key, cur + 10, 'add', 10);
         } else if (act === 'custom') {
-          selectProduct(key, { focusTwin: false });
+          selectProduct(key, { focusTwin: false, expandInspector: true, scrollInspector: true });
           const inp = document.getElementById('inspCustomQtyInput');
           if (inp) {
             inp.focus();
@@ -3139,7 +3906,7 @@
       const row = ev.target.closest('.sk-queue-item[data-sku]');
       if (row) {
         document.getElementById('queueListEl')?.focus({ preventScroll: true });
-        selectProduct(row.dataset.sku, { focusTwin: true });
+        selectProduct(row.dataset.sku, { focusTwin: true, scrollInspector: false });
       }
     });
 
@@ -3163,69 +3930,85 @@
     });
 
     // -------------------------------------------------------------------------
-    // View 2: Drop-Off Tracking
+    // View 2: Drop-Off Tracking (Telemetry v2 + Rolling Windows)
     // -------------------------------------------------------------------------
     function renderDropOffView() {
       const wrap = document.getElementById('dropoffContentWrap');
       const totalRoutedEl = document.getElementById('doTotalRouted');
       const totalPickedEl = document.getElementById('doTotalPicked');
+      const directPickedSubEl = document.getElementById('doDirectPickedSub');
       const totalCoEl = document.getElementById('doTotalCheckedOut');
       const rateEl = document.getElementById('doOverallRate');
       const highSkuEl = document.getElementById('doHighestSku');
       const highSubEl = document.getElementById('doHighestSub');
+      const statusSubEl = document.getElementById('doStatusSub');
 
-      let totalRouted = 0;
-      let totalPicked = 0;
-      let totalCheckedOut = 0;
+      const todayKey = toLocalDateKey();
+      let periodType = 'daily';
+      let weekMode;
+      let monthMode;
+      let dateKeys = [todayKey];
+      if (doWindow === '7d') {
+        periodType = 'weekly';
+        weekMode = 'rolling_7d';
+        dateKeys = getRollingDateKeys(todayKey, 7);
+      } else if (doWindow === '30d') {
+        periodType = 'monthly';
+        monthMode = 'rolling_30d';
+        dateKeys = getRollingDateKeys(todayKey, 30);
+      }
+
+      const report = buildPeriodReport(telemetryStore, catalog, stockMap, {
+        periodType,
+        weekMode,
+        monthMode,
+        dateKeys,
+        dataMode: 'live',
+        miniCartMap: readMiniCartHoldMap(),
+      });
+      const summary = report.executiveSummary;
+
+      if (statusSubEl) {
+        const winLabel = doWindow === '7d' ? 'Last 7 Days' : (doWindow === '30d' ? 'Last 30 Days' : 'Today');
+        statusSubEl.innerHTML = `Live <code>sp_sku_telemetry_v2</code> (${winLabel}) joined with ${catalog.length || 752}-SKU catalog`;
+      }
+
+      const joined = report.rows.filter((r) =>
+        r.routedCount > 0 ||
+        r.routedPickedCount > 0 ||
+        r.directPickedCount > 0 ||
+        r.checkedOutCount > 0 ||
+        r.stockoutHitsDeduped > 0 ||
+        r.cartRemovedCount > 0 ||
+        r.checklistRemovedCount > 0
+      );
+
       let highestEntry = null;
-
-      const joined = [];
-      for (const item of catalog) {
-        const t = getTodaySkusMap()[item.key];
-        if (!t) continue;
-        const routed = Number(t.routedCount) || 0;
-        const picked = Number(t.pickedCount) || 0;
-        const checkedOut = Number(t.checkedOutCount) || 0;
-        const stockoutHits = Number(t.stockoutHits) || 0;
-        if (routed === 0 && picked === 0 && checkedOut === 0 && stockoutHits === 0) continue;
-
-        totalRouted += routed;
-        totalPicked += picked;
-        totalCheckedOut += checkedOut;
-        const dropOffPct = routed > 0 ? Math.max(0, ((routed - picked) / routed) * 100) : 0;
-
-        const rowObj = {
-          item,
-          stock: stockMap.get(item.key) ?? getDefaultStockForMeta(item),
-          routed,
-          picked,
-          checkedOut,
-          stockoutHits,
-          dropOffPct,
-        };
-        joined.push(rowObj);
-
-        if (routed > 0 && dropOffPct > 0) {
-          if (!highestEntry || dropOffPct > highestEntry.dropOffPct || (dropOffPct === highestEntry.dropOffPct && routed > highestEntry.routed)) {
-            highestEntry = rowObj;
+      for (const r of joined) {
+        if (r.routedCount > 0 && r.routedDropOffPct !== null && r.routedDropOffPct > 0) {
+          if (
+            !highestEntry ||
+            r.routedDropOffPct > highestEntry.routedDropOffPct ||
+            (r.routedDropOffPct === highestEntry.routedDropOffPct && r.routedCount > highestEntry.routedCount)
+          ) {
+            highestEntry = r;
           }
         }
       }
 
-      if (totalRoutedEl) totalRoutedEl.textContent = String(totalRouted);
-      if (totalPickedEl) totalPickedEl.textContent = String(totalPicked);
-      if (totalCoEl) totalCoEl.textContent = String(totalCheckedOut);
-      if (rateEl) {
-        const overallPct = totalRouted > 0 ? Math.max(0, ((totalRouted - totalPicked) / totalRouted) * 100) : 0;
-        rateEl.textContent = `${overallPct.toFixed(1)}%`;
-      }
+      if (totalRoutedEl) totalRoutedEl.textContent = String(summary.totalRouted);
+      if (totalPickedEl) totalPickedEl.textContent = String(summary.totalRoutedPicked);
+      if (directPickedSubEl) directPickedSubEl.textContent = `Direct Picked: ${summary.totalDirectPicked}`;
+      if (totalCoEl) totalCoEl.textContent = String(summary.totalCheckedOut);
+      if (rateEl) rateEl.textContent = `${summary.storeRoutedDropOffPct.toFixed(1)}%`;
+
       if (highSkuEl && highSubEl) {
         if (highestEntry) {
-          highSkuEl.textContent = highestEntry.item.name;
-          highSubEl.textContent = `${highestEntry.dropOffPct.toFixed(1)}% drop-off (${highestEntry.routed} routed, ${highestEntry.picked} picked)`;
+          highSkuEl.textContent = highestEntry.name;
+          highSubEl.textContent = `${highestEntry.routedDropOffPct.toFixed(1)}% drop-off (${highestEntry.routedCount} routed, ${highestEntry.routedPickedCount} routed-picked)`;
         } else {
           highSkuEl.textContent = '—';
-          highSubEl.textContent = totalRouted === 0 ? 'No drop-off events yet' : '0% drop-off across routed SKUs';
+          highSubEl.textContent = summary.totalRouted === 0 ? 'No drop-off events yet' : '0% drop-off across routed SKUs';
         }
       }
 
@@ -3252,20 +4035,23 @@
       const sortKey = document.getElementById('dropoffSortSelect')?.value || dropoffSort;
 
       const filtered = joined.filter((r) => {
-        if (fl !== 'all' && String(r.item.floor) !== fl) return false;
+        if (fl !== 'all' && String(r.floor) !== fl) return false;
         if (q) {
-          const hay = `${r.item.name} ${r.item.key} ${r.item.category} ${r.item.rack}`.toLowerCase();
+          const hay = `${r.name} ${r.key} ${r.category} ${r.rack}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       filtered.sort((a, b) => {
-        if (sortKey === 'routed') return b.routed - a.routed || b.dropOffPct - a.dropOffPct;
-        if (sortKey === 'picked') return b.picked - a.picked;
-        if (sortKey === 'checkedOut') return b.checkedOut - a.checkedOut;
-        if (sortKey === 'stockouts') return b.stockoutHits - a.stockoutHits || b.dropOffPct - a.dropOffPct;
-        return b.dropOffPct - a.dropOffPct || b.routed - a.routed;
+        const dpA = a.routedDropOffPct ?? -1;
+        const dpB = b.routedDropOffPct ?? -1;
+        if (sortKey === 'routed') return (b.routedCount - a.routedCount) || (dpB - dpA);
+        if (sortKey === 'picked') return (b.routedPickedCount - a.routedPickedCount) || (dpB - dpA);
+        if (sortKey === 'directPicked') return (b.directPickedCount - a.directPickedCount) || (b.totalPickedCount - a.totalPickedCount);
+        if (sortKey === 'checkedOut') return (b.checkedOutCount - a.checkedOutCount) || (dpB - dpA);
+        if (sortKey === 'stockouts') return (b.stockoutHitsDeduped - a.stockoutHitsDeduped) || (dpB - dpA);
+        return (dpB - dpA) || (b.routedCount - a.routedCount);
       });
 
       wrap.innerHTML = `
@@ -3275,30 +4061,34 @@
               <th>Product &amp; Location</th>
               <th>Stock</th>
               <th>Routed in 3D</th>
-              <th>Picked / Scanned</th>
+              <th>Routed Picked</th>
+              <th>Direct Picked</th>
               <th>Checked Out</th>
-              <th>Drop-Off Rate %</th>
+              <th>Routed Drop-Off %</th>
               <th>Stockout Hits</th>
               <th>Action</th>
             </tr>
           </thead>
           <tbody>
             ${filtered.map((r) => {
-        const badgeCls = r.stock === 0 ? 'sk-badge-out' : (r.stock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
-        const rateColor = r.dropOffPct >= 50 ? '#fca5a5' : (r.dropOffPct >= 25 ? '#fde68a' : '#86efac');
+        const badgeCls = r.currentStock === 0 ? 'sk-badge-out' : (r.currentStock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
+        const dpVal = r.routedDropOffPct;
+        const rateColor = dpVal === null ? '#94a3b8' : (dpVal >= 50 ? '#fca5a5' : (dpVal >= 25 ? '#fde68a' : '#86efac'));
+        const rateText = dpVal !== null ? `${dpVal.toFixed(1)}%` : 'N/A';
         return `
                 <tr>
                   <td>
-                    <div style="font-weight:700;color:#fff;">${escapeHtml(r.item.name)}</div>
-                    <div style="font-size:11px;color:#94a3b8;">F${r.item.floor} • ${escapeHtml(r.item.rack)} • ${escapeHtml(r.item.side)} S${r.item.shelf} P${r.item.slot}</div>
+                    <div style="font-weight:700;color:#fff;">${escapeHtml(r.name)}</div>
+                    <div style="font-size:11px;color:#94a3b8;">F${r.floor} • ${escapeHtml(r.rack)} • ${escapeHtml(r.side)} S${r.shelf} P${r.slot}</div>
                   </td>
-                  <td><span class="sk-badge ${badgeCls}">${r.stock}</span></td>
-                  <td>${r.routed}</td>
-                  <td>${r.picked}</td>
-                  <td>${r.checkedOut}</td>
-                  <td style="font-weight:800;color:${rateColor};">${r.dropOffPct.toFixed(1)}%</td>
-                  <td style="color:${r.stockoutHits > 0 ? '#fca5a5' : '#94a3b8'};font-weight:${r.stockoutHits > 0 ? '700' : '400'};">${r.stockoutHits}</td>
-                  <td><button class="btn btn-xs btn-teal-soft" type="button" data-inspect-sku="${escapeHtml(r.item.key)}">Inspect / Restock</button></td>
+                  <td><span class="sk-badge ${badgeCls}">${r.currentStock}</span></td>
+                  <td>${r.routedCount}</td>
+                  <td>${r.routedPickedCount}</td>
+                  <td>${r.directPickedCount}</td>
+                  <td>${r.checkedOutCount}</td>
+                  <td style="font-weight:800;color:${rateColor};">${rateText}</td>
+                  <td style="color:${r.stockoutHitsDeduped > 0 ? '#fca5a5' : '#94a3b8'};font-weight:${r.stockoutHitsDeduped > 0 ? '700' : '400'};">${r.stockoutHitsDeduped}</td>
+                  <td><button class="btn btn-xs btn-teal-soft" type="button" data-inspect-sku="${escapeHtml(r.key)}">Inspect / Restock</button></td>
                 </tr>
               `;
       }).join('')}
@@ -3312,7 +4102,7 @@
       if (!btn) return;
       const key = btn.dataset.inspectSku;
       switchTab('restock');
-      selectProduct(key, { focusTwin: true });
+      selectProduct(key, { focusTwin: true, scrollInspector: true });
     });
 
     // -------------------------------------------------------------------------
@@ -3358,13 +4148,39 @@
       '2': generateSimulatedPeakGrid(2),
     };
 
+    function getHistoricalDateKeysForHeatmapMode(mode) {
+      const todayKey = toLocalDateKey();
+      if (mode === 'today') return [todayKey];
+      if (mode === '7d') return getRollingDateKeys(todayKey, 7);
+      if (mode === '30d') return getRollingDateKeys(todayKey, 30);
+      return [todayKey];
+    }
+
     function getActiveHeatmapGrid(floor) {
       const fKey = floor === 2 ? '2' : '1';
-      if (hmSourceMode === 'sim') {
+      if (hmWindowMode === 'sim') {
         return SIM_HEATMAP_GRIDS[fKey];
+      }
+      if (hmWindowMode === 'today' || hmWindowMode === '7d' || hmWindowMode === '30d') {
+        const hist = lastHistoricalHeatmapCache || queryHistoricalHeatmapGrid(localStorage, getHistoricalDateKeysForHeatmapMode(hmWindowMode));
+        return sanitizeHeatmapArray(hist?.floors?.[fKey]);
       }
       const bucket = hmLiveLayer === 'instantFloors' ? heatmapStore.instantFloors : heatmapStore.floors;
       return sanitizeHeatmapArray(bucket?.[fKey]);
+    }
+
+    function syncHeatmapModeControls() {
+      const winSel = document.getElementById('hmWindowSelect');
+      if (winSel && winSel.value !== hmWindowMode) {
+        winSel.value = hmWindowMode;
+      }
+      hmSourceMode = hmWindowMode === 'sim' ? 'sim' : 'live';
+      const liveBtn = document.getElementById('hmModeLiveBtn');
+      const simBtn = document.getElementById('hmModeSimBtn');
+      if (liveBtn) liveBtn.classList.toggle('active', hmWindowMode === 'live');
+      if (simBtn) simBtn.classList.toggle('active', hmWindowMode === 'sim');
+      const subWrap = document.getElementById('hmSubModeWrap');
+      if (subWrap) subWrap.style.display = hmWindowMode === 'live' ? 'flex' : 'none';
     }
 
     function heatColorRgba(t) {
@@ -3572,7 +4388,16 @@
       }
 
       if (metaEl) {
-        metaEl.textContent = `Peak: ${peak.toFixed(2)} • ${hmSourceMode === 'sim' ? 'Simulated Peak' : (hmLiveLayer === 'instantFloors' ? 'Live Instant' : 'Live Cumulative')}`;
+        const modeLabel = hmWindowMode === 'sim'
+          ? 'Simulated Peak'
+          : (hmWindowMode === 'today'
+            ? 'Today Rollup'
+            : (hmWindowMode === '7d'
+              ? '7-Day Mean'
+              : (hmWindowMode === '30d'
+                ? '30-Day Zone Summary'
+                : (hmLiveLayer === 'instantFloors' ? 'Live Instant' : 'Live Cumulative'))));
+        metaEl.textContent = `Peak: ${peak.toFixed(2)} • ${modeLabel}`;
       }
     }
 
@@ -3581,18 +4406,51 @@
     }
 
     function renderHeatmaps() {
-      const g1 = getActiveHeatmapGrid(1);
-      const g2 = getActiveHeatmapGrid(2);
+      syncHeatmapModeControls();
+      const isHistorical = hmWindowMode === 'today' || hmWindowMode === '7d' || hmWindowMode === '30d';
+      const hist = isHistorical
+        ? queryHistoricalHeatmapGrid(localStorage, getHistoricalDateKeysForHeatmapMode(hmWindowMode))
+        : null;
+      lastHistoricalHeatmapCache = hist;
+
+      const g1 = isHistorical ? sanitizeHeatmapArray(hist?.floors?.['1']) : getActiveHeatmapGrid(1);
+      const g2 = isHistorical ? sanitizeHeatmapArray(hist?.floors?.['2']) : getActiveHeatmapGrid(2);
 
       const subEl = document.getElementById('hmStatusSub');
       if (subEl) {
-        const liveNotice = hmSourceMode === 'live' && heatmapStore.sampleCount === 0
-          ? ' • Waiting for live samples from index.html (switch to Simulated Peak to preview)'
-          : ` • Samples: ${heatmapStore.sampleCount || 0} • Active Shoppers: ${heatmapStore.activeShopperCount ?? heatmapStore.npcCount ?? 0}`;
-        subEl.textContent = `Grid 39×31 • World [-3.95, 3.70] × [-3.35, 2.75]${hmSourceMode === 'live' ? liveNotice : ' • Simulated Peak Scenario'}`;
+        if (hmWindowMode === 'sim') {
+          subEl.textContent = 'Grid 39×31 • World [-3.95, 3.70] × [-3.35, 2.75] • Simulated Peak Scenario';
+        } else if (isHistorical) {
+          const histLabel = hmWindowMode === 'today' ? 'Today Rollup' : (hmWindowMode === '7d' ? 'Last 7 Days Mean' : 'Last 30 Days Zone Summary');
+          subEl.textContent = `Grid 39×31 • ${histLabel} • Matched Days: ${hist?.matchedDays || 0} • Observed: ${Math.round((hist?.observedActiveSec || 0) / 60)}m`;
+        } else {
+          const liveNotice = heatmapStore.sampleCount === 0
+            ? ' • Waiting for live samples from index.html (switch to Simulated Peak to preview)'
+            : ` • Samples: ${heatmapStore.sampleCount || 0} • Active Shoppers: ${heatmapStore.activeShopperCount ?? heatmapStore.npcCount ?? 0}`;
+          subEl.textContent = `Grid 39×31 • World [-3.95, 3.70] × [-3.35, 2.75]${liveNotice}`;
+        }
       }
 
-      const zones = [...computeZoneStats(1, g1), ...computeZoneStats(2, g2)].sort((a, b) => b.peak - a.peak || b.mean - a.mean);
+      const mergeHistoricalZoneStats = (floorStats) => {
+        if (!isHistorical || !hist) return floorStats;
+        return floorStats.map((z) => {
+          const hs = hist.zoneSummaries?.[z.id];
+          if (hs && (!hist.hasSparseData || hs.peak > 0 || hs.mean > 0)) {
+            return {
+              ...z,
+              mean: hs.mean,
+              peak: hs.peak,
+              status: getZoneStatusLabel(hs.peak),
+            };
+          }
+          return z;
+        });
+      };
+
+      const zones = [
+        ...mergeHistoricalZoneStats(computeZoneStats(1, g1)),
+        ...mergeHistoricalZoneStats(computeZoneStats(2, g2)),
+      ].sort((a, b) => b.peak - a.peak || b.mean - a.mean);
       if (selectedHeatmapZone) {
         const matched = zones.find((z) => z.id === selectedHeatmapZone.id && z.floor === selectedHeatmapZone.floor);
         if (matched) {
@@ -3713,6 +4571,10 @@
 
       if (selectedHeatmapZone && selectedHeatmapZone.id === zoneId && selectedHeatmapZone.floor === floor) {
         selectedHeatmapZone = null;
+        const tip1 = document.getElementById('hmTooltip1');
+        const tip2 = document.getElementById('hmTooltip2');
+        if (tip1) tip1.style.display = 'none';
+        if (tip2) tip2.style.display = 'none';
       } else {
         selectedHeatmapZone = { id: zoneId, floor, minX, maxX, minZ, maxZ, label, status };
         const targetCard = document.getElementById(floor === 2 ? 'hmF2Box' : 'hmF1Box')?.closest('.sk-card');
@@ -3737,207 +4599,446 @@
       });
     });
 
-    function resolveZoneLabelAt(floor, wx, wz) {
-      const defs = getFloorZoneDefs(floor);
-      let best = null;
-      let bestDist = Infinity;
-      for (const z of defs) {
-        if (wx >= z.minX && wx <= z.maxX && wz >= z.minZ && wz <= z.maxZ) {
-          const cx = (z.minX + z.maxX) * 0.5;
-          const cz = (z.minZ + z.maxZ) * 0.5;
-          const d = Math.hypot(wx - cx, wz - cz);
+    function resolveZoneForHeatmapPoint(floor, wx, wz) {
+      let zone = resolveZoneForCell(floor, wx, wz);
+      if (!zone) {
+        const defs = getFloorZoneDefs(floor);
+        let bestDist = Infinity;
+        for (const z of defs) {
+          const dx = Math.max(0, z.minX - wx, wx - z.maxX);
+          const dz = Math.max(0, z.minZ - wz, wz - z.maxZ);
+          const d = Math.hypot(dx, dz);
           if (d < bestDist) {
             bestDist = d;
-            best = z;
+            zone = z;
           }
         }
       }
-      return best ? best.name : `Floor ${floor} • Open Aisle / Entrance`;
+      return zone;
+    }
+
+    function computeHeatmapCellHit(canvasEl, floor, clientX, clientY) {
+      const rect = canvasEl.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const pad = 16;
+      const drawW = rect.width - pad * 2;
+      const drawH = rect.height - pad * 2;
+      if (drawW <= 0 || drawH <= 0) return null;
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      const nx = (mx - pad) / drawW;
+      const nz = (my - pad) / drawH;
+      if (nx < 0 || nx > 1 || nz < 0 || nz > 1) return null;
+
+      const c = Math.max(0, Math.min(NAV_COLS - 1, Math.floor(nx * NAV_COLS)));
+      const r = Math.max(0, Math.min(NAV_ROWS - 1, Math.floor(nz * NAV_ROWS)));
+      const wx = NAV_MIN_X + c * NAV_GRID_RES;
+      const wz = NAV_MIN_Z + r * NAV_GRID_RES;
+      const grid = getActiveHeatmapGrid(floor);
+      let peak = 0;
+      for (let i = 0; i < grid.length; i++) {
+        if (grid[i] > peak) peak = grid[i];
+      }
+      const normDiv = Math.max(peak, hmWindowMode === 'sim' ? 4.5 : 2.0);
+      const val = grid[r * NAV_COLS + c] || 0;
+      const congestionPct = Math.min(100, Math.round((val / normDiv) * 100));
+      const zone = resolveZoneForHeatmapPoint(floor, wx, wz);
+
+      let status = getZoneStatusLabel(val);
+      if (zone) {
+        const stats = computeZoneStats(floor, grid);
+        const match = stats.find((s) => s.id === zone.id);
+        let zPeak = match ? match.peak : val;
+        if ((hmWindowMode === 'today' || hmWindowMode === '7d' || hmWindowMode === '30d') && lastHistoricalHeatmapCache) {
+          const hs = lastHistoricalHeatmapCache.zoneSummaries?.[zone.id];
+          if (hs && (!lastHistoricalHeatmapCache.hasSparseData || hs.peak > 0 || hs.mean > 0)) {
+            zPeak = hs.peak;
+          }
+        }
+        status = getZoneStatusLabel(zPeak);
+      }
+      return { mx, my, rect, c, r, wx, wz, val, congestionPct, zone, status };
+    }
+
+    function showClampedHeatmapTooltip(tooltipEl, rect, mx, my, text) {
+      if (!tooltipEl || !rect) return;
+      tooltipEl.textContent = text;
+      tooltipEl.style.display = 'block';
+      const tipW = tooltipEl.offsetWidth || 220;
+      const tipH = tooltipEl.offsetHeight || 24;
+      const maxLeft = Math.max(8, rect.width - tipW - 8);
+      const maxTop = Math.max(8, rect.height - tipH - 8);
+      tooltipEl.style.left = `${Math.max(8, Math.min(maxLeft, mx + 12))}px`;
+      tooltipEl.style.top = `${Math.max(8, Math.min(maxTop, my - tipH - 6))}px`;
     }
 
     function attachHeatmapHover(canvasEl, tooltipEl, floor) {
       if (!canvasEl || !tooltipEl) return;
+      const activePointers = new Set();
+      let downPos = null;
+      let pinchSuppress = false;
+      let lastPointerTapTs = 0;
+
+      function handleTapAt(clientX, clientY) {
+        const hit = computeHeatmapCellHit(canvasEl, floor, clientX, clientY);
+        if (!hit || !hit.zone) return;
+        const z = hit.zone;
+        const alreadySelected = Boolean(
+          selectedHeatmapZone &&
+          selectedHeatmapZone.id === z.id &&
+          selectedHeatmapZone.floor === floor
+        );
+        if (alreadySelected) {
+          selectedHeatmapZone = null;
+          tooltipEl.style.display = 'none';
+          renderHeatmaps();
+          return;
+        }
+        selectedHeatmapZone = {
+          id: z.id,
+          floor,
+          minX: z.minX,
+          maxX: z.maxX,
+          minZ: z.minZ,
+          maxZ: z.maxZ,
+          label: z.name,
+          status: hit.status,
+        };
+        renderHeatmaps();
+        const otherTip = document.getElementById(floor === 1 ? 'hmTooltip2' : 'hmTooltip1');
+        if (otherTip) otherTip.style.display = 'none';
+        showClampedHeatmapTooltip(
+          tooltipEl,
+          hit.rect,
+          hit.mx,
+          hit.my,
+          `${z.name} • ${hit.congestionPct}% congestion (${hit.val.toFixed(2)})`
+        );
+      }
+
       canvasEl.addEventListener('mousemove', (ev) => {
-        const rect = canvasEl.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
-        const pad = 16;
-        const drawW = rect.width - pad * 2;
-        const drawH = rect.height - pad * 2;
-        const mx = ev.clientX - rect.left;
-        const my = ev.clientY - rect.top;
-        const nx = (mx - pad) / drawW;
-        const nz = (my - pad) / drawH;
-        if (nx < 0 || nx > 1 || nz < 0 || nz > 1) {
+        if (ev.pointerType === 'touch') return;
+        const hit = computeHeatmapCellHit(canvasEl, floor, ev.clientX, ev.clientY);
+        if (!hit) {
           tooltipEl.style.display = 'none';
           return;
         }
-        const c = Math.max(0, Math.min(NAV_COLS - 1, Math.floor(nx * NAV_COLS)));
-        const r = Math.max(0, Math.min(NAV_ROWS - 1, Math.floor(nz * NAV_ROWS)));
-        const wx = NAV_MIN_X + c * NAV_GRID_RES;
-        const wz = NAV_MIN_Z + r * NAV_GRID_RES;
-        const grid = getActiveHeatmapGrid(floor);
-        let peak = 0;
-        for (let i = 0; i < grid.length; i++) {
-          if (grid[i] > peak) peak = grid[i];
-        }
-        const normDiv = Math.max(peak, hmSourceMode === 'sim' ? 4.5 : 2.0);
-        const val = grid[r * NAV_COLS + c] || 0;
-        const congestionPct = Math.min(100, Math.round((val / normDiv) * 100));
-        const zoneLabel = resolveZoneLabelAt(floor, wx, wz);
-
-        tooltipEl.textContent = `${zoneLabel} • ${congestionPct}% congestion (${val.toFixed(2)})`;
-        tooltipEl.style.display = 'block';
-        const tipW = tooltipEl.offsetWidth || 220;
-        const tipH = tooltipEl.offsetHeight || 24;
-        tooltipEl.style.left = `${Math.max(8, Math.min(rect.width - tipW - 8, mx + 12))}px`;
-        tooltipEl.style.top = `${Math.max(8, Math.min(rect.height - tipH - 8, my - tipH - 6))}px`;
+        const label = hit.zone ? hit.zone.name : `Floor ${floor} • Open Aisle / Entrance`;
+        showClampedHeatmapTooltip(
+          tooltipEl,
+          hit.rect,
+          hit.mx,
+          hit.my,
+          `${label} • ${hit.congestionPct}% congestion (${hit.val.toFixed(2)})`
+        );
       });
+
       canvasEl.addEventListener('mouseleave', () => {
-        tooltipEl.style.display = 'none';
-      });
-    }
-
-    attachHeatmapHover(document.getElementById('hmCanvas1'), document.getElementById('hmTooltip1'), 1);
-    attachHeatmapHover(document.getElementById('hmCanvas2'), document.getElementById('hmTooltip2'), 2);
-
-    // -------------------------------------------------------------------------
-    // View 4: Deterministic Daily & Monthly Reports + RFC-4180 CSV Export
-    // -------------------------------------------------------------------------
-    function fnv1a32(str) {
-      let h = 0x811c9dc5;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 0x01000193) >>> 0;
-      }
-      return h >>> 0;
-    }
-
-    function deriveUnitSeeds(key) {
-      const h1 = fnv1a32(key);
-      const h2 = fnv1a32(`${key}_2`);
-      const h3 = fnv1a32(`${key}_3`);
-      const h4 = fnv1a32(`${key}_4`);
-      return {
-        u1: (h1 % 10000) / 10000,
-        u2: (h2 % 10000) / 10000,
-        u3: (h3 % 10000) / 10000,
-        u4: (h4 % 10000) / 10000,
-      };
-    }
-
-    function buildReportRows(period) {
-      const lowSaleCutoff = period === 'daily' ? 3 : 75;
-      const highDemandCutoff = period === 'daily' ? 10 : 240;
-
-      const rows = catalog.map((item) => {
-        const { u1, u2, u3, u4 } = deriveUnitSeeds(item.key);
-        const floorFactor = item.floor === 1 ? 1.2 : 0.85;
-
-        const baseDailyRouted = Math.round((2 + u1 * 14) * floorFactor);
-        const baseDailyPicked = Math.min(baseDailyRouted, Math.max(0, Math.round(baseDailyRouted * (0.45 + u2 * 0.48))));
-        const baseDailyCheckedOut = Math.min(baseDailyPicked, Math.max(0, Math.round(baseDailyPicked * (0.72 + u3 * 0.25))));
-        const baseDailyStockouts = u4 > 0.86 ? Math.round(1 + u1 * 4) : 0;
-
-        let baseRouted = baseDailyRouted;
-        let basePicked = baseDailyPicked;
-        let baseCheckedOut = baseDailyCheckedOut;
-        let baseStockouts = baseDailyStockouts;
-
-        if (period === 'monthly') {
-          const monthMult = 26 + Math.round(u4 * 8);
-          baseRouted = baseDailyRouted * monthMult;
-          basePicked = baseDailyPicked * monthMult;
-          baseCheckedOut = baseDailyCheckedOut * monthMult;
-          baseStockouts = baseDailyStockouts * Math.max(4, Math.round(monthMult * 0.35));
+        if (!selectedHeatmapZone || selectedHeatmapZone.floor !== floor) {
+          tooltipEl.style.display = 'none';
         }
-
-        const live = getTodaySkusMap()[item.key] || {};
-        const liveRouted = Number(live.routedCount) || 0;
-        const livePicked = Number(live.pickedCount) || 0;
-        const liveCheckedOut = Number(live.checkedOutCount) || 0;
-        const liveStockouts = Number(live.stockoutHits) || 0;
-
-        let checkedOut = baseCheckedOut + liveCheckedOut;
-        let picked = Math.max(checkedOut, basePicked + livePicked);
-        let routed = Math.max(picked, baseRouted + liveRouted);
-        // Clamp baseline invariance if no live anomaly
-        picked = Math.min(routed, picked);
-        checkedOut = Math.min(picked, checkedOut);
-
-        const stockoutHits = baseStockouts + liveStockouts;
-        const currentStock = stockMap.get(item.key) ?? getDefaultStockForMeta(item);
-        const dropOffPct = routed > 0 ? ((routed - picked) / routed) * 100 : 0;
-        const checkoutConvPct = routed > 0 ? (checkedOut / routed) * 100 : 0;
-        const revenue = checkedOut * item.price;
-        const estLostRevenue = stockoutHits * item.price;
-
-        const isStarved = (currentStock === 0 && (stockoutHits > 0 || routed >= highDemandCutoff)) ||
-          stockoutHits >= (period === 'daily' ? 3 : 20);
-        const isSlow = !isStarved && currentStock >= 3 && checkedOut <= lowSaleCutoff;
-
-        return {
-          period,
-          item,
-          currentStock,
-          routed,
-          picked,
-          checkedOut,
-          dropOffPct,
-          checkoutConvPct,
-          stockoutHits,
-          revenue,
-          estLostRevenue,
-          classification: isStarved ? 'stockout_starved' : (isSlow ? 'slow_moving' : 'steady'),
-        };
       });
 
-      // Mark top 25 best_selling SKUs (checkedOut > lowSaleCutoff and not stockout_starved)
-      const bestCandidates = rows
-        .filter((r) => r.classification !== 'stockout_starved' && r.checkedOut > lowSaleCutoff)
-        .sort((a, b) => b.checkedOut - a.checkedOut || b.revenue - a.revenue);
-      for (let i = 0; i < Math.min(25, bestCandidates.length); i++) {
-        bestCandidates[i].classification = 'best_selling';
+      canvasEl.addEventListener('pointerdown', (ev) => {
+        if (ev.pointerType === 'mouse' && ev.button !== 0) {
+          downPos = null;
+          return;
+        }
+        activePointers.add(ev.pointerId);
+        if (activePointers.size > 1) {
+          downPos = null;
+          pinchSuppress = true;
+          return;
+        }
+        downPos = { x: ev.clientX, y: ev.clientY, pointerId: ev.pointerId };
+      });
+
+      function onPointerEnd(ev) {
+        activePointers.delete(ev.pointerId);
+        if (
+          ev.type === 'pointercancel' ||
+          pinchSuppress ||
+          activePointers.size > 0 ||
+          !downPos ||
+          (ev.pointerType === 'mouse' && ev.button !== 0) ||
+          (downPos.pointerId !== undefined && downPos.pointerId !== ev.pointerId)
+        ) {
+          downPos = null;
+          if (activePointers.size === 0) pinchSuppress = false;
+          return;
+        }
+        const dist = Math.hypot(ev.clientX - downPos.x, ev.clientY - downPos.y);
+        downPos = null;
+        if (dist >= 12) return;
+        lastPointerTapTs = performance.now();
+        handleTapAt(ev.clientX, ev.clientY);
       }
 
-      return rows;
+      canvasEl.addEventListener('pointerup', onPointerEnd);
+      canvasEl.addEventListener('pointercancel', onPointerEnd);
+      canvasEl.addEventListener('lostpointercapture', () => {
+        activePointers.clear();
+        downPos = null;
+        pinchSuppress = false;
+      });
+      canvasEl.addEventListener('click', (ev) => {
+        if (performance.now() - lastPointerTapTs < 350) return;
+        handleTapAt(ev.clientX, ev.clientY);
+      });
     }
 
+    const attachHeatmapInteractions = attachHeatmapHover;
+    attachHeatmapInteractions(document.getElementById('hmCanvas1'), document.getElementById('hmTooltip1'), 1);
+    attachHeatmapInteractions(document.getElementById('hmCanvas2'), document.getElementById('hmTooltip2'), 2);
+
+    // -------------------------------------------------------------------------
+    // View 4: Daily, Weekly & Monthly Reports (telemetry-store.js parity)
+    // -------------------------------------------------------------------------
     function classificationBadgeHtml(cls) {
       if (cls === 'best_selling') return '<span class="sk-badge sk-badge-in">Best-Selling</span>';
       if (cls === 'stockout_starved') return '<span class="sk-badge sk-badge-out">Stockout-Starved</span>';
+      if (cls === 'findability_friction') return '<span class="sk-badge sk-badge-low">Findability Friction</span>';
+      if (cls === 'cart_abandoned') return '<span class="sk-badge sk-badge-low">Cart-Abandoned</span>';
       if (cls === 'slow_moving') return '<span class="sk-badge sk-badge-low">Slow-Moving</span>';
+      if (cls === 'inactive') return '<span class="sk-badge sk-badge-inactive">Inactive</span>';
       return '<span class="sk-badge sk-badge-score">Steady</span>';
     }
 
-    function renderReportsView() {
-      const rows = buildReportRows(reportPeriod);
-      const totalRev = rows.reduce((s, r) => s + r.revenue, 0);
-      const totalLost = rows.reduce((s, r) => s + r.estLostRevenue, 0);
-      const bestRows = rows.filter((r) => r.classification === 'best_selling').sort((a, b) => b.checkedOut - a.checkedOut || b.revenue - a.revenue);
-      const starvedRows = rows.filter((r) => r.classification === 'stockout_starved').sort((a, b) => b.estLostRevenue - a.estLostRevenue || b.stockoutHits - a.stockoutHits);
-      const slowRows = rows.filter((r) => r.classification === 'slow_moving').sort((a, b) => a.checkedOut - b.checkedOut || b.currentStock - a.currentStock);
+    function formatDeltaBadgeText(val, suffix = '%') {
+      if (val === 'New') return 'New';
+      const n = Number(val);
+      if (!Number.isFinite(n)) return `0${suffix}`;
+      const sign = n > 0 ? '+' : '';
+      return `${sign}${n.toFixed(1)}${suffix}`;
+    }
 
-      document.getElementById('repRevenue').textContent = `₹${totalRev.toLocaleString('en-IN')}`;
-      document.getElementById('repLostRevenue').textContent = `₹${totalLost.toLocaleString('en-IN')}`;
-      document.getElementById('repPeriodLabel').textContent = reportPeriod === 'daily' ? 'Daily window (today + baseline)' : 'Monthly window (30-day baseline + live)';
-      document.getElementById('repBestCount').textContent = String(bestRows.length);
-      document.getElementById('repStarvedCount').textContent = String(starvedRows.length);
-      document.getElementById('repSlowCount').textContent = String(slowRows.length);
+    function renderReportsView() {
+      const demoBadgeEl = document.getElementById('repDemoBadge');
+      const dateInputEl = document.getElementById('repDateInput');
+      const weekCtrlEl = document.getElementById('repWeekControls');
+      const weekInputEl = document.getElementById('repWeekInput');
+      const monthCtrlEl = document.getElementById('repMonthControls');
+      const monthInputEl = document.getElementById('repMonthInput');
+      const weeklyPanelsEl = document.getElementById('repWeeklyPanels');
+      const monthlyPanelsEl = document.getElementById('repMonthlyPanels');
+
+      if (demoBadgeEl) demoBadgeEl.hidden = reportDataMode !== 'demo';
+      if (dateInputEl) dateInputEl.style.display = reportPeriod === 'daily' ? '' : 'none';
+      if (weekCtrlEl) weekCtrlEl.style.display = reportPeriod === 'weekly' ? 'flex' : 'none';
+      if (weekInputEl) weekInputEl.style.display = reportPeriod === 'weekly' && reportWeekMode === 'iso_week' ? '' : 'none';
+      if (monthCtrlEl) monthCtrlEl.style.display = reportPeriod === 'monthly' ? 'flex' : 'none';
+      if (monthInputEl) monthInputEl.style.display = reportPeriod === 'monthly' && reportMonthMode === 'calendar_month' ? '' : 'none';
+      if (weeklyPanelsEl) weeklyPanelsEl.style.display = reportPeriod === 'weekly' ? 'flex' : 'none';
+      if (monthlyPanelsEl) monthlyPanelsEl.style.display = reportPeriod === 'monthly' ? 'flex' : 'none';
+
+      const report = buildPeriodReport(telemetryStore, catalog, stockMap, {
+        periodType: reportPeriod,
+        dataMode: reportDataMode,
+        dateKey: reportDateKey,
+        weekMode: reportWeekMode,
+        weekKey: reportWeekMode === 'iso_week' ? reportWeekKey : undefined,
+        monthMode: reportMonthMode,
+        monthKey: reportMonthMode === 'calendar_month' ? reportMonthKey : undefined,
+        miniCartMap: readMiniCartHoldMap(),
+      });
+      currentReportCache = report;
+
+      const summary = report.executiveSummary;
+      const rows = report.rows;
+
+      const bestRows = rows
+        .filter((r) => r.classification === 'best_selling')
+        .sort((a, b) => b.checkedOutCount - a.checkedOutCount || b.revenue - a.revenue);
+      const starvedRows = rows
+        .filter((r) => r.classification === 'stockout_starved')
+        .sort((a, b) => b.netLostRevenue - a.netLostRevenue || b.stockoutHitsDeduped - a.stockoutHitsDeduped);
+      const slowRows = rows
+        .filter((r) => r.classification === 'slow_moving')
+        .sort((a, b) => a.checkedOutCount - b.checkedOutCount || b.currentStock - a.currentStock);
+
+      document.getElementById('repRevenue').textContent = `₹${summary.totalRevenue.toLocaleString('en-IN')}`;
+      document.getElementById('repLostRevenue').textContent = `₹${summary.totalNetLostRevenue.toLocaleString('en-IN')}`;
+      const lostSubEl = document.getElementById('repLostRevenueSub');
+      if (lostSubEl) {
+        lostSubEl.textContent = `Gross Est: ₹${summary.totalEstLostRevenue.toLocaleString('en-IN')} • Conversion-adjusted`;
+      }
+      const periodTitle = reportPeriod === 'daily'
+        ? `Daily (${report.periodKey})`
+        : (reportPeriod === 'weekly' ? `Weekly (${report.periodKey})` : `Monthly (${report.periodKey})`);
+      document.getElementById('repPeriodLabel').textContent = `${periodTitle} • ${reportDataMode === 'demo' ? 'Live + Demo' : 'Live Only'}`;
+      document.getElementById('repBestCount').textContent = String(summary.classCounts.best_selling ?? bestRows.length);
+      document.getElementById('repStarvedCount').textContent = String(summary.classCounts.stockout_starved ?? starvedRows.length);
+      document.getElementById('repSlowCount').textContent = String(summary.classCounts.slow_moving ?? slowRows.length);
+
+      if (reportPeriod === 'weekly') {
+        const wowRowEl = document.getElementById('repWowSummaryRow');
+        if (wowRowEl) {
+          wowRowEl.innerHTML = `
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">WoW Revenue Delta</div>
+              <div class="sk-stat-value" style="color:#86efac;">${escapeHtml(formatDeltaBadgeText(summary.wowRevenuePct, '%'))}</div>
+              <div class="sk-stat-sub">vs prior 7-day window</div>
+            </div>
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">WoW Units Sold Delta</div>
+              <div class="sk-stat-value" style="color:#5eead4;">${escapeHtml(formatDeltaBadgeText(summary.wowCheckedOutPct, '%'))}</div>
+              <div class="sk-stat-sub">${summary.totalCheckedOut} checked out</div>
+            </div>
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">WoW Drop-Off Delta</div>
+              <div class="sk-stat-value" style="color:#fde68a;">${escapeHtml(formatDeltaBadgeText(summary.wowDropOffDeltaPp, ' pp'))}</div>
+              <div class="sk-stat-sub">Current: ${summary.storeRoutedDropOffPct.toFixed(1)}%</div>
+            </div>
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">WoW Stockouts Delta</div>
+              <div class="sk-stat-value" style="color:#fca5a5;">${escapeHtml(formatDeltaBadgeText(summary.wowStockoutPct, '%'))}</div>
+              <div class="sk-stat-sub">${summary.totalStockoutHitsDeduped} deduped hits</div>
+            </div>
+          `;
+        }
+
+        const wkndEl = document.getElementById('repWeekendSplitBody');
+        if (wkndEl) {
+          wkndEl.innerHTML = `
+            <div class="sk-mini-row"><span>Weekday Checked Out</span><strong style="color:#f8fafc;">${summary.weekdayCheckedOut}</strong></div>
+            <div class="sk-mini-row"><span>Weekend Checked Out</span><strong style="color:#5eead4;">${summary.weekendCheckedOut}</strong></div>
+            <div class="sk-mini-row"><span>Weekend Revenue Share</span><strong style="color:#fde68a;">${summary.weekendRevenueSharePct.toFixed(1)}%</strong></div>
+            <div class="sk-mini-row"><span>Weekend Lift Multiplier</span><strong style="color:#86efac;">${summary.weekendLift !== null ? `${summary.weekendLift.toFixed(2)}×` : 'N/A'}</strong></div>
+          `;
+        }
+
+        const posEl = document.getElementById('repPositionBiasBody');
+        if (posEl) {
+          const f1Sold = report.floorRackBreakdown.filter((fr) => fr.floor === 1).reduce((s, fr) => s + fr.checkedOutCount, 0);
+          const f2Sold = report.floorRackBreakdown.filter((fr) => fr.floor === 2).reduce((s, fr) => s + fr.checkedOutCount, 0);
+          const shelfHtml = (report.shelfTierBreakdown || []).map((st) => `
+            <div class="sk-mini-row">
+              <span>Shelf S${st.shelf} (${st.skuCount} SKUs)</span>
+              <span>${st.checkedOutCount} sold • Index: <strong>${st.shelfTierIndex !== null ? `${st.shelfTierIndex.toFixed(2)}×` : 'N/A'}</strong></span>
+            </div>
+          `).join('');
+          posEl.innerHTML = `
+            <div class="sk-mini-row"><span>Floor 1 vs Floor 2 Sold</span><strong>F1: ${f1Sold} • F2: ${f2Sold}</strong></div>
+            ${shelfHtml}
+          `;
+        }
+
+        const fricEl = document.getElementById('repFrictionMatrixBody');
+        if (fricEl) {
+          const frictionRows = rows
+            .filter((r) => r.classification === 'findability_friction')
+            .sort((a, b) => (b.routedDropOffPct ?? 0) - (a.routedDropOffPct ?? 0));
+          const cartRows = rows.filter((r) => r.classification === 'cart_abandoned');
+          fricEl.innerHTML = `
+            <div class="sk-mini-row"><span>Findability Friction SKUs</span><span class="sk-badge sk-badge-low">${frictionRows.length}</span></div>
+            <div class="sk-mini-row"><span>Cart-Abandoned SKUs</span><span class="sk-badge sk-badge-low">${cartRows.length}</span></div>
+            <div class="sk-mini-row"><span>Slow-Moving SKUs</span><span class="sk-badge sk-badge-score">${slowRows.length}</span></div>
+            ${frictionRows.slice(0, 4).map((r) => `
+              <div class="sk-mini-row">
+                <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.name)}</span>
+                <strong style="color:#fde68a;flex-shrink:0;">${r.routedDropOffPct !== null ? `${r.routedDropOffPct.toFixed(0)}% drop` : 'N/A'}</strong>
+              </div>
+            `).join('')}
+          `;
+        }
+      }
+
+      if (reportPeriod === 'monthly') {
+        const momRowEl = document.getElementById('repMomSummaryRow');
+        if (momRowEl) {
+          momRowEl.innerHTML = `
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">MoM Revenue Delta</div>
+              <div class="sk-stat-value" style="color:#86efac;">${escapeHtml(formatDeltaBadgeText(summary.momRevenuePct, '%'))}</div>
+              <div class="sk-stat-sub">vs prior month window</div>
+            </div>
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">Recovery Opportunity</div>
+              <div class="sk-stat-value" style="color:#fde68a;">₹${summary.totalRecoveryOpportunity.toLocaleString('en-IN')}</div>
+              <div class="sk-stat-sub">Duration-adjusted upside</div>
+            </div>
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">Observed Active Window</div>
+              <div class="sk-stat-value" style="color:#5eead4;">${report.observedDays}d</div>
+              <div class="sk-stat-sub">${report.observedHours.toFixed(1)}h total (${report.avgHoursPerDay.toFixed(1)}h/d)</div>
+            </div>
+            <div class="sk-stat-card">
+              <div class="sk-stat-label">Dead-Stock Candidates</div>
+              <div class="sk-stat-value" style="color:#fca5a5;">${report.deadStockCandidates.length}</div>
+              <div class="sk-stat-sub">In-stock ≥20d • ≤2 sold</div>
+            </div>
+          `;
+        }
+
+        const catProdEl = document.getElementById('repCategoryProductivityBody');
+        if (catProdEl) {
+          catProdEl.innerHTML = (report.floorRackBreakdown || []).map((fr) => `
+            <div class="sk-mini-row">
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">F${fr.floor} ${escapeHtml(fr.rack)} • ${escapeHtml(fr.category)}</div>
+                <div style="font-size:10.5px;color:#94a3b8;">${fr.skuCount} SKUs • ${fr.checkedOutCount} sold</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-weight:700;color:#86efac;">₹${fr.revenue.toLocaleString('en-IN')}</div>
+                <div style="font-size:10.5px;color:#fca5a5;">Lost: ₹${fr.netLostRevenue.toLocaleString('en-IN')}</div>
+              </div>
+            </div>
+          `).join('') || '<div style="font-size:12px;color:#94a3b8;padding:8px;">No rack productivity data.</div>';
+        }
+
+        const abcEl = document.getElementById('repAbcAuditBody');
+        if (abcEl) {
+          const abc = report.abcSummary || { A: { count: 0, revenue: 0 }, B: { count: 0, revenue: 0 }, C: { count: 0, revenue: 0 } };
+          abcEl.innerHTML = `
+            <div class="sk-mini-row"><span>Tier A (Top ~80% rev)</span><strong>${abc.A.count} SKUs • ₹${abc.A.revenue.toLocaleString('en-IN')}</strong></div>
+            <div class="sk-mini-row"><span>Tier B (Next ~15% rev)</span><strong>${abc.B.count} SKUs • ₹${abc.B.revenue.toLocaleString('en-IN')}</strong></div>
+            <div class="sk-mini-row"><span>Tier C (Tail ~5% / 0 rev)</span><strong>${abc.C.count} SKUs • ₹${abc.C.revenue.toLocaleString('en-IN')}</strong></div>
+            ${(report.deadStockCandidates || []).slice(0, 3).map((d) => `
+              <div class="sk-mini-row">
+                <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Dead-Stock: ${escapeHtml(d.name)}</span>
+                <span style="color:#fca5a5;flex-shrink:0;">${d.inStockDays}d • ${d.checkedOutCount} sold</span>
+              </div>
+            `).join('')}
+          `;
+        }
+
+        const wfEl = document.getElementById('repFunnelWaterfallBody');
+        if (wfEl) {
+          const wf = report.funnelWaterfall || {};
+          wfEl.innerHTML = `
+            <div class="sk-mini-row"><span>3D Routed → Routed Picked</span><strong>${wf.routed || 0} → ${wf.routedPicked || 0}</strong></div>
+            <div class="sk-mini-row"><span>Direct Picked • Checked Out</span><strong>${wf.directPicked || 0} • ${wf.checkedOut || 0}</strong></div>
+            <div class="sk-mini-row"><span>Blocked: Stockout vs Nav Friction</span><strong style="color:#fca5a5;">${wf.stockoutBlocked || 0} / ${wf.navigationFriction || 0}</strong></div>
+            <div class="sk-mini-row"><span>Checklist / Cart Removed</span><strong style="color:#fde68a;">${wf.checklistRemoved || 0} / ${wf.cartAbandoned || 0}</strong></div>
+            ${(report.topRecoveryOpportunities || []).slice(0, 2).map((r) => `
+              <div class="sk-mini-row">
+                <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Upside: ${escapeHtml(r.name)}</span>
+                <strong style="color:#5eead4;flex-shrink:0;">₹${r.recoveryOpportunity.toLocaleString('en-IN')}</strong>
+              </div>
+            `).join('')}
+          `;
+        }
+      }
 
       const bestEl = document.getElementById('repBestList');
       if (bestEl) {
-        bestEl.innerHTML = bestRows.slice(0, 12).map((r, i) => `
-          <div class="sk-mini-row">
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${i + 1} ${escapeHtml(r.item.name)}</div>
-              <div style="font-size:10.5px;color:#94a3b8;">F${r.item.floor} ${escapeHtml(r.item.rack)} • Conv ${r.checkoutConvPct.toFixed(0)}%</div>
+        bestEl.innerHTML = bestRows.slice(0, 12).map((r, i) => {
+          const convPct = r.routedCount > 0
+            ? Math.round((r.checkedOutCount / r.routedCount) * 100)
+            : (r.totalPickedCount > 0 ? Math.round((r.checkedOutCount / r.totalPickedCount) * 100) : 0);
+          return `
+            <div class="sk-mini-row">
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${i + 1} ${escapeHtml(r.name)}</div>
+                <div style="font-size:10.5px;color:#94a3b8;">F${r.floor} ${escapeHtml(r.rack)} • Conv ${convPct}%</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-weight:800;color:#86efac;">${r.checkedOutCount} sold</div>
+                <div style="font-size:10.5px;color:#fde68a;">₹${r.revenue.toLocaleString('en-IN')}</div>
+              </div>
             </div>
-            <div style="text-align:right;flex-shrink:0;">
-              <div style="font-weight:800;color:#86efac;">${r.checkedOut} sold</div>
-              <div style="font-size:10.5px;color:#fde68a;">₹${r.revenue.toLocaleString('en-IN')}</div>
-            </div>
-          </div>
-        `).join('') || '<div style="font-size:12px;color:#94a3b8;padding:8px;">No best-selling items.</div>';
+          `;
+        }).join('') || '<div style="font-size:12px;color:#94a3b8;padding:8px;">No best-selling items in this window.</div>';
       }
 
       const starvedEl = document.getElementById('repStarvedList');
@@ -3945,10 +5046,10 @@
         starvedEl.innerHTML = starvedRows.slice(0, 12).map((r) => `
           <div class="sk-mini-row">
             <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.item.name)}</div>
-              <div style="font-size:10.5px;color:#fca5a5;">Hits: ${r.stockoutHits} • Lost: ₹${r.estLostRevenue.toLocaleString('en-IN')}</div>
+              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</div>
+              <div style="font-size:10.5px;color:#fca5a5;">Hits: ${r.stockoutHitsDeduped} • Net Lost: ₹${r.netLostRevenue.toLocaleString('en-IN')}</div>
             </div>
-            <button class="btn btn-xs active" type="button" data-rep-restock="${escapeHtml(r.item.key)}">+6</button>
+            <button class="btn btn-xs active" type="button" data-rep-restock="${escapeHtml(r.key)}">+6</button>
           </div>
         `).join('') || '<div style="font-size:12px;color:#94a3b8;padding:8px;">No stockout-starved SKUs.</div>';
       }
@@ -3958,11 +5059,11 @@
         slowEl.innerHTML = slowRows.slice(0, 12).map((r) => `
           <div class="sk-mini-row">
             <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.item.name)}</div>
-              <div style="font-size:10.5px;color:#94a3b8;">F${r.item.floor} ${escapeHtml(r.item.rack)} • Stock ${r.currentStock}</div>
+              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</div>
+              <div style="font-size:10.5px;color:#94a3b8;">F${r.floor} ${escapeHtml(r.rack)} • Stock ${r.currentStock}</div>
             </div>
             <div style="text-align:right;flex-shrink:0;">
-              <div style="font-weight:700;color:#fde68a;">${r.checkedOut} sold</div>
+              <div style="font-weight:700;color:#fde68a;">${r.checkedOutCount} sold</div>
               <div style="font-size:10.5px;color:#94a3b8;">Consider promo</div>
             </div>
           </div>
@@ -3975,9 +5076,9 @@
 
       const filtered = rows.filter((r) => {
         if (clsFilter !== 'all' && r.classification !== clsFilter) return false;
-        if (flFilter !== 'all' && String(r.item.floor) !== flFilter) return false;
+        if (flFilter !== 'all' && String(r.floor) !== flFilter) return false;
         if (q) {
-          const hay = `${r.item.name} ${r.item.key} ${r.item.category} ${r.item.rack}`.toLowerCase();
+          const hay = `${r.name} ${r.key} ${r.category} ${r.rack}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -3986,14 +5087,30 @@
       filtered.sort((a, b) => {
         const col = reportSort.col;
         const dir = reportSort.dir;
-        if (col === 'name') return dir * a.item.name.localeCompare(b.item.name);
-        return dir * ((a[col] ?? 0) - (b[col] ?? 0));
+        if (col === 'name') return dir * a.name.localeCompare(b.name);
+        if (col === 'routedDropOffPct') return dir * ((a.routedDropOffPct ?? -1) - (b.routedDropOffPct ?? -1));
+        return dir * ((Number(a[col]) || 0) - (Number(b[col]) || 0));
       });
 
-      const cntEl = document.getElementById('repTableCount');
-      if (cntEl) cntEl.textContent = `${filtered.length} SKUs shown (${reportPeriod})`;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / reportPageSize));
+      reportPage = Math.max(1, Math.min(totalPages, reportPage));
+      const startIdx = (reportPage - 1) * reportPageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + reportPageSize);
 
-      const maxRouted = Math.max(1, ...filtered.map((r) => r.routed));
+      const cntEl = document.getElementById('repTableCount');
+      if (cntEl) {
+        const showStart = filtered.length === 0 ? 0 : startIdx + 1;
+        const showEnd = startIdx + pageRows.length;
+        cntEl.textContent = `Showing ${showStart}–${showEnd} of ${filtered.length} matching SKUs (${reportPeriod})`;
+      }
+      const repPageInfoEl = document.getElementById('repPageInfo');
+      if (repPageInfoEl) repPageInfoEl.textContent = `Page ${reportPage} of ${totalPages}`;
+      const repPrevBtn = document.getElementById('repPagePrevBtn');
+      const repNextBtn = document.getElementById('repPageNextBtn');
+      if (repPrevBtn) repPrevBtn.disabled = reportPage <= 1;
+      if (repNextBtn) repNextBtn.disabled = reportPage >= totalPages;
+
+      const maxRouted = Math.max(1, ...filtered.map((r) => r.routedCount));
       const wrap = document.getElementById('repTableWrap');
       if (!wrap) return;
       wrap.innerHTML = `
@@ -4003,42 +5120,45 @@
               <th class="is-sortable" data-rep-sort="name">Product</th>
               <th>Classification</th>
               <th class="is-sortable" data-rep-sort="currentStock">Stock</th>
-              <th class="is-sortable" data-rep-sort="routed">Routed</th>
-              <th class="is-sortable" data-rep-sort="picked">Picked</th>
-              <th class="is-sortable" data-rep-sort="checkedOut">Checked Out</th>
-              <th class="is-sortable" data-rep-sort="dropOffPct">Drop-Off %</th>
-              <th class="is-sortable" data-rep-sort="stockoutHits">Stockouts</th>
+              <th class="is-sortable" data-rep-sort="routedCount">Routed</th>
+              <th class="is-sortable" data-rep-sort="totalPickedCount">Picked</th>
+              <th class="is-sortable" data-rep-sort="checkedOutCount">Checked Out</th>
+              <th class="is-sortable" data-rep-sort="routedDropOffPct">Drop-Off %</th>
+              <th class="is-sortable" data-rep-sort="stockoutHitsDeduped">Stockouts</th>
               <th class="is-sortable" data-rep-sort="revenue">Revenue</th>
               <th>Action</th>
             </tr>
           </thead>
           <tbody>
-            ${filtered.slice(0, 250).map((r) => {
+            ${pageRows.map((r) => {
         const badgeCls = r.currentStock === 0 ? 'sk-badge-out' : (r.currentStock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
-        const demandPct = Math.min(100, Math.round((r.routed / maxRouted) * 100));
-        const convPct = Math.min(100, Math.round(r.checkoutConvPct));
+        const demandPct = Math.min(100, Math.round((r.routedCount / maxRouted) * 100));
+        const convPct = r.routedCount > 0
+          ? Math.min(100, Math.round((r.checkedOutCount / r.routedCount) * 100))
+          : (r.totalPickedCount > 0 ? Math.min(100, Math.round((r.checkedOutCount / r.totalPickedCount) * 100)) : 0);
         const convColor = convPct >= 65 ? '#22c55e' : (convPct >= 35 ? '#f59e0b' : '#ef4444');
+        const dropText = r.routedDropOffPct !== null ? `${r.routedDropOffPct.toFixed(1)}%` : 'N/A';
         return `
                 <tr>
                   <td>
-                    <div style="font-weight:700;color:#fff;">${escapeHtml(r.item.name)}</div>
-                    <div style="font-size:10.5px;color:#94a3b8;">F${r.item.floor} • ${escapeHtml(r.item.rack)} • ${escapeHtml(r.item.category)}</div>
+                    <div style="font-weight:700;color:#fff;">${escapeHtml(r.name)}</div>
+                    <div style="font-size:10.5px;color:#94a3b8;">F${r.floor} • ${escapeHtml(r.rack)} • ${escapeHtml(r.category)}</div>
                   </td>
                   <td>${classificationBadgeHtml(r.classification)}</td>
                   <td><span class="sk-badge ${badgeCls}">${r.currentStock}</span></td>
                   <td>
-                    <div>${r.routed}</div>
+                    <div>${r.routedCount}</div>
                     <div class="sk-prog-track"><div class="sk-prog-fill" style="width:${demandPct}%;background:#38bdf8;"></div></div>
                   </td>
-                  <td>${r.picked}</td>
+                  <td>${r.totalPickedCount} <span style="font-size:10px;color:#94a3b8;">(${r.routedPickedCount}+${r.directPickedCount})</span></td>
                   <td>
-                    <div style="font-weight:700;color:#86efac;">${r.checkedOut} <span style="font-size:10.5px;font-weight:500;color:#94a3b8;">(${r.checkoutConvPct.toFixed(0)}%)</span></div>
+                    <div style="font-weight:700;color:#86efac;">${r.checkedOutCount} <span style="font-size:10.5px;font-weight:500;color:#94a3b8;">(${convPct}%)</span></div>
                     <div class="sk-prog-track"><div class="sk-prog-fill" style="width:${convPct}%;background:${convColor};"></div></div>
                   </td>
-                  <td>${r.dropOffPct.toFixed(1)}%</td>
-                  <td style="color:${r.stockoutHits > 0 ? '#fca5a5' : '#94a3b8'};">${r.stockoutHits}</td>
+                  <td>${dropText}</td>
+                  <td style="color:${r.stockoutHitsDeduped > 0 ? '#fca5a5' : '#94a3b8'};">${r.stockoutHitsDeduped}</td>
                   <td style="color:#fde68a;font-weight:700;">₹${r.revenue.toLocaleString('en-IN')}</td>
-                  <td><button class="btn btn-xs btn-teal-soft" type="button" data-rep-inspect="${escapeHtml(r.item.key)}">Inspect</button></td>
+                  <td><button class="btn btn-xs btn-teal-soft" type="button" data-rep-inspect="${escapeHtml(r.key)}">Inspect</button></td>
                 </tr>
               `;
       }).join('')}
@@ -4047,60 +5167,8 @@
       `;
     }
 
-    function escapeCsvCell(val) {
-      const s = String(val ?? '');
-      if (/[",\r\n]/.test(s)) {
-        return `"${s.replace(/"/g, '""')}"`;
-      }
-      return s;
-    }
-
-    function buildCsvString(period) {
-      const rows = buildReportRows(period);
-      const header = [
-        'period', 'sku_key', 'name', 'category', 'floor', 'rack', 'side', 'shelf', 'slot',
-        'price_inr', 'current_stock', 'routed_3d', 'picked_scanned', 'checked_out',
-        'drop_off_pct', 'checkout_conv_pct', 'stockout_hits', 'revenue_inr', 'est_lost_revenue_inr', 'classification',
-      ];
-      const lines = [header.join(',')];
-      for (const r of rows) {
-        lines.push([
-          r.period,
-          r.item.key,
-          r.item.name,
-          r.item.category,
-          r.item.floor,
-          r.item.rack,
-          r.item.side,
-          r.item.shelf,
-          r.item.slot,
-          r.item.price,
-          r.currentStock,
-          r.routed,
-          r.picked,
-          r.checkedOut,
-          r.dropOffPct.toFixed(2),
-          r.checkoutConvPct.toFixed(2),
-          r.stockoutHits,
-          r.revenue.toFixed(2),
-          r.estLostRevenue.toFixed(2),
-          r.classification,
-        ].map(escapeCsvCell).join(','));
-      }
-      return lines.join('\r\n');
-    }
-
-    function exportReportCsv(period) {
-      const csv = buildCsvString(period);
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const filename = period === 'daily'
-        ? `storepilot_daily_report_${yyyy}-${mm}-${dd}.csv`
-        : `storepilot_monthly_report_${yyyy}-${mm}.csv`;
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    function downloadTextFile(filename, text, mimeType) {
+      const blob = new Blob([text], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -4110,6 +5178,35 @@
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast(`Exported ${filename}`);
+    }
+
+    function buildPeriodReportForExport(period) {
+      return buildPeriodReport(telemetryStore, catalog, stockMap, {
+        periodType: period,
+        dataMode: reportDataMode,
+        dateKey: reportDateKey,
+        weekMode: reportWeekMode,
+        weekKey: reportWeekMode === 'iso_week' ? reportWeekKey : undefined,
+        monthMode: reportMonthMode,
+        monthKey: reportMonthMode === 'calendar_month' ? reportMonthKey : undefined,
+        miniCartMap: readMiniCartHoldMap(),
+      });
+    }
+
+    function exportReportCsv(period = reportPeriod) {
+      const report = period === reportPeriod && currentReportCache ? currentReportCache : buildPeriodReportForExport(period);
+      const csv = period === 'daily'
+        ? buildDailyCsv(report)
+        : (period === 'weekly' ? buildWeeklyCsv(report) : (period === 'monthly' ? buildMonthlyCsv(report) : buildReportCsv(report)));
+      const filename = `storepilot_${report.periodType}_report_${report.periodKey}.csv`;
+      downloadTextFile(filename, csv, 'text/csv;charset=utf-8;');
+    }
+
+    function exportCurrentReportJson() {
+      const report = currentReportCache || buildPeriodReportForExport(reportPeriod);
+      const jsonObj = buildReportJson(report, { alertsStore });
+      const filename = `storepilot_${report.periodType}_report_${report.periodKey}.json`;
+      downloadTextFile(filename, JSON.stringify(jsonObj, null, 2), 'application/json;charset=utf-8;');
     }
 
     document.getElementById('repStarvedList')?.addEventListener('click', (ev) => {
@@ -4136,7 +5233,7 @@
       const btn = ev.target.closest('[data-rep-inspect]');
       if (btn) {
         switchTab('restock');
-        selectProduct(btn.dataset.repInspect, { focusTwin: true });
+        selectProduct(btn.dataset.repInspect, { focusTwin: true, scrollInspector: true });
       }
     });
 
@@ -4153,12 +5250,17 @@
       }
 
       let totalRouted = 0;
-      let totalPicked = 0;
+      let totalRoutedPicked = 0;
       for (const t of Object.values(getTodaySkusMap() || {})) {
-        totalRouted += Number(t.routedCount) || 0;
-        totalPicked += Number(t.pickedCount) || 0;
+        const rc = Number(t.routedCount) || 0;
+        if (rc > 0) {
+          totalRouted += rc;
+          totalRoutedPicked += Number(t.routedPickedCount) || 0;
+        }
       }
-      const avgDropPct = totalRouted > 0 ? Math.max(0, ((totalRouted - totalPicked) / totalRouted) * 100) : 0;
+      const avgDropPct = totalRouted > 0
+        ? Math.round(Math.max(0, ((totalRouted - totalRoutedPicked) / totalRouted) * 100) * 100) / 100
+        : 0;
 
       const isHeatmapFresh = heatmapStore.updatedAt > 0 && (Date.now() - heatmapStore.updatedAt) < 60000;
       const liveShoppers = isHeatmapFresh ? (heatmapStore.activeShopperCount ?? ((heatmapStore.npcCount || 0) + 1)) : 0;
@@ -4168,6 +5270,8 @@
       document.getElementById('kpiTotalSkus').textContent = String(catalog.length || 752);
       document.getElementById('kpiAvgDropOff').textContent = `${avgDropPct.toFixed(1)}%`;
       document.getElementById('kpiLiveShoppers').textContent = String(liveShoppers);
+      const compactSummaryEl = document.getElementById('kpiCompactSummary');
+      if (compactSummaryEl) compactSummaryEl.textContent = `${oosCount} OOS • ${lowCount} Low`;
     }
 
     function syncAllViewsAfterDataChange() {
@@ -4277,8 +5381,8 @@
           }
         } else if (msg.type === 'STOCK_BULK_SYNC' || msg.type === 'RESTOCK' || msg.type === 'RESTOCK_BULK') {
           applyRemoteStockDiffAndReconcile(true);
-        } else if (msg.type === 'TELEMETRY_SYNC') {
-          telemetryStore = readTelemetryV2Store(localStorage);
+        } else if (msg.type === 'TELEMETRY_BATCH_SYNC' || msg.type === 'TELEMETRY_SYNC') {
+          reloadTelemetryStore();
           updateHeaderKpis();
           updateInspectorPanel();
           if (activeTab === 'restock') renderRestockQueue();
@@ -4286,7 +5390,7 @@
           else if (activeTab === 'reports') renderReportsView();
           updateSyncIndicator('Telemetry synced');
         } else if (msg.type === 'HEATMAP_SNAPSHOT') {
-          const valid = validateHeatmapSnapshot(msg.snapshot);
+          const valid = normalizeIncomingHeatmapSnapshot(msg.snapshot);
           if (valid && valid.updatedAt > lastHeatmapUpdatedAt) {
             lastHeatmapUpdatedAt = valid.updatedAt;
             heatmapStore = valid;
@@ -4308,9 +5412,11 @@
           stockMap.set(item.key, def);
           item.stock = def;
         }
-        alertsStore = createEmptyAlertsStore();
-        telemetryStore = createEmptyTelemetryStore();
-        heatmapStore = createEmptyHeatmapStore();
+        alertsStore = readRestockAlertsV2({ getItem: () => null, setItem: () => {} });
+        telemetryStore = createEmptyTelemetryV2Store();
+        telemetryTotalsMap = new Map();
+        heatmapStore = createEmptyHeatmapV2Store();
+        heatmapDailyStore = { version: 1, updatedAt: 0, daily: {} };
         lastHeatmapUpdatedAt = 0;
         syncAllViewsAfterDataChange();
         updateSyncIndicator('Storage cleared • Reset');
@@ -4319,20 +5425,20 @@
 
       if (ev.key === PRODUCT_STOCK_KEY) {
         applyRemoteStockDiffAndReconcile(true);
-      } else if (ev.key === RESTOCK_ALERTS_KEY) {
+      } else if (ev.key === RESTOCK_ALERTS_V2_KEY) {
         alertsStore = readRestockAlertsV2(localStorage);
         alertsStore = reconcileAllAlerts(localStorage, stockMap, Date.now(), { catalog });
         syncAllViewsAfterDataChange();
         updateSyncIndicator('Alerts updated');
-      } else if (ev.key === SKU_TELEMETRY_KEY) {
-        telemetryStore = readTelemetryV2Store(localStorage);
+      } else if (ev.key === SKU_TELEMETRY_V2_KEY) {
+        reloadTelemetryStore();
         updateHeaderKpis();
         updateInspectorPanel();
         if (activeTab === 'restock') renderRestockQueue();
         else if (activeTab === 'dropoff') renderDropOffView();
         else if (activeTab === 'reports') renderReportsView();
         updateSyncIndicator('Telemetry updated');
-      } else if (ev.key === AISLE_HEATMAP_KEY) {
+      } else if (ev.key === HEATMAP_V2_KEY) {
         const latest = readHeatmapV2Store(localStorage);
         if (latest.updatedAt > lastHeatmapUpdatedAt) {
           lastHeatmapUpdatedAt = latest.updatedAt;
@@ -4342,12 +5448,52 @@
           if (activeTab === 'restock') renderRestockQueue();
           updateSyncIndicator('Heatmap updated');
         }
+      } else if (ev.key === HEATMAP_DAILY_KEY) {
+        heatmapDailyStore = readHeatmapDailyStore(localStorage);
+        if (activeTab === 'heatmap') renderHeatmaps();
+        updateSyncIndicator('Heatmap rollup updated');
       }
     });
 
     // -------------------------------------------------------------------------
     // UI Event Listeners
     // -------------------------------------------------------------------------
+    document.getElementById('kpiCollapseToggleBtn')?.addEventListener('click', () => {
+      kpiStripExpanded = !kpiStripExpanded;
+      syncMobileShellLayout(false);
+    });
+
+    document.getElementById('inspectorCollapseBtn')?.addEventListener('click', () => {
+      setInspectorExpanded(!inspectorExpanded);
+    });
+
+    document.getElementById('inspCollapsedAdd6Btn')?.addEventListener('click', () => {
+      if (!selectedSkuKey) return;
+      const cur = stockMap.get(selectedSkuKey) ?? 0;
+      applyStockChange(selectedSkuKey, cur + 6, 'add', 6);
+    });
+    document.getElementById('inspCollapsedAdd10Btn')?.addEventListener('click', () => {
+      if (!selectedSkuKey) return;
+      const cur = stockMap.get(selectedSkuKey) ?? 0;
+      applyStockChange(selectedSkuKey, cur + 10, 'add', 10);
+    });
+
+    document.getElementById('twinTapAdd6Btn')?.addEventListener('click', () => {
+      if (!twinTapBannerSku) return;
+      const cur = stockMap.get(twinTapBannerSku) ?? 0;
+      applyStockChange(twinTapBannerSku, cur + 6, 'add', 6);
+    });
+    document.getElementById('twinTapInspectBtn')?.addEventListener('click', () => {
+      if (twinTapBannerSku) {
+        selectProduct(twinTapBannerSku, { focusTwin: false, expandInspector: true, scrollInspector: true });
+      } else {
+        setInspectorExpanded(true, { scroll: true });
+      }
+    });
+    document.getElementById('twinTapDismissBtn')?.addEventListener('click', () => {
+      hideTwinTapBanner();
+    });
+
     document.querySelectorAll('.sk-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -4360,10 +5506,32 @@
     document.querySelectorAll('[data-queue-mode]').forEach((btn) => {
       btn.addEventListener('click', () => setQueueMode(btn.dataset.queueMode));
     });
-    document.getElementById('queueSearchInput')?.addEventListener('input', renderRestockQueue);
-    document.getElementById('queueFloorSelect')?.addEventListener('change', renderRestockQueue);
-    document.getElementById('queueRackSelect')?.addEventListener('change', renderRestockQueue);
-    document.getElementById('queueSeveritySelect')?.addEventListener('change', renderRestockQueue);
+    document.getElementById('queueSearchInput')?.addEventListener('input', () => {
+      queuePage = 1;
+      renderRestockQueue();
+    });
+    document.getElementById('queueFloorSelect')?.addEventListener('change', () => {
+      queuePage = 1;
+      renderRestockQueue();
+    });
+    document.getElementById('queueRackSelect')?.addEventListener('change', () => {
+      queuePage = 1;
+      renderRestockQueue();
+    });
+    document.getElementById('queueSeveritySelect')?.addEventListener('change', () => {
+      queuePage = 1;
+      renderRestockQueue();
+    });
+    document.getElementById('queuePagePrevBtn')?.addEventListener('click', () => {
+      if (queuePage > 1) {
+        queuePage -= 1;
+        renderRestockQueue();
+      }
+    });
+    document.getElementById('queuePageNextBtn')?.addEventListener('click', () => {
+      queuePage += 1;
+      renderRestockQueue();
+    });
     document.getElementById('queueChimeToggleBtn')?.addEventListener('click', (ev) => {
       chimeEnabled = !chimeEnabled;
       const btn = ev.currentTarget;
@@ -4410,6 +5578,11 @@
       applyStockChange(selectedSkuKey, target, mode, mode === 'add' ? qty : 0);
     });
 
+    document.getElementById('doWindowSelect')?.addEventListener('change', (ev) => {
+      const val = ev.target.value;
+      doWindow = ['today', '7d', '30d'].includes(val) ? val : 'today';
+      renderDropOffView();
+    });
     document.getElementById('dropoffSearchInput')?.addEventListener('input', renderDropOffView);
     document.getElementById('dropoffFloorSelect')?.addEventListener('change', renderDropOffView);
     document.getElementById('dropoffSortSelect')?.addEventListener('change', (ev) => {
@@ -4417,12 +5590,14 @@
       renderDropOffView();
     });
 
+    document.getElementById('hmWindowSelect')?.addEventListener('change', (ev) => {
+      const val = ev.target.value;
+      hmWindowMode = ['live', 'today', '7d', '30d', 'sim'].includes(val) ? val : 'live';
+      renderHeatmaps();
+    });
     document.querySelectorAll('[data-hm-source]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        hmSourceMode = btn.dataset.hmSource === 'sim' ? 'sim' : 'live';
-        document.querySelectorAll('[data-hm-source]').forEach((b) => b.classList.toggle('active', b.dataset.hmSource === hmSourceMode));
-        const subWrap = document.getElementById('hmSubModeWrap');
-        if (subWrap) subWrap.style.display = hmSourceMode === 'live' ? 'flex' : 'none';
+        hmWindowMode = btn.dataset.hmSource === 'sim' ? 'sim' : 'live';
         renderHeatmaps();
       });
     });
@@ -4434,18 +5609,84 @@
       });
     });
 
+    const repDateInputEl = document.getElementById('repDateInput');
+    const repWeekInputEl = document.getElementById('repWeekInput');
+    const repMonthInputEl = document.getElementById('repMonthInput');
+    if (repDateInputEl) repDateInputEl.value = reportDateKey;
+    if (repWeekInputEl) repWeekInputEl.value = reportWeekKey;
+    if (repMonthInputEl) repMonthInputEl.value = reportMonthKey;
+
     document.querySelectorAll('[data-rep-period]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        reportPeriod = btn.dataset.repPeriod === 'monthly' ? 'monthly' : 'daily';
+        const p = btn.dataset.repPeriod;
+        reportPeriod = ['daily', 'weekly', 'monthly'].includes(p) ? p : 'daily';
+        reportPage = 1;
         document.querySelectorAll('[data-rep-period]').forEach((b) => b.classList.toggle('active', b.dataset.repPeriod === reportPeriod));
         renderReportsView();
       });
     });
+    repDateInputEl?.addEventListener('change', (ev) => {
+      reportDateKey = ev.target.value || toLocalDateKey();
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('repWeekModeSelect')?.addEventListener('change', (ev) => {
+      reportWeekMode = ev.target.value === 'iso_week' ? 'iso_week' : 'rolling_7d';
+      reportPage = 1;
+      renderReportsView();
+    });
+    repWeekInputEl?.addEventListener('change', (ev) => {
+      reportWeekKey = ev.target.value || getIsoWeekKey();
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('repMonthModeSelect')?.addEventListener('change', (ev) => {
+      reportMonthMode = ev.target.value === 'rolling_30d' ? 'rolling_30d' : 'calendar_month';
+      reportPage = 1;
+      renderReportsView();
+    });
+    repMonthInputEl?.addEventListener('change', (ev) => {
+      reportMonthKey = ev.target.value || toLocalMonthKey();
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('repDataModeSelect')?.addEventListener('change', (ev) => {
+      reportDataMode = ev.target.value === 'demo' ? 'demo' : 'live';
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('exportReportCsvBtn')?.addEventListener('click', () => exportReportCsv(reportPeriod));
+    document.getElementById('exportReportJsonBtn')?.addEventListener('click', () => exportCurrentReportJson());
     document.getElementById('exportDailyCsvBtn')?.addEventListener('click', () => exportReportCsv('daily'));
+    document.getElementById('exportWeeklyCsvBtn')?.addEventListener('click', () => exportReportCsv('weekly'));
     document.getElementById('exportMonthlyCsvBtn')?.addEventListener('click', () => exportReportCsv('monthly'));
-    document.getElementById('repSearchInput')?.addEventListener('input', renderReportsView);
-    document.getElementById('repClassSelect')?.addEventListener('change', renderReportsView);
-    document.getElementById('repFloorSelect')?.addEventListener('change', renderReportsView);
+    document.getElementById('repSearchInput')?.addEventListener('input', () => {
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('repClassSelect')?.addEventListener('change', () => {
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('repFloorSelect')?.addEventListener('change', () => {
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('repPageSizeSelect')?.addEventListener('change', (ev) => {
+      reportPageSize = Math.max(10, Number(ev.target.value) || 50);
+      reportPage = 1;
+      renderReportsView();
+    });
+    document.getElementById('repPagePrevBtn')?.addEventListener('click', () => {
+      if (reportPage > 1) {
+        reportPage -= 1;
+        renderReportsView();
+      }
+    });
+    document.getElementById('repPageNextBtn')?.addEventListener('click', () => {
+      reportPage += 1;
+      renderReportsView();
+    });
 
     // -------------------------------------------------------------------------
     // Store & Catalog Strict Initialization Sequence (SPEC §6.2)
@@ -4663,8 +5904,9 @@
 
         hydrateStockFromStorage();
         alertsStore = reconcileAllAlerts(localStorage, stockMap, Date.now(), { catalog });
-        telemetryStore = readTelemetryV2Store(localStorage);
+        reloadTelemetryStore();
         heatmapStore = readHeatmapV2Store(localStorage);
+        heatmapDailyStore = readHeatmapDailyStore(localStorage);
         lastHeatmapUpdatedAt = heatmapStore.updatedAt || 0;
 
         // STEP 5: Apply active Floor filter visibility AFTER shelf-Y extraction
@@ -4782,10 +6024,20 @@
         flying: Boolean(twinFlyState),
       }),
       isInspectorSpinning: () => inspectorAutoSpin,
+      isInspectorExpanded: () => (isMobileViewport() ? inspectorExpanded : true),
+      getReportPeriod: () => reportPeriod,
     };
 
+    syncMobileShellLayout(true);
     initPortal();
     requestAnimationFrame(animate);
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
   </script>
 </body>
 

@@ -1,0 +1,17 @@
+{
+  "name": "store-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StorePilot 3D Indoor Store Navigation & Shopkeeper Operations Portal",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-capacitor-www.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

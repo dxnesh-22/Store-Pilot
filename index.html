@@ -4,8 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Store Pilot" />
   <title>Store Pilot — Scan &amp; Collect 3D Demo</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="stylesheet" href="./assets/css/storepilot.css" />
@@ -48,9 +55,9 @@
       <span class="hud-nav-label">Walk View</span>
       <span class="hud-sep">|</span>
       <button class="btn active" id="btnFloor1" type="button" onclick="focusFloor(1)"
-        aria-label="Switch to Floor 1">Floor 1</button>
-      <button class="btn" id="btnFloor2" type="button" onclick="focusFloor(2)" aria-label="Switch to Floor 2">Floor
-        2</button>
+        aria-label="Switch to Floor 1"><span class="hud-floor-full">Floor 1</span><span class="hud-floor-short" aria-hidden="true">F1</span></button>
+      <button class="btn" id="btnFloor2" type="button" onclick="focusFloor(2)"
+        aria-label="Switch to Floor 2"><span class="hud-floor-full">Floor 2</span><span class="hud-floor-short" aria-hidden="true">F2</span></button>
       <button class="btn" id="btnDbgCol" type="button" onclick="toggleDbgCol()" style="display:none;"
         aria-label="Toggle collision debug overlay">Debug Colliders</button>
       <div id="crowdDemoGroup" role="group" aria-label="Crowd density demo mode"
@@ -61,25 +68,28 @@
         <button class="btn" id="crowdMoreBtn" type="button" data-crowd-mode="more" aria-pressed="false" style="padding:3px 7px;font-size:10.5px;">More</button>
       </div>
     </div>
-    <div id="hudSearchWrap" style="position:relative;margin-left:auto;flex:1;max-width:300px;min-width:170px;pointer-events:auto;">
-      <input id="productSearchInput" type="search" placeholder="Search product to add to list..." autocomplete="off"
-        aria-label="Search products to add to checklist"
-        style="width:100%;padding:6px 10px;border-radius:8px;border:1px solid #334155;background:rgba(15,23,42,0.9);color:#f8fafc;font-size:12px;outline:none;" />
-      <div id="productSearchResults"
-        style="display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:50;max-height:360px;overflow-y:auto;border-radius:8px;border:1px solid #14b8a6;background:rgba(15,23,42,0.97);box-shadow:0 12px 28px rgba(0,0,0,0.55);"></div>
+    <button class="btn hud-search-toggle-btn" id="mobileSearchToggleBtn" type="button"
+      aria-label="Open product search" aria-expanded="false" aria-controls="hudSearchWrap">Search</button>
+    <div id="hudSearchWrap" class="hud-search-wrap">
+      <div class="hud-search-input-row">
+        <input id="productSearchInput" class="hud-search-input" type="search" placeholder="Search product to add to list..." autocomplete="off"
+          aria-label="Search products to add to checklist" />
+        <button class="btn hud-search-close-btn" id="mobileSearchCloseBtn" type="button" aria-label="Close product search">✕</button>
+      </div>
+      <div id="productSearchResults" class="hud-search-results" style="display:none;"></div>
     </div>
-    <button class="btn" id="checklistBtn" type="button" style="white-space:nowrap;pointer-events:auto;"
+    <button class="btn hud-action-btn" id="checklistBtn" type="button"
       aria-expanded="false" aria-controls="checklistDrawer">List (0)</button>
-    <button class="btn" id="scanListBtn" type="button" style="white-space:nowrap;pointer-events:auto;"
-      aria-haspopup="dialog" aria-controls="listScannerModal">Scan List</button>
-    <button class="btn" id="reanchorBtn" type="button" style="white-space:nowrap;pointer-events:auto;"
-      aria-haspopup="dialog" aria-controls="reanchorModal">Re-anchor</button>
-    <button class="btn active" id="miniCartBtn" type="button" style="white-space:nowrap;pointer-events:auto;"
+    <button class="btn hud-action-btn" id="scanListBtn" type="button"
+      aria-label="Scan shopping list" aria-haspopup="dialog" aria-controls="listScannerModal"><span class="hud-label-full">Scan List</span><span class="hud-label-short" aria-hidden="true">Scan</span></button>
+    <button class="btn hud-action-btn" id="reanchorBtn" type="button"
+      aria-label="Visual and GPS re-anchor" aria-haspopup="dialog" aria-controls="reanchorModal"><span class="hud-label-full">Re-anchor</span><span class="hud-label-short" aria-hidden="true">Pin</span></button>
+    <button class="btn active hud-action-btn" id="miniCartBtn" type="button"
       aria-expanded="false" aria-controls="miniCartDrawer">Cart (0) • ₹0</button>
   </div>
 
   <div id="hoverProductCard"
-    style="display:none;position:fixed;z-index:45;pointer-events:none;min-width:210px;max-width:270px;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.94);border:1px solid #14b8a6;box-shadow:0 10px 24px rgba(0,0,0,0.45);color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;">
+    style="display:none;position:fixed;z-index:45;pointer-events:none;min-width:210px;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.94);border:1px solid #14b8a6;box-shadow:0 10px 24px rgba(0,0,0,0.45);color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;">
     <div id="hpcName" style="font-size:14px;font-weight:700;color:#ffffff;line-height:1.25;"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
       <span id="hpcPrice" style="font-size:14px;font-weight:700;color:#fde68a;"></span>
@@ -92,89 +102,121 @@
     <div id="hpcActionHint" style="font-size:10.5px;color:#94a3b8;margin-top:5px;border-top:1px solid #334155;padding-top:4px;">Click product to add to cart</div>
   </div>
   <div id="checkoutHoverHint"
-    style="display:none;position:fixed;z-index:45;pointer-events:none;padding:6px 11px;border-radius:999px;background:rgba(15,23,42,0.94);border:1px solid #2dd4bf;box-shadow:0 8px 20px rgba(0,0,0,0.45);color:#f8fafc;font-size:12px;font-weight:600;white-space:nowrap;font-family:system-ui,-apple-system,sans-serif;">
+    style="display:none;position:fixed;z-index:45;pointer-events:none;padding:6px 11px;border-radius:14px;background:rgba(15,23,42,0.94);border:1px solid #2dd4bf;box-shadow:0 8px 20px rgba(0,0,0,0.45);color:#f8fafc;font-size:12px;font-weight:600;font-family:system-ui,-apple-system,sans-serif;">
   </div>
 
-  <div id="checklistDrawer" class="panel"
-    style="display:none;position:fixed;top:56px;right:326px;z-index:44;width:300px;max-height:70vh;overflow-y:auto;padding:12px;border:1px solid #38bdf8;background:rgba(15,23,42,0.95);box-shadow:0 12px 28px rgba(0,0,0,0.5);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong style="font-size:13px;color:#38bdf8;">Shopping Checklist</strong>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button class="btn" id="checklistScanBtn" type="button" style="padding:2px 7px;font-size:10.5px;">Scan</button>
-        <button class="btn" id="checklistClearBtn" type="button" style="padding:2px 7px;font-size:10.5px;">Clear</button>
-        <button class="btn btn-icon-close" id="checklistCloseBtn" type="button" aria-label="Close Checklist">✕</button>
+  <div id="touchInspectCard" class="touch-inspect-card" role="dialog" aria-modal="false" aria-hidden="true" data-inspect-mode="" style="display:none;">
+    <div class="tic-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div class="tic-title-block" style="min-width:0;flex:1;">
+        <div id="ticName" class="tic-name" style="font-size:15px;font-weight:700;color:#ffffff;line-height:1.25;"></div>
+        <div class="tic-meta-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
+          <span id="ticPrice" class="tic-price" style="font-size:14px;font-weight:700;color:#fde68a;"></span>
+          <span id="ticCategory" class="tic-category" style="font-size:11px;color:#5eead4;font-weight:600;"></span>
+        </div>
+        <div id="ticLocation" class="tic-location" style="font-size:11px;color:#cbd5e1;margin-top:4px;"></div>
       </div>
+      <button id="ticCloseBtn" class="btn btn-icon-close tic-close-btn" type="button" aria-label="Close inspect card" style="min-width:44px;min-height:44px;flex-shrink:0;">✕</button>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid #1e293b;">
-      <span style="font-size:11px;color:#94a3b8;">Collection Mode</span>
-      <button class="btn" id="routeModeToggleBtn" type="button" style="padding:3px 9px;font-size:11px;border-color:#2dd4bf;color:#5eead4;" aria-pressed="true">Full Tour + Checkout</button>
+    <div class="tic-badge-row" style="margin-top:6px;">
+      <span id="ticStockBadge" class="sp-stock-badge" data-stock-state="in" style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.35;"></span>
     </div>
-    <div id="checklistRouteEta" style="display:none;margin-bottom:8px;padding:6px 8px;border-radius:6px;background:rgba(30,41,59,0.75);border:1px solid #1e293b;font-size:11px;line-height:1.4;color:#cbd5e1;"></div>
-    <div id="checklistItems" style="font-size:12px;color:#cbd5e1;">Checklist is empty. Search above to add items.</div>
+    <div id="ticProductActions" class="tic-actions" style="display:flex;gap:8px;margin-top:8px;">
+      <button id="ticAddCartBtn" class="btn active tic-action-btn" type="button" style="flex:1;min-width:44px;min-height:44px;">Add to Cart</button>
+      <button id="ticAddListBtn" class="btn tic-action-btn" type="button" style="min-width:44px;min-height:44px;">+ List</button>
+    </div>
+    <div id="ticAlternativesWrap" class="tic-alternatives-wrap" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid #1e293b;"></div>
+    <div id="ticCheckoutSummary" class="tic-checkout-summary" style="display:none;margin-top:8px;font-size:12.5px;color:#e2e8f0;font-weight:600;"></div>
+    <div id="ticCheckoutActions" class="tic-actions" style="display:none;gap:8px;margin-top:8px;">
+      <button id="ticCheckoutConfirmBtn" class="btn active tic-action-btn" type="button" style="flex:1;min-width:44px;min-height:44px;">Complete Checkout</button>
+      <button id="ticCheckoutCancelBtn" class="btn tic-action-btn" type="button" style="min-width:44px;min-height:44px;">Cancel</button>
+    </div>
   </div>
 
-  <div id="miniCartDrawer" class="panel"
-    style="display:none;position:fixed;top:56px;right:14px;z-index:44;width:300px;max-height:70vh;overflow-y:auto;padding:12px;border:1px solid #14b8a6;background:rgba(15,23,42,0.95);box-shadow:0 12px 28px rgba(0,0,0,0.5);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong style="font-size:13px;color:#5eead4;">Shopping Cart</strong>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button class="btn" id="miniCartClearBtn" type="button" style="padding:2px 7px;font-size:10.5px;">Clear</button>
-        <button class="btn btn-icon-close" id="miniCartCloseBtn" type="button" aria-label="Close Cart">✕</button>
+  <div id="spSheetBackdrop" class="sp-sheet-backdrop" aria-hidden="true"></div>
+  <div id="checklistDrawer" class="panel sp-drawer sp-checklist-drawer" style="display:none;">
+    <div class="sp-sheet-handle" aria-hidden="true"></div>
+    <div class="sp-drawer-header">
+      <strong class="sp-drawer-title sp-drawer-title--sky">Shopping Checklist</strong>
+      <div class="sp-drawer-actions">
+        <button class="btn sp-drawer-btn" id="checklistScanBtn" type="button">Scan</button>
+        <button class="btn sp-drawer-btn" id="checklistClearBtn" type="button">Clear</button>
+        <button class="btn btn-icon-close sp-drawer-btn" id="checklistCloseBtn" type="button" aria-label="Close Checklist">✕</button>
       </div>
     </div>
-    <div id="miniCartItems" style="font-size:12px;color:#cbd5e1;">Cart is empty.</div>
-    <div
-      style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #334155;">
-      <span style="font-size:12px;color:#94a3b8;">Total</span>
-      <strong id="miniCartTotal" style="font-size:14px;color:#fde68a;">₹0</strong>
+    <div class="sp-drawer-mode-row">
+      <span class="sp-drawer-mode-label">Collection Mode</span>
+      <button class="btn sp-route-mode-btn" id="routeModeToggleBtn" type="button" aria-pressed="true">Full Tour + Checkout</button>
+    </div>
+    <div id="checklistRouteEta" class="sp-drawer-eta" style="display:none;"></div>
+    <div id="checklistItems" class="sp-drawer-body">Checklist is empty. Search above to add items.</div>
+  </div>
+
+  <div id="miniCartDrawer" class="panel sp-drawer sp-cart-drawer" style="display:none;">
+    <div class="sp-sheet-handle" aria-hidden="true"></div>
+    <div class="sp-drawer-header">
+      <strong class="sp-drawer-title sp-drawer-title--teal">Shopping Cart</strong>
+      <div class="sp-drawer-actions">
+        <button class="btn sp-drawer-btn" id="miniCartClearBtn" type="button">Clear</button>
+        <button class="btn btn-icon-close sp-drawer-btn" id="miniCartCloseBtn" type="button" aria-label="Close Cart">✕</button>
+      </div>
+    </div>
+    <div id="miniCartItems" class="sp-drawer-body">Cart is empty.</div>
+    <div class="sp-drawer-total-row">
+      <span class="sp-drawer-total-label">Total</span>
+      <strong id="miniCartTotal" class="sp-drawer-total-value">₹0</strong>
     </div>
   </div>
 
   <div id="listScannerModal" class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="listScannerTitle">
-    <div class="panel sp-modal-card sp-modal-ocr" style="width:460px;max-width:95vw;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <strong id="listScannerTitle" style="font-size:14px;color:#5eead4;">Scan Shopping List</strong>
+    <div class="panel sp-modal-card sp-modal-ocr">
+      <div class="list-scan-header">
+        <strong id="listScannerTitle" class="list-scan-title">Scan Shopping List</strong>
         <button class="btn btn-icon-close" id="listScanCloseBtn" type="button" aria-label="Close List Scanner">✕</button>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <label for="listScanFileInput" class="btn" style="cursor:pointer;">
-          Upload Image
-          <input id="listScanFileInput" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
-        </label>
-        <button class="btn" id="listScanCamStartBtn" type="button">Open Camera</button>
-        <button class="btn active" id="listScanCaptureBtn" type="button" disabled>Capture Photo</button>
-      </div>
+      <div class="list-scan-body">
+        <div class="list-scan-media-col">
+          <div class="list-scan-actions">
+            <label for="listScanFileInput" class="btn list-scan-upload-label">
+              Upload Image
+              <input id="listScanFileInput" class="list-scan-file-input" type="file" accept="image/*" />
+            </label>
+            <button class="btn" id="listScanCamStartBtn" type="button">Open Camera</button>
+            <button class="btn active" id="listScanCaptureBtn" type="button" disabled>Capture Photo</button>
+          </div>
 
-      <video id="listScanVideo" autoplay playsinline muted
-        style="display:none;width:100%;max-height:180px;border-radius:8px;border:1px solid #334155;background:#020617;object-fit:cover;"></video>
-      <canvas id="listScanCanvas" style="display:none;"></canvas>
-      <img id="listScanPreview" alt="Uploaded shopping list preview"
-        style="display:none;width:100%;max-height:140px;object-fit:contain;border-radius:8px;border:1px solid #334155;background:#020617;" />
+          <div class="list-scan-stage">
+            <video id="listScanVideo" autoplay playsinline muted></video>
+            <canvas id="listScanCanvas"></canvas>
+            <img id="listScanPreview" alt="Uploaded shopping list preview" />
+          </div>
 
-      <div id="listScanStatus" role="status" aria-live="polite"
-        style="font-size:12px;color:#cbd5e1;padding:6px 8px;border-radius:6px;background:rgba(15,23,42,0.75);border:1px solid #334155;">
-        Upload a shopping list photo or open your camera to scan items.
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:5px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <label for="listScanRawText" style="font-size:11.5px;color:#94a3b8;font-weight:600;">Extracted / Editable List</label>
-          <button class="btn" id="listScanRematchBtn" type="button" style="padding:3px 9px;font-size:11px;">Re-Match</button>
+          <div id="listScanStatus" class="list-scan-status" role="status" aria-live="polite">
+            Upload a shopping list photo or open your camera to scan items.
+          </div>
         </div>
-        <textarea id="listScanRawText" class="sp-input" rows="4"
-          placeholder="OCR lines will appear here (or type/paste items, one per line)..."
-          style="width:100%;resize:vertical;font-family:inherit;line-height:1.4;"></textarea>
-      </div>
 
-      <div id="listScanMatches"
-        style="max-height:200px;overflow-y:auto;border:1px solid #334155;border-radius:8px;padding:8px;background:rgba(2,6,23,0.55);font-size:12px;color:#94a3b8;">
-        Matched catalog products will appear here.
-      </div>
+        <div class="list-scan-results-col">
+          <div class="list-scan-results-scroll">
+            <div class="list-scan-text-block">
+              <div class="list-scan-text-head">
+                <label for="listScanRawText" class="list-scan-text-label">Extracted / Editable List</label>
+                <button class="btn" id="listScanRematchBtn" type="button">Re-Match</button>
+              </div>
+              <textarea id="listScanRawText" class="sp-input list-scan-raw-text" rows="4"
+                placeholder="OCR lines will appear here (or type/paste items, one per line)..."></textarea>
+            </div>
 
-      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;border-top:1px solid #1e293b;">
-        <button class="btn" id="listScanCancelBtn" type="button">Cancel</button>
-        <button class="btn active" id="listScanApplyBtn" type="button" disabled>Add Matched to List</button>
+            <div id="listScanMatches" class="list-scan-matches">
+              Matched catalog products will appear here.
+            </div>
+          </div>
+
+          <div class="list-scan-footer">
+            <button class="btn" id="listScanCancelBtn" type="button">Cancel</button>
+            <button class="btn active" id="listScanApplyBtn" type="button" disabled>Add Matched to List</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -186,70 +228,102 @@
         <button class="btn btn-icon-close" id="reanchorCloseBtn" type="button" aria-label="Close Re-anchor Modal">✕</button>
       </div>
 
-      <div class="reanchor-actions">
-        <label for="reanchorFileInput" class="btn reanchor-upload-label">
-          Upload Photo
-          <input id="reanchorFileInput" type="file" accept="image/*" class="reanchor-file-input" />
-        </label>
-        <button class="btn" id="reanchorCamStartBtn" type="button">Start Camera</button>
-        <button class="btn active" id="reanchorCaptureBtn" type="button" disabled>Capture Photo</button>
-      </div>
+      <div class="reanchor-body">
+        <div class="reanchor-media-col">
+          <div class="reanchor-actions">
+            <label for="reanchorFileInput" class="btn reanchor-upload-label">
+              Upload Photo
+              <input id="reanchorFileInput" type="file" accept="image/*" class="reanchor-file-input" />
+            </label>
+            <button class="btn" id="reanchorCamStartBtn" type="button">Start Camera</button>
+            <button class="btn active" id="reanchorCaptureBtn" type="button" disabled>Capture Photo</button>
+          </div>
 
-      <video id="reanchorVideo" autoplay playsinline muted></video>
-      <canvas id="reanchorCanvas"></canvas>
-      <img id="reanchorPreview" alt="Store scene or shelf label preview" />
+          <div class="reanchor-stage">
+            <video id="reanchorVideo" autoplay playsinline muted></video>
+            <canvas id="reanchorCanvas"></canvas>
+            <img id="reanchorPreview" alt="Store scene or shelf label preview" />
+          </div>
 
-      <div id="reanchorStatus" class="reanchor-status" role="status" aria-live="polite">
-        Upload or capture any store scene (aisle, rack, stairwell, or shelf label) to localize your position.
-      </div>
-
-      <div class="reanchor-qr-section">
-        <div class="reanchor-qr-head">
-          <span class="reanchor-qr-label">Store QR Scan &amp; Quick Anchors</span>
-          <span id="reanchorQrScanPill" class="reanchor-scan-pill" data-scan-state="idle">QR Scan: Ready</span>
+          <div id="reanchorStatus" class="reanchor-status" role="status" aria-live="polite">
+            Upload or capture any store scene (aisle, rack, stairwell, or shelf label) to localize your position.
+          </div>
         </div>
-        <div id="reanchorQrChips" class="reanchor-qr-chips" role="group" aria-label="Quick Store QR Anchors">
-          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-ENTRANCE">QR-ENTRANCE</button>
-          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-AISLE-A">QR-F1-AISLE-A</button>
-          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-CENTER">QR-F1-CENTER</button>
-          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-CHECKOUT">QR-F1-CHECKOUT</button>
-          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F2-AISLE-B">QR-F2-AISLE-B</button>
-          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F2-STAIRS">QR-F2-STAIRS</button>
+
+        <div class="reanchor-results-col">
+          <div class="reanchor-results-scroll">
+            <div class="reanchor-qr-section">
+              <div class="reanchor-qr-head">
+                <span class="reanchor-qr-label">Store QR Scan &amp; Quick Anchors</span>
+                <span id="reanchorQrScanPill" class="reanchor-scan-pill" data-scan-state="idle">QR Scan: Ready</span>
+              </div>
+              <div id="reanchorQrChips" class="reanchor-qr-chips" role="group" aria-label="Quick Store QR Anchors">
+                <button class="reanchor-qr-chip" type="button" data-qr-id="QR-ENTRANCE">QR-ENTRANCE</button>
+                <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-AISLE-A">QR-F1-AISLE-A</button>
+                <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-CENTER">QR-F1-CENTER</button>
+                <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-CHECKOUT">QR-F1-CHECKOUT</button>
+                <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F2-AISLE-B">QR-F2-AISLE-B</button>
+                <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F2-STAIRS">QR-F2-STAIRS</button>
+              </div>
+            </div>
+
+            <div class="reanchor-text-block">
+              <div class="reanchor-text-head">
+                <label for="reanchorRawText" class="reanchor-text-label">Detected / Editable Text Cues</label>
+                <button class="btn reanchor-match-btn" id="reanchorMatchBtn" type="button">Match Label</button>
+              </div>
+              <textarea id="reanchorRawText" class="sp-input reanchor-raw-text" rows="3"
+                placeholder="Detected signage or label text will appear here (or type/paste aisle, category, product name &amp; ₹price)..."></textarea>
+            </div>
+
+            <div id="reanchorCandidates" class="reanchor-candidates">
+              Ranked location hypotheses will appear here.
+            </div>
+          </div>
+
+          <div class="reanchor-footer">
+            <button class="btn" id="reanchorCancelBtn" type="button">Cancel</button>
+            <button class="btn active" id="reanchorConfirmBtn" type="button" disabled>Confirm Re-anchor</button>
+          </div>
         </div>
-      </div>
-
-      <div class="reanchor-text-block">
-        <div class="reanchor-text-head">
-          <label for="reanchorRawText" class="reanchor-text-label">Detected / Editable Text Cues</label>
-          <button class="btn reanchor-match-btn" id="reanchorMatchBtn" type="button">Match Label</button>
-        </div>
-        <textarea id="reanchorRawText" class="sp-input reanchor-raw-text" rows="3"
-          placeholder="Detected signage or label text will appear here (or type/paste aisle, category, product name &amp; ₹price)..."></textarea>
-      </div>
-
-      <div id="reanchorCandidates" class="reanchor-candidates">
-        Ranked location hypotheses will appear here.
-      </div>
-
-      <div class="reanchor-footer">
-        <button class="btn" id="reanchorCancelBtn" type="button">Cancel</button>
-        <button class="btn active" id="reanchorConfirmBtn" type="button" disabled>Confirm Re-anchor</button>
       </div>
     </div>
   </div>
 
   <div id="cartToast"
-    style="display:none;position:fixed;bottom:60px;left:50%;transform:translateX(-50%);z-index:46;padding:7px 14px;border-radius:8px;background:rgba(13,148,136,0.95);color:#ffffff;font-size:12.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,0.35);pointer-events:none;">
+    style="display:none;position:fixed;left:50%;transform:translateX(-50%);z-index:46;padding:7px 14px;border-radius:8px;background:rgba(13,148,136,0.95);color:#ffffff;font-size:12.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,0.35);pointer-events:none;">
   </div>
 
   <div id="minimapWrap" class="minimap-wrap" aria-label="2D Store Minimap">
-    <div class="minimap-card">
+    <div id="minimapModalBackdrop" class="minimap-modal-backdrop" aria-hidden="true"></div>
+    <div class="minimap-card" role="dialog" aria-modal="false" aria-labelledby="minimapTitle">
       <div class="minimap-head">
         <span id="minimapTitle" class="minimap-title">MAP • F1</span>
+        <div class="minimap-floor-switch" role="group" aria-label="Map floor selector">
+          <button id="minimapFloor1Btn" class="btn minimap-floor-btn active" type="button" data-map-floor="1" aria-pressed="true">Floor 1</button>
+          <button id="minimapFloor2Btn" class="btn minimap-floor-btn" type="button" data-map-floor="2" aria-pressed="false">Floor 2</button>
+        </div>
         <button id="minimapToggleBtn" class="btn minimap-toggle-btn" type="button" aria-expanded="true">Hide</button>
+        <button id="minimapCloseBtn" class="btn btn-icon-close minimap-close-btn" type="button" aria-label="Close expanded map">✕</button>
       </div>
-      <div class="minimap-body">
-        <canvas id="minimapCanvas" width="156" height="156"></canvas>
+      <div class="minimap-modal-stage">
+        <div class="minimap-body">
+          <canvas id="minimapCanvas" width="156" height="156"></canvas>
+        </div>
+        <div class="minimap-zoom-bar" role="group" aria-label="Map zoom controls">
+          <button id="minimapZoomInBtn" class="btn minimap-zoom-btn" type="button" aria-label="Zoom in map">+</button>
+          <span id="minimapZoomReadout" class="minimap-zoom-readout" aria-live="polite">1.0×</span>
+          <button id="minimapZoomOutBtn" class="btn minimap-zoom-btn" type="button" aria-label="Zoom out map">−</button>
+          <button id="minimapZoomResetBtn" class="btn minimap-zoom-reset-btn" type="button" aria-label="Reset map zoom and pan">Reset</button>
+        </div>
+      </div>
+      <div id="minimapLegend" class="minimap-legend" aria-label="Map legend">
+        <span class="mml-item"><i class="mml-swatch mml-route"></i>Route</span>
+        <span class="mml-item"><i class="mml-swatch mml-reroute"></i>Crowd Reroute</span>
+        <span class="mml-item"><i class="mml-swatch mml-baseline"></i>Uncrowded</span>
+        <span class="mml-item"><i class="mml-swatch mml-npc"></i>NPC</span>
+        <span class="mml-item"><i class="mml-swatch mml-stop"></i>Stop</span>
+        <span class="mml-item"><i class="mml-swatch mml-gps"></i>GPS Ring</span>
       </div>
     </div>
   </div>
@@ -257,6 +331,14 @@
   <button class="btn mobile-controls-toggle" id="mobileControlsToggle" type="button"
     aria-label="Toggle virtual walk controls" aria-pressed="false">Walk Pad: Off</button>
   <div class="mobile-controls-wrap" id="mobileControlsWrap" aria-hidden="true"></div>
+  <div id="mobileRouteCrowdDock" class="mobile-route-crowd-dock" role="region" aria-label="Quick collection mode and crowd controls">
+    <button id="mobileRouteModeBtn" class="btn mrc-route-btn" type="button" aria-pressed="true">Full Tour + Checkout</button>
+    <div class="mrc-crowd-group" role="group" aria-label="Crowd density">
+      <button id="mobileCrowdLessBtn" class="btn mrc-crowd-btn" type="button" data-crowd-mode="less" aria-pressed="false">Less</button>
+      <button id="mobileCrowdMediumBtn" class="btn mrc-crowd-btn active" type="button" data-crowd-mode="medium" aria-pressed="true">Medium</button>
+      <button id="mobileCrowdMoreBtn" class="btn mrc-crowd-btn" type="button" data-crowd-mode="more" aria-pressed="false">More</button>
+    </div>
+  </div>
 
   <div id="dbgStairPanel">
     <div style="color:#5eead4;font-weight:700;">COLLISION DEBUG VIEW</div>
@@ -273,6 +355,14 @@
       </div>
       <div id="geoAnchorStatus" class="geo-anchor-status" role="status" aria-live="polite">
         No GPS anchor configured yet. Stand at Store Entrance and lock GPS or enter coordinates manually.
+      </div>
+      <div id="geoAnchorPermissionBanner" class="geo-anchor-banner" role="alert" hidden>
+        <div id="geoAnchorBannerTitle" class="geo-anchor-banner-title"></div>
+        <div id="geoAnchorBannerBody" class="geo-anchor-banner-body"></div>
+        <div class="geo-anchor-banner-actions">
+          <button class="btn" id="geoAnchorRetrySensorBtn" type="button">Retry Sensors &amp; GPS</button>
+          <button class="btn active" id="geoAnchorFallbackQrBtn" type="button">Re-anchor via QR/Camera</button>
+        </div>
       </div>
       <div class="geo-anchor-fields">
         <label class="geo-anchor-field">
@@ -305,8 +395,11 @@
       <span class="loc-hud-metric">Src <strong id="locSource">qr</strong></span>
       <span class="loc-hud-metric">Drift <strong id="locDrift">0.00m</strong></span>
       <span class="loc-hud-metric">Steps <strong id="locSteps">0</strong></span>
-      <button class="btn" id="btnImuToggle" type="button" aria-pressed="false">Sensors: Off</button>
-      <button class="btn" id="btnCalibrateEntrance" type="button" aria-expanded="false" aria-controls="geoAnchorPanel">Set Current GPS as Store Entrance</button>
+      <div class="loc-hud-actions">
+        <button class="btn" id="btnImuToggle" type="button" aria-pressed="false">Sensors: Off</button>
+        <button class="btn" id="btnCalibrateEntrance" type="button" aria-expanded="false" aria-controls="geoAnchorPanel" aria-label="Set Current GPS as Store Entrance"><span class="loc-btn-full">Set Current GPS as Store Entrance</span><span class="loc-btn-short" aria-hidden="true">Set GPS Entrance</span></button>
+        <button class="btn loc-alert-pill" id="locSensorAlertBtn" type="button" hidden>Sensor Help</button>
+      </div>
     </div>
     <div class="panel controls controls-bar">
       <span class="hint-desktop"><strong>WASD / Arrows</strong> Walk • <strong>Shift</strong> Crouch •
@@ -335,9 +428,10 @@
       storeYawToCompassDeg,
       normalizeAngle,
       wrapDeg360,
+      getSensorPermissionGuidance,
     } from './assets/js/pdr.js';
     import { createMobileControls } from './assets/js/mobile-controls.js';
-    import { createMinimap } from './assets/js/minimap.js?v=20261213c';
+    import { createMinimap, isCompactViewport } from './assets/js/minimap.js?v=20261216a';
     import { createCheckoutStations } from './assets/js/checkout-station.js';
     import { createNpcShopperManager } from './assets/js/npc-shoppers.js?v=20261214a';
     import {
@@ -411,6 +505,30 @@
         .replace(/'/g, '&#39;');
     }
 
+    let _saProbeEl = null;
+    function getSafeAreaInsets() {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const pT = parseFloat(rootStyle.getPropertyValue('--sp-sat'));
+      const pR = parseFloat(rootStyle.getPropertyValue('--sp-sar'));
+      const pB = parseFloat(rootStyle.getPropertyValue('--sp-sab'));
+      const pL = parseFloat(rootStyle.getPropertyValue('--sp-sal'));
+      if (Number.isFinite(pT) && Number.isFinite(pR) && Number.isFinite(pB) && Number.isFinite(pL)) {
+        return { top: pT, right: pR, bottom: pB, left: pL };
+      }
+      if (!_saProbeEl) {
+        _saProbeEl = document.createElement('div');
+        _saProbeEl.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:var(--sp-sat) var(--sp-sar) var(--sp-sab) var(--sp-sal);';
+        document.body.appendChild(_saProbeEl);
+      }
+      const ps = getComputedStyle(_saProbeEl);
+      return {
+        top: parseFloat(ps.paddingTop) || 0,
+        right: parseFloat(ps.paddingRight) || 0,
+        bottom: parseFloat(ps.paddingBottom) || 0,
+        left: parseFloat(ps.paddingLeft) || 0,
+      };
+    }
+
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xd8dee6);
     applySubtleFog(scene, 0xd8dee6, 0.014);
@@ -459,59 +577,32 @@
       wrapEl: document.getElementById('mobileControlsWrap'),
       toggleBtn: document.getElementById('mobileControlsToggle'),
     });
+    const minimapWrapEl = document.getElementById('minimapWrap');
     const minimap = createMinimap({
-      wrapEl: document.getElementById('minimapWrap'),
+      wrapEl: minimapWrapEl,
       canvasEl: document.getElementById('minimapCanvas'),
       toggleBtn: document.getElementById('minimapToggleBtn'),
       titleEl: document.getElementById('minimapTitle'),
+      onFloorSelect: (fl) => {
+        if (typeof window.focusFloor === 'function') window.focusFloor(fl);
+      },
+      onExpandedChange: (isExp) => {
+        if (isExp && isCompactViewport()) {
+          if (typeof closeTopPopovers === 'function') closeTopPopovers();
+          const geoPanel = document.getElementById('geoAnchorPanel');
+          if (geoPanel?.classList.contains('is-open') && typeof closeGeoAnchorPanel === 'function') {
+            closeGeoAnchorPanel();
+          }
+          refreshMinimapFromState();
+        }
+      },
     });
 
-    // Responsive HUD drawer & collapsible panel controls
-    const hudRightDrawerEl = document.getElementById('hudRightDrawer');
-    const btnHudDrawerEl = document.getElementById('btnHudDrawer');
-    const btnHudDrawerCloseEl = document.getElementById('btnHudDrawerClose');
-    let mobileDrawerOpen = false;
-
-    function isMobileLayout() {
-      return window.innerWidth <= 768;
+    // Responsive HUD viewport helpers
+    function isCompactMobileHud() {
+      return window.innerWidth <= 768 || (window.innerWidth <= 920 && window.innerHeight <= 500);
     }
 
-    function syncHudDrawerBadge() {
-      if (!btnHudDrawerEl) return;
-      const cCount = Number(document.getElementById('cartCount')?.textContent || 0);
-      const lCount = Number(document.getElementById('listCount')?.textContent || 0);
-      btnHudDrawerEl.textContent = mobileDrawerOpen ? `Close (${cCount})` : `Cart ${cCount} • List ${lCount}`;
-    }
-
-    function setMobileDrawerOpen(nextOpen) {
-      mobileDrawerOpen = Boolean(nextOpen);
-      if (hudRightDrawerEl) {
-        if (isMobileLayout()) {
-          hudRightDrawerEl.classList.toggle('drawer-collapsed', !mobileDrawerOpen);
-        } else {
-          hudRightDrawerEl.classList.remove('drawer-collapsed');
-        }
-      }
-      if (btnHudDrawerEl) {
-        btnHudDrawerEl.setAttribute('aria-expanded', mobileDrawerOpen ? 'true' : 'false');
-        btnHudDrawerEl.classList.toggle('active', mobileDrawerOpen);
-        if (mobileDrawerOpen) btnHudDrawerEl.classList.remove('has-highlight');
-      }
-      syncHudDrawerBadge();
-    }
-
-    if (btnHudDrawerEl) {
-      btnHudDrawerEl.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setMobileDrawerOpen(!mobileDrawerOpen);
-      });
-    }
-    if (btnHudDrawerCloseEl) {
-      btnHudDrawerCloseEl.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setMobileDrawerOpen(false);
-      });
-    }
     document.querySelectorAll('.panel-collapse-btn[data-collapse-target]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const panel = document.getElementById(btn.dataset.collapseTarget);
@@ -521,7 +612,6 @@
         btn.textContent = collapsed ? '+' : '−';
       });
     });
-    setMobileDrawerOpen(false);
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.55));
     scene.add(new THREE.HemisphereLight(0xfffbeb, 0x334155, 0.30));
@@ -856,6 +946,7 @@
       }
 
       refreshMinimapFromState();
+      if (typeof syncLocPermissionUi === 'function') syncLocPermissionUi();
     }
 
     const urlParams = new URLSearchParams(location.search);
@@ -1087,9 +1178,15 @@
 
     const btnImuToggle = document.getElementById('btnImuToggle');
     const btnCalibrateEntrance = document.getElementById('btnCalibrateEntrance');
+    const locSensorAlertBtnEl = document.getElementById('locSensorAlertBtn');
     const geoAnchorPanelEl = document.getElementById('geoAnchorPanel');
     const geoAnchorCloseBtnEl = document.getElementById('geoAnchorCloseBtn');
     const geoAnchorStatusEl = document.getElementById('geoAnchorStatus');
+    const geoAnchorPermissionBannerEl = document.getElementById('geoAnchorPermissionBanner');
+    const geoAnchorBannerTitleEl = document.getElementById('geoAnchorBannerTitle');
+    const geoAnchorBannerBodyEl = document.getElementById('geoAnchorBannerBody');
+    const geoAnchorRetrySensorBtnEl = document.getElementById('geoAnchorRetrySensorBtn');
+    const geoAnchorFallbackQrBtnEl = document.getElementById('geoAnchorFallbackQrBtn');
     const geoOriginLatInputEl = document.getElementById('geoOriginLatInput');
     const geoOriginLonInputEl = document.getElementById('geoOriginLonInput');
     const geoBearingDegInputEl = document.getElementById('geoBearingDegInput');
@@ -1110,6 +1207,81 @@
       return false;
     }
 
+    function getLocPermissionAlertState() {
+      const diag = typeof pdr.getDiagnostics === 'function' ? pdr.getDiagnostics() : null;
+      const isSecure = window.isSecureContext !== false;
+      const reason = diag?.lastPermissionReason ?? null;
+      const gpsStatus = diag?.gpsStatus ?? pdr.gpsStatus ?? 'idle';
+      const imuBlocked = Boolean(
+        !isSecure ||
+        diag?.insecureContext ||
+        reason === 'permission_denied' ||
+        reason === 'insecure_context' ||
+        reason === 'sensors_unavailable'
+      );
+      const gpsBlocked = gpsStatus === 'denied' || gpsStatus === 'unavailable';
+      const needsBanner = imuBlocked || gpsBlocked;
+      const guidance = needsBanner
+        ? getSensorPermissionGuidance(diag || reason || 'granted', {
+            gpsStatus,
+            isSecureContext: isSecure,
+          })
+        : null;
+      return { diag, isSecure, reason, gpsStatus, imuBlocked, gpsBlocked, needsBanner, guidance };
+    }
+
+    function syncLocPermissionUi() {
+      const { needsBanner, guidance, isSecure, reason, gpsStatus } = getLocPermissionAlertState();
+      if (!locSensorAlertBtnEl) return;
+      locSensorAlertBtnEl.hidden = !needsBanner;
+      if (!needsBanner || !guidance) {
+        locSensorAlertBtnEl.removeAttribute('data-severity');
+        return;
+      }
+      locSensorAlertBtnEl.dataset.severity = guidance.severity === 'error' ? 'error' : 'warn';
+      if (!isSecure || reason === 'insecure_context') {
+        locSensorAlertBtnEl.textContent = 'HTTPS Required';
+      } else if (reason === 'permission_denied' && gpsStatus === 'denied') {
+        locSensorAlertBtnEl.textContent = 'Sensors & GPS Blocked';
+      } else if (reason === 'permission_denied') {
+        locSensorAlertBtnEl.textContent = 'Motion Blocked';
+      } else if (gpsStatus === 'denied') {
+        locSensorAlertBtnEl.textContent = 'GPS Blocked';
+      } else if (reason === 'sensors_unavailable') {
+        locSensorAlertBtnEl.textContent = 'Anchor Only';
+      } else {
+        locSensorAlertBtnEl.textContent = 'Sensor Help';
+      }
+    }
+
+    function syncGeoAnchorBanner() {
+      if (!geoAnchorPermissionBannerEl) {
+        syncLocPermissionUi();
+        return;
+      }
+      const { needsBanner, guidance } = getLocPermissionAlertState();
+      if (!needsBanner || !guidance) {
+        geoAnchorPermissionBannerEl.hidden = true;
+        geoAnchorPermissionBannerEl.removeAttribute('data-severity');
+        syncLocPermissionUi();
+        return;
+      }
+      geoAnchorPermissionBannerEl.hidden = false;
+      geoAnchorPermissionBannerEl.dataset.severity = guidance.severity === 'error' ? 'error' : 'warn';
+      if (geoAnchorBannerTitleEl) {
+        geoAnchorBannerTitleEl.textContent = guidance.title || 'Sensor Permission Needed';
+      }
+      if (geoAnchorBannerBodyEl) {
+        const steps = Array.isArray(guidance.nextSteps) ? guidance.nextSteps.filter(Boolean) : [];
+        geoAnchorBannerBodyEl.innerHTML =
+          `<div class="geo-anchor-banner-msg">${escapeHtml(guidance.message || '')}</div>` +
+          (steps.length
+            ? `<ul class="geo-anchor-banner-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`
+            : '');
+      }
+      syncLocPermissionUi();
+    }
+
     function updateSensorToggleButtonUi() {
       if (!btnImuToggle) return;
       if (!pdr.active) {
@@ -1125,6 +1297,7 @@
         btnImuToggle.classList.add('active');
         btnImuToggle.setAttribute('aria-pressed', 'true');
       }
+      syncLocPermissionUi();
     }
 
     function syncGeoAnchorPanelFields(anchor = pdr.getGeoAnchor(), statusOverride = null) {
@@ -1156,10 +1329,13 @@
 
     function openGeoAnchorPanel(statusOverride = null) {
       if (!geoAnchorPanelEl) return;
+      if (typeof closeTopPopovers === 'function') closeTopPopovers('geoAnchor');
       geoAnchorPanelEl.classList.add('is-open');
       geoAnchorPanelEl.setAttribute('aria-hidden', 'false');
       btnCalibrateEntrance?.setAttribute('aria-expanded', 'true');
       syncGeoAnchorPanelFields(pdr.getGeoAnchor(), statusOverride);
+      syncGeoAnchorBanner();
+      if (typeof syncTopOverlayState === 'function') syncTopOverlayState();
     }
 
     function closeGeoAnchorPanel() {
@@ -1168,6 +1344,7 @@
       geoAnchorPanelEl.classList.remove('is-open');
       geoAnchorPanelEl.setAttribute('aria-hidden', 'true');
       btnCalibrateEntrance?.setAttribute('aria-expanded', 'false');
+      if (typeof syncTopOverlayState === 'function') syncTopOverlayState();
     }
 
     function getActiveCompassHeadingDeg() {
@@ -1264,20 +1441,25 @@
           try { navigator.geolocation.clearWatch(gpsWatchId); } catch (_e) { }
           gpsWatchId = null;
         }
+        syncGeoAnchorBanner();
+        syncLocPermissionUi();
         if (pendingCalibrateOnNextGpsFix) {
           pendingCalibrateOnNextGpsFix = false;
-          openGeoAnchorPanel('GPS permission denied — enter Entrance Lat/Lon manually or use QR/Visual re-anchor.');
+          openGeoAnchorPanel('GPS permission denied — enter Entrance Lat/Lon manually or tap Re-anchor via QR/Camera.');
         }
         if (typeof showCartToast === 'function') {
           showCartToast('GPS permission denied — continuing with IMU & Visual/QR positioning.', 3200, true);
         }
       } else if (code === 2 || code === 3) {
         pdr.setGpsStatus('degraded', lastGpsFix?.accuracy ?? null);
+        syncGeoAnchorBanner();
         if (pendingCalibrateOnNextGpsFix && geoAnchorPanelEl?.classList.contains('is-open')) {
           syncGeoAnchorPanelFields(pdr.getGeoAnchor(), 'Waiting for GPS fix / manual entry (signal degraded or timed out).');
         }
       } else {
         pdr.setGpsStatus('unavailable', null);
+        syncGeoAnchorBanner();
+        syncLocPermissionUi();
       }
       syncShopperMarkerAndHud();
       minimap?.markDirty?.();
@@ -1286,19 +1468,22 @@
     function startGpsWatch() {
       if (warnIfInsecureContext()) {
         pdr.setGpsStatus('unavailable', null);
+        syncGeoAnchorBanner();
         syncShopperMarkerAndHud();
         return false;
       }
       if (!navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
         pdr.setGpsStatus('unavailable', null);
+        syncGeoAnchorBanner();
         syncShopperMarkerAndHud();
         return false;
       }
       if (gpsWatchId !== null) {
         return true;
       }
-      if (pdr.gpsStatus === 'idle' || pdr.gpsStatus === 'unavailable') {
+      if (pdr.gpsStatus === 'idle' || pdr.gpsStatus === 'unavailable' || pdr.gpsStatus === 'denied') {
         pdr.setGpsStatus('searching', lastGpsFix?.accuracy ?? null);
+        syncGeoAnchorBanner();
       }
       try {
         gpsWatchId = navigator.geolocation.watchPosition(
@@ -1320,6 +1505,7 @@
         return true;
       } catch (_err) {
         pdr.setGpsStatus('unavailable', null);
+        syncGeoAnchorBanner();
         syncShopperMarkerAndHud();
         return false;
       }
@@ -1480,8 +1666,41 @@
     }
 
     syncGeoAnchorPanelFields(initialGeoAnchor);
+    syncGeoAnchorBanner();
     syncShopperMarkerAndHud();
     updateSensorToggleButtonUi();
+
+    async function resolveSensorPermissionPromise(permPromise) {
+      if (!permPromise) return { granted: true, mode: pdr.mode || 'imu', reason: 'implicit' };
+      try {
+        return await permPromise;
+      } catch (_err) {
+        return { granted: false, mode: 'anchor_only', reason: 'permission_denied' };
+      }
+    }
+
+    function applySensorPermissionOutcome(permRes, { notifyOnDeny = true } = {}) {
+      pdr.syncPose({
+        floor: man.floor,
+        x: man.x,
+        y: man.y,
+        z: man.z,
+        heading: man.yaw,
+      });
+      pdr.start();
+      updateSensorToggleButtonUi();
+      syncGeoAnchorBanner();
+      syncLocPermissionUi();
+      syncShopperMarkerAndHud();
+      if (notifyOnDeny && permRes && !permRes.granted && typeof showCartToast === 'function') {
+        const msg = permRes.reason === 'insecure_context'
+          ? 'HTTPS required for mobile sensors — running in anchor_only mode.'
+          : (permRes.reason === 'sensors_unavailable'
+            ? 'Motion sensors unavailable — running in anchor_only mode. Tap Sensor Help for QR/GPS options.'
+            : 'Motion & Orientation denied — running in anchor_only mode. Tap Sensor Help to retry or use QR.');
+        showCartToast(msg, 3600, true);
+      }
+    }
 
     if (btnImuToggle) {
       btnImuToggle.addEventListener('click', async () => {
@@ -1490,21 +1709,13 @@
           const permPromise = pdr.requestSensorPermission(window);
           warnIfInsecureContext();
           startGpsWatch();
-          await permPromise;
-          pdr.syncPose({
-            floor: man.floor,
-            x: man.x,
-            y: man.y,
-            z: man.z,
-            heading: man.yaw,
-          });
-          pdr.start();
-          updateSensorToggleButtonUi();
-          syncShopperMarkerAndHud();
+          const permRes = await resolveSensorPermissionPromise(permPromise);
+          applySensorPermissionOutcome(permRes, { notifyOnDeny: true });
         } else {
           pdr.pause();
           stopGpsWatch();
           updateSensorToggleButtonUi();
+          syncGeoAnchorBanner();
           syncShopperMarkerAndHud();
         }
       });
@@ -1512,17 +1723,18 @@
 
     if (btnCalibrateEntrance) {
       btnCalibrateEntrance.addEventListener('click', async () => {
-        // Trigger iOS sensor permission synchronously inside user gesture if sensors are not yet active.
-        const permPromise = !pdr.active ? pdr.requestSensorPermission(window) : null;
+        // Trigger iOS sensor permission synchronously inside user gesture before any await.
+        const permPromise = pdr.requestSensorPermission(window);
         warnIfInsecureContext();
 
         if (lastGpsFix) {
-          if (permPromise) {
-            await permPromise;
-            if (!pdr.active) {
-              pdr.start();
-              updateSensorToggleButtonUi();
-            }
+          const permRes = await resolveSensorPermissionPromise(permPromise);
+          if (!pdr.active) {
+            applySensorPermissionOutcome(permRes, { notifyOnDeny: true });
+          } else {
+            updateSensorToggleButtonUi();
+            syncGeoAnchorBanner();
+            syncLocPermissionUi();
           }
           startGpsWatch();
           calibrateEntranceFromGps(lastGpsFix);
@@ -1552,15 +1764,38 @@
             );
           } catch (_e) { }
         }
-        if (permPromise) {
-          await permPromise;
-          if (!pdr.active) {
-            pdr.start();
-            updateSensorToggleButtonUi();
-          }
+        const permRes = await resolveSensorPermissionPromise(permPromise);
+        if (!pdr.active) {
+          applySensorPermissionOutcome(permRes, { notifyOnDeny: true });
+        } else {
+          updateSensorToggleButtonUi();
+          syncGeoAnchorBanner();
+          syncLocPermissionUi();
         }
       });
     }
+
+    locSensorAlertBtnEl?.addEventListener('click', () => {
+      openGeoAnchorPanel();
+    });
+
+    geoAnchorRetrySensorBtnEl?.addEventListener('click', async () => {
+      const permPromise = pdr.requestSensorPermission(window);
+      warnIfInsecureContext();
+      startGpsWatch();
+      const permRes = await resolveSensorPermissionPromise(permPromise);
+      applySensorPermissionOutcome(permRes, { notifyOnDeny: true });
+      syncGeoAnchorPanelFields(pdr.getGeoAnchor());
+      syncGeoAnchorBanner();
+      syncLocPermissionUi();
+    });
+
+    geoAnchorFallbackQrBtnEl?.addEventListener('click', () => {
+      closeGeoAnchorPanel();
+      if (typeof openReanchorModal === 'function') {
+        openReanchorModal();
+      }
+    });
 
     geoAnchorCloseBtnEl?.addEventListener('click', closeGeoAnchorPanel);
     geoAnchorUseGpsBtnEl?.addEventListener('click', () => {
@@ -1613,6 +1848,8 @@
       const targetFl = Number(fl) === 2 ? 2 : 1;
       document.getElementById('btnFloor1')?.classList.toggle('active', targetFl === 1);
       document.getElementById('btnFloor2')?.classList.toggle('active', targetFl === 2);
+      const charFloorBadgeEl = document.getElementById('charFloorBadge');
+      if (charFloorBadgeEl) charFloorBadgeEl.textContent = `Floor ${targetFl}`;
       activeSku = null;
       forceAimRecheck = true;
       man.vx = 0; man.vz = 0;
@@ -2032,10 +2269,10 @@
               const xStart = rackCenterX + sideSign * 0.085;
               const xEnd = rackCenterX + sideSign * 0.225;
               const xStep = (xEnd - xStart) / (rows - 1);
-              const needsFlatProxy = instSizeY < 0.045 || instSizeX < 0.040 || instSizeZ < 0.040;
-              const pw = Math.max(instSizeX + 0.008, 0.040);
-              const ph = Math.max(instSizeY + 0.008, 0.045);
-              const pd = Math.max(instSizeZ + 0.008, 0.040);
+              const needsFlatProxy = instSizeY < 0.060 || instSizeX < 0.055 || instSizeZ < 0.055;
+              const pw = Math.max(instSizeX + 0.010, 0.055);
+              const ph = Math.max(instSizeY + 0.012, 0.060);
+              const pd = Math.min(Math.max(instSizeZ + 0.010, 0.055), Math.max(0.055, zStep * 0.90));
 
               for (let r = 0; r < rows; r++) {
                 const px = xStart + r * xStep;
@@ -2576,9 +2813,6 @@
         emptyBtn.style.display = 'block';
         emptyBtn.onclick = () => reportEmptyShelf(p.sku);
       }
-      if (btnHudDrawerEl && isMobileLayout() && !mobileDrawerOpen) {
-        btnHudDrawerEl.classList.add('has-highlight');
-      }
     }
 
     function applyBackendCart(data) {
@@ -2795,18 +3029,18 @@
     function renderCart(overrideCount = null, overrideTotal = null) {
       const count = overrideCount !== null ? overrideCount : cart.reduce((s, x) => s + (x.qty || 1), 0);
       const total = overrideTotal !== null ? overrideTotal : cart.reduce((s, x) => s + x.price * (x.qty || 1), 0);
-      document.getElementById('cartCount').textContent = count;
-      document.getElementById('cartTotal').textContent = Number(total).toFixed(2);
+      const cartCountEl = document.getElementById('cartCount');
+      const cartTotalEl = document.getElementById('cartTotal');
+      if (cartCountEl) cartCountEl.textContent = count;
+      if (cartTotalEl) cartTotalEl.textContent = Number(total).toFixed(2);
       const list = document.getElementById('cartList');
       const checkoutBtn = document.getElementById('checkoutBtn');
       if (cart.length === 0) {
-        list.innerHTML = '<div style="color:#64748b;">Cart is empty.</div>';
+        if (list) list.innerHTML = '<div style="color:#64748b;">Cart is empty.</div>';
         if (checkoutBtn) checkoutBtn.style.display = 'none';
-        syncHudDrawerBadge();
         return;
       }
       if (checkoutBtn) checkoutBtn.style.display = 'block';
-      syncHudDrawerBadge();
       list.innerHTML = cart.map((c) => {
         const qty = c.qty || 1;
         const line = Number(c.price * qty).toFixed(2);
@@ -2836,6 +3070,9 @@
       if (dd) dd.style.display = 'none';
       closeTopPopovers();
       if (geoAnchorPanelEl?.classList.contains('is-open')) closeGeoAnchorPanel();
+      if (minimap?.isExpanded?.() && (isCompactViewport() || minimapWrapEl?.classList.contains('is-modal-expanded'))) {
+        minimap.setExpanded(false);
+      }
       if (document.getElementById('adminModal')?.style.display === 'flex') window.closeAdminModal();
       if (document.getElementById('qrModal')?.style.display === 'flex') window.closeQrModal();
       if (document.getElementById('ocrModal')?.style.display === 'flex') window.closeOcrModal();
@@ -2921,7 +3158,8 @@
       });
     }
 
-    let downPos = { x: 0, y: 0, pointerId: null, time: 0 };
+    let lastPointerType = 'mouse';
+    let downPos = { x: 0, y: 0, pointerId: null, pointerType: 'mouse', time: 0 };
     const rackCatalog = [];
     const instancedPickTargets = [];
     const flatPickProxyTargets = [];
@@ -2931,6 +3169,24 @@
     const hoverNdc = new THREE.Vector2();
     const hoverCardEl = document.getElementById('hoverProductCard');
     const checkoutHoverHintEl = document.getElementById('checkoutHoverHint');
+    const touchInspectCardEl = document.getElementById('touchInspectCard');
+    const ticCloseBtnEl = document.getElementById('ticCloseBtn');
+    const ticNameEl = document.getElementById('ticName');
+    const ticPriceEl = document.getElementById('ticPrice');
+    const ticCategoryEl = document.getElementById('ticCategory');
+    const ticLocationEl = document.getElementById('ticLocation');
+    const ticStockBadgeEl = document.getElementById('ticStockBadge');
+    const ticProductActionsEl = document.getElementById('ticProductActions');
+    const ticAddCartBtnEl = document.getElementById('ticAddCartBtn');
+    const ticAddListBtnEl = document.getElementById('ticAddListBtn');
+    const ticAlternativesWrapEl = document.getElementById('ticAlternativesWrap');
+    const ticCheckoutSummaryEl = document.getElementById('ticCheckoutSummary');
+    const ticCheckoutActionsEl = document.getElementById('ticCheckoutActions');
+    const ticCheckoutConfirmBtnEl = document.getElementById('ticCheckoutConfirmBtn');
+    const ticCheckoutCancelBtnEl = document.getElementById('ticCheckoutCancelBtn');
+    let touchInspectMode = '';
+    let activeInspectMeta = null;
+    let activeInspectCheckoutFloor = 1;
     const hpcNameEl = document.getElementById('hpcName');
     const hpcPriceEl = document.getElementById('hpcPrice');
     const hpcCategoryEl = document.getElementById('hpcCategory');
@@ -2957,6 +3213,10 @@
     const checklistBtnEl = document.getElementById('checklistBtn');
     const checklistDrawerEl = document.getElementById('checklistDrawer');
     const checklistItemsEl = document.getElementById('checklistItems');
+    const hudSearchWrapEl = document.getElementById('hudSearchWrap');
+    const mobileSearchToggleBtnEl = document.getElementById('mobileSearchToggleBtn');
+    const mobileSearchCloseBtnEl = document.getElementById('mobileSearchCloseBtn');
+    const spSheetBackdropEl = document.getElementById('spSheetBackdrop');
     const productSearchInputEl = document.getElementById('productSearchInput');
     const productSearchResultsEl = document.getElementById('productSearchResults');
 
@@ -3342,6 +3602,13 @@
       if (hoverCardEl && hoverCardEl.style.display === 'block' && lastHoveredMeta) {
         renderHoverCardStock(lastHoveredMeta);
       }
+      if (touchInspectCardEl && touchInspectCardEl.style.display === 'block') {
+        if (touchInspectMode === 'product' && activeInspectMeta) {
+          openTouchInspectCard(activeInspectMeta);
+        } else if (touchInspectMode === 'checkout') {
+          openTouchCheckoutCard(activeInspectCheckoutFloor);
+        }
+      }
       if (productSearchResultsEl && productSearchResultsEl.style.display === 'block') {
         const activeQuery = String(productSearchInputEl?.value || '').trim() || lastSearchQuery;
         if (activeQuery) renderProductSearchResults(activeQuery);
@@ -3661,7 +3928,11 @@
       miniCartSummary.count = totalQty;
       miniCartSummary.total = totalPrice;
       checkoutStations?.setCartSummary?.(miniCartSummary.count, miniCartSummary.total);
-      if (miniCartBtnEl) miniCartBtnEl.textContent = `Cart (${totalQty}) • ₹${totalPrice.toFixed(0)}`;
+      if (miniCartBtnEl) {
+        miniCartBtnEl.textContent = isCompactMobileHud() && window.innerWidth <= 480
+          ? `Cart (${totalQty})`
+          : `Cart (${totalQty}) • ₹${totalPrice.toFixed(0)}`;
+      }
       if (miniCartTotalEl) miniCartTotalEl.textContent = `₹${totalPrice.toFixed(0)}`;
       if (!miniCartItemsEl) return;
       if (!arr.length) {
@@ -3675,10 +3946,10 @@
             <div style="color:#94a3b8;font-size:10.5px;">Floor ${it.floor} • ${escapeHtml(it.rack)} • S${it.shelf} • ₹${it.price}</div>
           </div>
           <div style="display:flex;align-items:center;gap:4px;">
-            <button class="btn" type="button" data-mc-dec="${escapeHtml(it.key)}" style="padding:1px 6px;font-size:11px;">−</button>
+            <button class="btn sp-mc-btn" type="button" data-mc-dec="${escapeHtml(it.key)}">−</button>
             <span style="min-width:16px;text-align:center;font-weight:700;color:#fff;">${it.qty}</span>
-            <button class="btn" type="button" data-mc-inc="${escapeHtml(it.key)}" style="padding:1px 6px;font-size:11px;">+</button>
-            <button class="btn btn-danger" type="button" data-mc-del="${escapeHtml(it.key)}" style="padding:1px 5px;font-size:10.5px;">✕</button>
+            <button class="btn sp-mc-btn" type="button" data-mc-inc="${escapeHtml(it.key)}">+</button>
+            <button class="btn btn-danger sp-mc-btn sp-mc-del" type="button" data-mc-del="${escapeHtml(it.key)}">✕</button>
           </div>
         </div>
       `).join('');
@@ -3727,9 +3998,108 @@
     }
     saveAndRenderMiniCart();
 
-    function closeTopPopovers(except = '') {
-      if (except !== 'search' && productSearchResultsEl) {
+    function syncTopOverlayState() {
+      const checklistOpen = checklistDrawerEl?.style.display === 'block';
+      const cartOpen = miniCartDrawerEl?.style.display === 'block';
+      const geoOpen = Boolean(geoAnchorPanelEl?.classList.contains('is-open'));
+      const searchOpen = productSearchResultsEl?.style.display === 'block';
+      const searchBarExpanded = Boolean(hudSearchWrapEl?.classList.contains('is-search-open'));
+      const compact = isCompactMobileHud();
+      const compactGeo = compact || (typeof isCompactViewport === 'function' && isCompactViewport());
+      const anySheetOpen = (compact && (checklistOpen || cartOpen)) || (compactGeo && geoOpen);
+      if (spSheetBackdropEl) {
+        spSheetBackdropEl.classList.toggle('is-visible', anySheetOpen);
+        spSheetBackdropEl.setAttribute('aria-hidden', anySheetOpen ? 'false' : 'true');
+      }
+      document.body.classList.toggle(
+        'sp-top-overlay-open',
+        (compact && (checklistOpen || cartOpen || searchOpen || searchBarExpanded)) || (compactGeo && geoOpen)
+      );
+    }
+
+    function setMobileSearchOpen(nextOpen) {
+      const open = Boolean(nextOpen) && isCompactMobileHud();
+      if (hudSearchWrapEl) {
+        hudSearchWrapEl.classList.toggle('is-search-open', open);
+      }
+      if (mobileSearchToggleBtnEl) {
+        mobileSearchToggleBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (!open && productSearchResultsEl) {
         productSearchResultsEl.style.display = 'none';
+      }
+      syncTopOverlayState();
+      if (open && productSearchInputEl) {
+        requestAnimationFrame(() => productSearchInputEl.focus());
+      }
+    }
+
+    function positionDrawerForViewport(drawerEl, anchorBtnEl, alignRightFallback) {
+      if (!drawerEl) return;
+      if (isCompactMobileHud()) {
+        drawerEl.classList.add('sp-bottom-sheet');
+        drawerEl.style.top = '';
+        drawerEl.style.bottom = '';
+        drawerEl.style.left = '';
+        drawerEl.style.right = '';
+        drawerEl.style.maxHeight = '';
+        drawerEl.style.display = 'block';
+        return;
+      }
+      drawerEl.classList.remove('sp-bottom-sheet');
+      const rect = anchorBtnEl?.getBoundingClientRect();
+      const sa = getSafeAreaInsets();
+      const minLeft = Math.max(8, Math.ceil(sa.left));
+      const minTop = Math.max(8, Math.ceil(sa.top));
+      const maxBottomPad = Math.max(8, Math.ceil(sa.bottom));
+      const maxAllowedTop = Math.max(minTop, window.innerHeight - maxBottomPad - 80);
+      const top = rect ? Math.min(Math.max(minTop, Math.round(rect.bottom + 8)), maxAllowedTop) : 56;
+      const availH = Math.max(80, window.innerHeight - top - maxBottomPad);
+      drawerEl.style.bottom = '';
+      drawerEl.style.top = `${top}px`;
+      drawerEl.style.maxHeight = `${Math.min(Math.round(window.innerHeight * 0.7), availH)}px`;
+      if (alignRightFallback) {
+        drawerEl.style.right = `${Math.max(14, Math.ceil(sa.right))}px`;
+        drawerEl.style.left = 'auto';
+        drawerEl.style.display = 'block';
+      } else {
+        drawerEl.style.left = `${minLeft}px`;
+        drawerEl.style.right = 'auto';
+        drawerEl.style.display = 'block';
+        if (rect) {
+          const actualW = drawerEl.offsetWidth || Math.min(300, window.innerWidth - 16 - sa.left - sa.right);
+          const maxLeft = Math.max(minLeft, window.innerWidth - actualW - Math.max(14, Math.ceil(sa.right)));
+          const left = Math.max(minLeft, Math.min(maxLeft, rect.right - actualW));
+          drawerEl.style.left = `${Math.round(left)}px`;
+        }
+      }
+    }
+
+    function syncOpenDrawersLayout() {
+      if (!isCompactMobileHud() && hudSearchWrapEl?.classList.contains('is-search-open')) {
+        hudSearchWrapEl.classList.remove('is-search-open');
+        mobileSearchToggleBtnEl?.setAttribute('aria-expanded', 'false');
+      }
+      if (checklistDrawerEl?.style.display === 'block') {
+        positionDrawerForViewport(checklistDrawerEl, checklistBtnEl, false);
+      } else {
+        checklistDrawerEl?.classList.toggle('sp-bottom-sheet', isCompactMobileHud());
+      }
+      if (miniCartDrawerEl?.style.display === 'block') {
+        positionDrawerForViewport(miniCartDrawerEl, miniCartBtnEl, true);
+      } else {
+        miniCartDrawerEl?.classList.toggle('sp-bottom-sheet', isCompactMobileHud());
+      }
+      syncTopOverlayState();
+    }
+
+    function closeTopPopovers(except = '') {
+      if (except !== 'search') {
+        if (productSearchResultsEl) productSearchResultsEl.style.display = 'none';
+        if (hudSearchWrapEl?.classList.contains('is-search-open')) {
+          hudSearchWrapEl.classList.remove('is-search-open');
+          mobileSearchToggleBtnEl?.setAttribute('aria-expanded', 'false');
+        }
       }
       if (except !== 'checklist' && checklistDrawerEl) {
         checklistDrawerEl.style.display = 'none';
@@ -3739,23 +4109,46 @@
         miniCartDrawerEl.style.display = 'none';
         miniCartBtnEl?.setAttribute('aria-expanded', 'false');
       }
+      if (except !== 'geoAnchor' && geoAnchorPanelEl?.classList.contains('is-open')) {
+        closeGeoAnchorPanel();
+      }
+      if (except !== 'touchInspect') {
+        closeTouchInspectCard();
+      }
+      syncTopOverlayState();
     }
+
+    spSheetBackdropEl?.addEventListener('click', () => {
+      closeTopPopovers();
+    });
+
+    mobileSearchToggleBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !hudSearchWrapEl?.classList.contains('is-search-open');
+      if (willOpen) closeTopPopovers('search');
+      setMobileSearchOpen(willOpen);
+    });
+
+    mobileSearchCloseBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMobileSearchOpen(false);
+    });
 
     miniCartBtnEl?.addEventListener('click', () => {
       const open = miniCartDrawerEl.style.display !== 'block';
       if (open) {
         closeTopPopovers('cart');
-        const rect = miniCartBtnEl.getBoundingClientRect();
-        miniCartDrawerEl.style.top = `${Math.round(rect.bottom + 8)}px`;
-        miniCartDrawerEl.style.right = '14px';
-        miniCartDrawerEl.style.left = 'auto';
+        positionDrawerForViewport(miniCartDrawerEl, miniCartBtnEl, true);
+      } else {
+        miniCartDrawerEl.style.display = 'none';
       }
-      miniCartDrawerEl.style.display = open ? 'block' : 'none';
       miniCartBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      syncTopOverlayState();
     });
     document.getElementById('miniCartCloseBtn')?.addEventListener('click', () => {
       miniCartDrawerEl.style.display = 'none';
       miniCartBtnEl?.setAttribute('aria-expanded', 'false');
+      syncTopOverlayState();
     });
     document.getElementById('miniCartClearBtn')?.addEventListener('click', () => {
       for (const [key, x] of miniCart.entries()) {
@@ -3885,7 +4278,7 @@
               </div>
               <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
                 <span data-cl-stock-wrap="${escapeHtml(it.key)}">${renderStockBadgeHtml(getProductStock(it.key), 'sp-cl-stock-badge')}</span>
-                <button class="btn btn-danger" type="button" data-cl-del="${escapeHtml(it.key)}" style="padding:1px 6px;font-size:10.5px;">✕</button>
+                <button class="btn btn-danger sp-cl-del-btn" type="button" data-cl-del="${escapeHtml(it.key)}">✕</button>
               </div>
             </div>
           `;
@@ -3988,19 +4381,17 @@
       const open = checklistDrawerEl.style.display !== 'block';
       if (open) {
         closeTopPopovers('checklist');
-        const rect = checklistBtnEl.getBoundingClientRect();
-        const drawerW = 300;
-        const left = Math.max(8, Math.min(window.innerWidth - drawerW - 14, rect.right - drawerW));
-        checklistDrawerEl.style.top = `${Math.round(rect.bottom + 8)}px`;
-        checklistDrawerEl.style.left = `${Math.round(left)}px`;
-        checklistDrawerEl.style.right = 'auto';
+        positionDrawerForViewport(checklistDrawerEl, checklistBtnEl, false);
+      } else {
+        checklistDrawerEl.style.display = 'none';
       }
-      checklistDrawerEl.style.display = open ? 'block' : 'none';
       checklistBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      syncTopOverlayState();
     });
     document.getElementById('checklistCloseBtn')?.addEventListener('click', () => {
       checklistDrawerEl.style.display = 'none';
       checklistBtnEl?.setAttribute('aria-expanded', 'false');
+      syncTopOverlayState();
     });
     document.getElementById('checklistClearBtn')?.addEventListener('click', () => {
       shoppingChecklist.clear();
@@ -4178,6 +4569,7 @@
       if (!q) {
         productSearchResultsEl.style.display = 'none';
         productSearchResultsEl.innerHTML = '';
+        syncTopOverlayState();
         return [];
       }
       const matches = rackCatalog
@@ -4201,6 +4593,7 @@
       if (!matches.length) {
         productSearchResultsEl.innerHTML = '<div style="padding:8px 10px;font-size:12px;color:#94a3b8;">No matching products found.</div>';
         productSearchResultsEl.style.display = 'block';
+        syncTopOverlayState();
         return [];
       }
       productSearchResultsEl.innerHTML = matches.map((it, idx) => {
@@ -4235,13 +4628,14 @@
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
               ${renderStockBadgeHtml(stock, 'sp-sr-stock-badge')}
               <span style="font-size:11.5px;font-weight:700;color:#fde68a;">₹${it.price}</span>
-              <button type="button" data-sr-add-list="${idx}" style="font-size:10.5px;padding:2px 6px;border:none;border-radius:4px;background:#0f766e;color:#f0fdfa;font-weight:600;cursor:pointer;">+ List</button>
+              <button type="button" class="sp-sr-add-btn" data-sr-add-list="${idx}">+ List</button>
             </div>
           </div>
           ${altHtml}
         `;
       }).join('');
       productSearchResultsEl.style.display = 'block';
+      syncTopOverlayState();
       productSearchResultsEl.querySelectorAll('.sp-alt-item').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
@@ -4275,6 +4669,8 @@
             if (productSearchInputEl) productSearchInputEl.value = '';
             lastSearchQuery = '';
             productSearchResultsEl.style.display = 'none';
+            if (isCompactMobileHud()) setMobileSearchOpen(false);
+            else syncTopOverlayState();
           } else {
             recordSkuTelemetry(item.key, { stockoutHits: 1 });
             showCartToast(`"${item.name}" is out of stock — choose a similar in-stock alternative below`, 2400, true);
@@ -4289,6 +4685,11 @@
       renderProductSearchResults(e.target.value);
     });
     productSearchInputEl?.addEventListener('focus', () => {
+      if (isCompactMobileHud() && hudSearchWrapEl && !hudSearchWrapEl.classList.contains('is-search-open')) {
+        hudSearchWrapEl.classList.add('is-search-open');
+        mobileSearchToggleBtnEl?.setAttribute('aria-expanded', 'true');
+        syncTopOverlayState();
+      }
       if (String(productSearchInputEl.value || '').trim()) {
         closeTopPopovers('search');
         renderProductSearchResults(productSearchInputEl.value);
@@ -4304,6 +4705,8 @@
             productSearchInputEl.value = '';
             lastSearchQuery = '';
             productSearchResultsEl.style.display = 'none';
+            if (isCompactMobileHud()) setMobileSearchOpen(false);
+            else syncTopOverlayState();
           } else {
             recordSkuTelemetry(matches[0].key, { stockoutHits: 1 });
             showCartToast(`"${matches[0].name}" is out of stock — choose a similar in-stock alternative below`, 2400, true);
@@ -4311,12 +4714,19 @@
         }
       } else if (e.key === 'Escape') {
         productSearchResultsEl.style.display = 'none';
+        if (isCompactMobileHud()) setMobileSearchOpen(false);
+        else syncTopOverlayState();
         productSearchInputEl.blur();
       }
     });
     document.addEventListener('click', (e) => {
-      if (!e.target.closest?.('#hudSearchWrap') && productSearchResultsEl) {
-        productSearchResultsEl.style.display = 'none';
+      if (!e.target.closest?.('#hudSearchWrap') && !e.target.closest?.('#mobileSearchToggleBtn')) {
+        if (productSearchResultsEl) productSearchResultsEl.style.display = 'none';
+        if (hudSearchWrapEl?.classList.contains('is-search-open')) {
+          hudSearchWrapEl.classList.remove('is-search-open');
+          mobileSearchToggleBtnEl?.setAttribute('aria-expanded', 'false');
+        }
+        syncTopOverlayState();
       }
     });
 
@@ -4372,6 +4782,32 @@
     let listScanPreviewUrl = null;
     let listScanMatchedEntries = [];
     let listScanOcrToken = 0;
+    let listScanCamToken = 0;
+    let listScanCamStarting = false;
+
+    async function requestRearCameraStream() {
+      const primaryConstraints = {
+        video: {
+          facingMode: { ideal: 'environment' },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+      };
+      try {
+        return await navigator.mediaDevices.getUserMedia(primaryConstraints);
+      } catch (err) {
+        const errName = String(err?.name || '');
+        if (
+          errName === 'NotAllowedError' ||
+          errName === 'PermissionDeniedError' ||
+          errName === 'SecurityError' ||
+          errName === 'AbortError'
+        ) {
+          throw err;
+        }
+        return await navigator.mediaDevices.getUserMedia({ video: true });
+      }
+    }
 
     function normalizeScanText(str) {
       return String(str || '')
@@ -4667,13 +5103,13 @@
           const m = entry.meta;
           const pct = Math.round(entry.score * 100);
           return `
-            <label style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #1e293b;cursor:pointer;">
-              <input type="checkbox" data-ls-idx="${idx}" checked style="accent-color:#14b8a6;width:15px;height:15px;flex-shrink:0;" />
-              <div style="min-width:0;flex:1;">
-                <div style="color:#f8fafc;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.name)}</div>
-                <div style="color:#94a3b8;font-size:10.5px;">Floor ${m.floor} • ${escapeHtml(m.rack)} (${escapeHtml(m.side || '')}) • S${m.shelf} • ${pct}% match</div>
+            <label class="list-scan-match-row">
+              <input type="checkbox" class="list-scan-match-cb" data-ls-idx="${idx}" checked />
+              <div class="list-scan-match-info">
+                <div class="list-scan-match-name">${escapeHtml(m.name)}</div>
+                <div class="list-scan-match-meta">Floor ${m.floor} • ${escapeHtml(m.rack)} (${escapeHtml(m.side || '')}) • S${m.shelf} • ${pct}% match</div>
               </div>
-              <span style="color:#fde68a;font-weight:700;flex-shrink:0;">₹${Number(m.price).toFixed(0)}</span>
+              <span class="list-scan-match-price">₹${Number(m.price).toFixed(0)}</span>
             </label>
           `;
         }).join('');
@@ -4804,13 +5240,30 @@
       }
     }
 
+    function revokeListScanPreviewUrl() {
+      if (listScanPreviewUrl) {
+        URL.revokeObjectURL(listScanPreviewUrl);
+        listScanPreviewUrl = null;
+      }
+    }
+
     function stopListScanCamera() {
+      listScanCamToken++;
+      listScanCamStarting = false;
       if (listScanVideoEl) {
+        const vidStream = listScanVideoEl.srcObject;
+        if (vidStream && typeof vidStream.getTracks === 'function') {
+          vidStream.getTracks().forEach((t) => {
+            try { t.stop(); } catch (_e) { }
+          });
+        }
         listScanVideoEl.srcObject = null;
         listScanVideoEl.style.display = 'none';
       }
       if (listScanStream) {
-        listScanStream.getTracks().forEach((t) => t.stop());
+        listScanStream.getTracks().forEach((t) => {
+          try { t.stop(); } catch (_e) { }
+        });
         listScanStream = null;
       }
       if (listScanCaptureBtnEl) listScanCaptureBtnEl.disabled = true;
@@ -4834,6 +5287,11 @@
       listScanModalOpen = false;
       listScanOcrToken++;
       stopListScanCamera();
+      revokeListScanPreviewUrl();
+      if (listScanPreviewEl) {
+        listScanPreviewEl.removeAttribute('src');
+        listScanPreviewEl.style.display = 'none';
+      }
       if (listScannerModalEl) listScannerModalEl.style.display = 'none';
     }
 
@@ -4856,7 +5314,7 @@
       ev.target.value = '';
       stopListScanCamera();
       if (listScanPreviewEl) {
-        if (listScanPreviewUrl) URL.revokeObjectURL(listScanPreviewUrl);
+        revokeListScanPreviewUrl();
         listScanPreviewUrl = URL.createObjectURL(file);
         listScanPreviewEl.src = listScanPreviewUrl;
         listScanPreviewEl.style.display = 'block';
@@ -4865,29 +5323,62 @@
     });
 
     listScanCamStartBtnEl?.addEventListener('click', async () => {
+      if (warnIfInsecureContext()) {
+        if (listScanCaptureBtnEl) listScanCaptureBtnEl.disabled = true;
+        setListScanStatus('HTTPS required for live camera. Upload an image or type items below.', '#fbbf24');
+        return;
+      }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         if (listScanCaptureBtnEl) listScanCaptureBtnEl.disabled = true;
         setListScanStatus('Camera unavailable in this browser. Upload an image or type items below.', '#fbbf24');
         return;
       }
+      stopListScanCamera();
+      const camToken = ++listScanCamToken;
+      listScanCamStarting = true;
       setListScanStatus('Requesting camera access...', '#fbbf24');
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-        if (!listScanModalOpen) {
-          stream.getTracks().forEach((t) => t.stop());
+        const stream = await requestRearCameraStream();
+        const isBackgrounded = document.visibilityState === 'hidden' || document.hidden;
+        if (camToken === listScanCamToken) {
+          listScanCamStarting = false;
+        }
+        if (!listScanModalOpen || isBackgrounded || camToken !== listScanCamToken) {
+          stream?.getTracks?.().forEach((t) => {
+            try { t.stop(); } catch (_e) { }
+          });
+          if (listScanModalOpen && isBackgrounded && camToken === listScanCamToken) {
+            stopListScanCamera();
+            setListScanStatus('Camera paused while backgrounded — tap Open/Start Camera to resume', '#fbbf24');
+          }
           return;
         }
-        stopListScanCamera();
         listScanStream = stream;
+        if (listScanPreviewEl) {
+          listScanPreviewEl.style.display = 'none';
+        }
         if (listScanVideoEl) {
           listScanVideoEl.srcObject = listScanStream;
           listScanVideoEl.style.display = 'block';
+          listScanVideoEl.play?.().catch(() => {});
         }
         if (listScanCaptureBtnEl) listScanCaptureBtnEl.disabled = false;
         setListScanStatus('Camera active — point at your shopping list and click Capture Photo.', '#34d399');
       } catch (_err) {
+        const isBackgrounded = document.visibilityState === 'hidden' || document.hidden;
+        const staleOrClosed = camToken !== listScanCamToken || !listScanModalOpen;
+        if (camToken === listScanCamToken) {
+          listScanCamStarting = false;
+        }
+        if (staleOrClosed) {
+          return;
+        }
         stopListScanCamera();
-        setListScanStatus('Camera permission denied or unavailable. Upload an image or type items below.', '#fbbf24');
+        if (isBackgrounded) {
+          setListScanStatus('Camera paused while backgrounded — tap Open/Start Camera to resume', '#fbbf24');
+        } else {
+          setListScanStatus('Camera permission denied or unavailable. Upload an image or type items below.', '#fbbf24');
+        }
       }
     });
 
@@ -4900,13 +5391,11 @@
       listScanCanvasEl.height = listScanVideoEl.videoHeight;
       listScanCanvasEl.getContext('2d').drawImage(listScanVideoEl, 0, 0);
       if (listScanPreviewEl) {
-        if (listScanPreviewUrl) {
-          URL.revokeObjectURL(listScanPreviewUrl);
-          listScanPreviewUrl = null;
-        }
+        revokeListScanPreviewUrl();
         listScanPreviewEl.src = listScanCanvasEl.toDataURL('image/png');
         listScanPreviewEl.style.display = 'block';
       }
+      stopListScanCamera();
       runListScannerOcr(listScanCanvasEl);
     });
 
@@ -4957,6 +5446,8 @@
     let reanchorSelectedHypothesis = null;
     let reanchorSelectedMeta = null;
     let reanchorOcrToken = 0;
+    let reanchorCamToken = 0;
+    let reanchorCamStarting = false;
     let reanchorLastVisualQuery = null;
     let visualViewpointIndex = null;
     let reanchorQrScanTimer = null;
@@ -6132,16 +6623,54 @@
     }
 
     function stopReanchorCamera() {
+      reanchorCamToken++;
+      reanchorCamStarting = false;
       stopReanchorQrScanLoop();
       if (reanchorVideoEl) {
+        const vidStream = reanchorVideoEl.srcObject;
+        if (vidStream && typeof vidStream.getTracks === 'function') {
+          vidStream.getTracks().forEach((t) => {
+            try { t.stop(); } catch (_e) { }
+          });
+        }
         reanchorVideoEl.srcObject = null;
         reanchorVideoEl.style.display = 'none';
       }
       if (reanchorStream) {
-        reanchorStream.getTracks().forEach((t) => t.stop());
+        reanchorStream.getTracks().forEach((t) => {
+          try { t.stop(); } catch (_e) { }
+        });
         reanchorStream = null;
       }
       if (reanchorCaptureBtnEl) reanchorCaptureBtnEl.disabled = true;
+    }
+
+    function handleCameraLifecyclePause() {
+      const listCamWasActive = Boolean(
+        listScanCamStarting ||
+        listScanStream ||
+        listScanVideoEl?.srcObject?.getTracks?.().some((t) => t.readyState === 'live')
+      );
+      const reanchorCamWasActive = Boolean(
+        reanchorCamStarting ||
+        reanchorStream ||
+        reanchorVideoEl?.srcObject?.getTracks?.().some((t) => t.readyState === 'live')
+      );
+
+      stopListScanCamera();
+      stopReanchorCamera();
+
+      if (listCamWasActive && listScanModalOpen) {
+        setListScanStatus('Camera paused while backgrounded — tap Open/Start Camera to resume', '#fbbf24');
+      }
+      if (reanchorCamWasActive && reanchorModalOpen) {
+        if (getQrBarcodeDetector()) {
+          setReanchorQrScanState('idle', 'QR Scan: Paused');
+        } else {
+          setReanchorQrScanState('unsupported', 'QR: Manual / Quick Chips');
+        }
+        setReanchorStatus('Camera paused while backgrounded — tap Open/Start Camera to resume', '#fbbf24');
+      }
     }
 
     function openReanchorModal() {
@@ -6614,18 +7143,39 @@
         setReanchorStatus('Camera unavailable in this browser. Upload a store photo, pick a QR anchor, or type text cues below.', '#fbbf24');
         return;
       }
+      stopReanchorCamera();
+      const camToken = ++reanchorCamToken;
+      reanchorCamStarting = true;
       setReanchorStatus('Requesting camera access...', '#fbbf24');
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
-        if (!reanchorModalOpen) {
-          stream.getTracks().forEach((t) => t.stop());
+        const stream = await requestRearCameraStream();
+        const isBackgrounded = document.visibilityState === 'hidden' || document.hidden;
+        if (camToken === reanchorCamToken) {
+          reanchorCamStarting = false;
+        }
+        if (!reanchorModalOpen || isBackgrounded || camToken !== reanchorCamToken) {
+          stream?.getTracks?.().forEach((t) => {
+            try { t.stop(); } catch (_e) { }
+          });
+          if (reanchorModalOpen && isBackgrounded && camToken === reanchorCamToken) {
+            stopReanchorCamera();
+            if (getQrBarcodeDetector()) {
+              setReanchorQrScanState('idle', 'QR Scan: Paused');
+            } else {
+              setReanchorQrScanState('unsupported', 'QR: Manual / Quick Chips');
+            }
+            setReanchorStatus('Camera paused while backgrounded — tap Open/Start Camera to resume', '#fbbf24');
+          }
           return;
         }
-        stopReanchorCamera();
         reanchorStream = stream;
+        if (reanchorPreviewEl) {
+          reanchorPreviewEl.style.display = 'none';
+        }
         if (reanchorVideoEl) {
           reanchorVideoEl.srcObject = reanchorStream;
           reanchorVideoEl.style.display = 'block';
+          reanchorVideoEl.play?.().catch(() => {});
         }
         if (reanchorCaptureBtnEl) reanchorCaptureBtnEl.disabled = false;
         if (getQrBarcodeDetector()) {
@@ -6637,8 +7187,25 @@
           setReanchorStatus('Camera active — point at an aisle, sign, or shelf and click Capture Photo (or use Quick QR Anchors).', '#34d399');
         }
       } catch (_err) {
+        const isBackgrounded = document.visibilityState === 'hidden' || document.hidden;
+        const staleOrClosed = camToken !== reanchorCamToken || !reanchorModalOpen;
+        if (camToken === reanchorCamToken) {
+          reanchorCamStarting = false;
+        }
+        if (staleOrClosed) {
+          return;
+        }
         stopReanchorCamera();
-        setReanchorStatus('Camera permission denied or unavailable. Upload a store photo, pick a QR anchor, or type text cues below.', '#fbbf24');
+        if (isBackgrounded) {
+          if (getQrBarcodeDetector()) {
+            setReanchorQrScanState('idle', 'QR Scan: Paused');
+          } else {
+            setReanchorQrScanState('unsupported', 'QR: Manual / Quick Chips');
+          }
+          setReanchorStatus('Camera paused while backgrounded — tap Open/Start Camera to resume', '#fbbf24');
+        } else {
+          setReanchorStatus('Camera permission denied or unavailable. Upload a store photo, pick a QR anchor, or type text cues below.', '#fbbf24');
+        }
       }
     });
 
@@ -6695,6 +7262,199 @@
     const CHECKOUT_INTERACT_MAX_DIST = 4.0;
     const _chkFloorTargets = [];
 
+    function closeTouchInspectCard() {
+      touchInspectMode = '';
+      activeInspectMeta = null;
+      if (!touchInspectCardEl) return;
+      touchInspectCardEl.classList.remove('is-open');
+      touchInspectCardEl.style.display = 'none';
+      touchInspectCardEl.setAttribute('aria-hidden', 'true');
+      touchInspectCardEl.dataset.inspectMode = '';
+      delete touchInspectCardEl.dataset.productKey;
+      delete touchInspectCardEl.dataset.checkoutFloor;
+    }
+
+    function openTouchInspectCard(meta) {
+      if (!touchInspectCardEl || !meta || !meta.key) return;
+      const catalogMeta = rackCatalog.find((x) => x.key === meta.key) || meta;
+      closeTopPopovers('touchInspect');
+      hideProductHoverCard();
+      hideCheckoutHoverHint();
+
+      touchInspectMode = 'product';
+      activeInspectMeta = catalogMeta;
+      touchInspectCardEl.dataset.inspectMode = 'product';
+      touchInspectCardEl.dataset.productKey = String(catalogMeta.key);
+      delete touchInspectCardEl.dataset.checkoutFloor;
+      touchInspectCardEl.setAttribute('aria-hidden', 'false');
+      touchInspectCardEl.classList.add('is-open');
+      touchInspectCardEl.style.display = 'block';
+
+      if (ticNameEl) ticNameEl.textContent = catalogMeta.name || '';
+      if (ticPriceEl) {
+        ticPriceEl.textContent = `₹${Number(catalogMeta.price || 0).toFixed(0)}`;
+        ticPriceEl.style.display = '';
+      }
+      if (ticCategoryEl) {
+        ticCategoryEl.textContent = catalogMeta.category || '';
+        ticCategoryEl.style.display = '';
+      }
+      if (ticLocationEl) {
+        ticLocationEl.textContent = `Floor ${catalogMeta.floor} • ${catalogMeta.rack} (${catalogMeta.side}) • Shelf ${catalogMeta.shelf} • Slot ${catalogMeta.slot}`;
+      }
+
+      const stock = getProductStock(catalogMeta);
+      const info = getStockBadgeInfo(stock);
+      if (ticStockBadgeEl) {
+        ticStockBadgeEl.style.display = 'inline-flex';
+        ticStockBadgeEl.textContent = info.label;
+        ticStockBadgeEl.dataset.stockState = info.state;
+        ticStockBadgeEl.style.background = info.bg;
+        ticStockBadgeEl.style.border = `1px solid ${info.border}`;
+        ticStockBadgeEl.style.color = info.color;
+      }
+
+      if (ticProductActionsEl) ticProductActionsEl.style.display = 'flex';
+      if (ticAddCartBtnEl) {
+        if (stock > 0) {
+          ticAddCartBtnEl.disabled = false;
+          ticAddCartBtnEl.textContent = 'Add to Cart';
+        } else {
+          ticAddCartBtnEl.disabled = true;
+          ticAddCartBtnEl.textContent = 'Out of Stock';
+        }
+      }
+      if (ticAddListBtnEl) {
+        ticAddListBtnEl.style.display = stock > 0 ? '' : 'none';
+        ticAddListBtnEl.disabled = stock <= 0;
+      }
+
+      if (ticCheckoutSummaryEl) {
+        ticCheckoutSummaryEl.style.display = 'none';
+        ticCheckoutSummaryEl.innerHTML = '';
+      }
+      if (ticCheckoutActionsEl) ticCheckoutActionsEl.style.display = 'none';
+
+      if (ticAlternativesWrapEl) {
+        if (stock === 0) {
+          const alts = findSimilarInStockProducts(catalogMeta, 4);
+          ticAlternativesWrapEl.style.display = 'block';
+          ticAlternativesWrapEl.innerHTML = `
+            <div class="tic-alt-title" style="font-size:11px;font-weight:700;color:#5eead4;letter-spacing:0.02em;margin-bottom:6px;">Similar In-Stock Alternatives</div>
+            ${alts.length > 0 ? alts.map((alt) => {
+              const altStock = getProductStock(alt.key);
+              return `
+                <div class="tic-alt-item" data-tic-alt-key="${escapeHtml(alt.key)}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;margin-top:5px;border-radius:8px;border:1px solid #1e293b;background:rgba(2,6,23,0.75);">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:12px;font-weight:600;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(alt.name)}</div>
+                    <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">Floor ${alt.floor} • ${escapeHtml(alt.rack)} • ₹${Number(alt.price).toFixed(0)}</div>
+                    <div style="margin-top:3px;">${renderStockBadgeHtml(altStock)}</div>
+                  </div>
+                  <button type="button" class="btn active tic-alt-add-btn" data-tic-alt-add="${escapeHtml(alt.key)}" style="min-width:44px;min-height:44px;flex-shrink:0;">+ Cart</button>
+                </div>
+              `;
+            }).join('') : '<div style="font-size:11.5px;color:#94a3b8;">No similar in-stock alternatives available.</div>'}
+          `;
+          ticAlternativesWrapEl.querySelectorAll('.tic-alt-add-btn').forEach((btn) => {
+            btn.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              const altKey = btn.dataset.ticAltAdd;
+              const altMeta = rackCatalog.find((x) => x.key === altKey);
+              if (altMeta) addMetaToMiniCart(altMeta);
+            });
+          });
+        } else {
+          ticAlternativesWrapEl.style.display = 'none';
+          ticAlternativesWrapEl.innerHTML = '';
+        }
+      }
+    }
+
+    function openTouchCheckoutCard(floor = man.floor) {
+      if (!touchInspectCardEl) return;
+      const fl = Number(floor) === 2 ? 2 : 1;
+      closeTopPopovers('touchInspect');
+      hideProductHoverCard();
+      hideCheckoutHoverHint();
+
+      touchInspectMode = 'checkout';
+      activeInspectMeta = null;
+      activeInspectCheckoutFloor = fl;
+      touchInspectCardEl.dataset.inspectMode = 'checkout';
+      touchInspectCardEl.dataset.checkoutFloor = String(fl);
+      delete touchInspectCardEl.dataset.productKey;
+      touchInspectCardEl.setAttribute('aria-hidden', 'false');
+      touchInspectCardEl.classList.add('is-open');
+      touchInspectCardEl.style.display = 'block';
+
+      if (ticPriceEl) {
+        ticPriceEl.style.display = 'none';
+        ticPriceEl.textContent = '';
+      }
+      if (ticCategoryEl) {
+        ticCategoryEl.style.display = 'none';
+        ticCategoryEl.textContent = '';
+      }
+      if (ticStockBadgeEl) ticStockBadgeEl.style.display = 'none';
+      if (ticProductActionsEl) ticProductActionsEl.style.display = 'none';
+      if (ticAlternativesWrapEl) {
+        ticAlternativesWrapEl.style.display = 'none';
+        ticAlternativesWrapEl.innerHTML = '';
+      }
+
+      const waitInfo = getCheckoutWaitInfo(fl);
+      const waitText = waitInfo.waitSeconds > 0
+        ? `Queue ${waitInfo.queueCount} • Est. wait ${formatEta(waitInfo.waitSeconds)}`
+        : 'Open (No wait)';
+      if (ticNameEl) ticNameEl.textContent = `Floor ${fl} Checkout Counter`;
+      if (ticLocationEl) ticLocationEl.textContent = waitText;
+
+      const cnt = miniCartSummary.count;
+      const tot = miniCartSummary.total;
+      if (ticCheckoutSummaryEl) {
+        ticCheckoutSummaryEl.style.display = 'block';
+        ticCheckoutSummaryEl.innerHTML = cnt > 0
+          ? `<div>${cnt} item(s) • ₹${tot.toFixed(0)}</div>`
+          : `<div>${cnt} item(s) • ₹${tot.toFixed(0)}</div><div style="margin-top:4px;color:#fca5a5;font-size:11.5px;">Add items to cart before checking out</div>`;
+      }
+      if (ticCheckoutActionsEl) ticCheckoutActionsEl.style.display = 'flex';
+      if (ticCheckoutConfirmBtnEl) ticCheckoutConfirmBtnEl.disabled = cnt <= 0;
+    }
+
+    if (touchInspectCardEl) {
+      touchInspectCardEl.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      touchInspectCardEl.addEventListener('pointerup', (e) => {
+        if (e.pointerId !== povPointerId && e.pointerId !== downPos.pointerId) {
+          e.stopPropagation();
+        }
+      });
+    }
+    ticCloseBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeTouchInspectCard();
+    });
+    ticAddCartBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeInspectMeta) addMetaToMiniCart(activeInspectMeta);
+    });
+    ticAddListBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeInspectMeta) addMetaToChecklist(activeInspectMeta);
+    });
+    ticCheckoutConfirmBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (miniCartSummary.count <= 0) return;
+      completeMiniCartCheckout(activeInspectCheckoutFloor);
+      closeTouchInspectCard();
+    });
+    ticCheckoutCancelBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeTouchInspectCard();
+    });
+
     function hideCheckoutHoverHint() {
       if (checkoutHoverHintEl) checkoutHoverHintEl.style.display = 'none';
     }
@@ -6704,16 +7464,11 @@
       if (hoverCardEl) hoverCardEl.style.display = 'none';
     }
 
-    function pickPointerTargetAt(clientX, clientY) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      if (!rect.width || !rect.height) return { kind: 'none', occluded: false };
-      hoverNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      hoverNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    function castSingleRayAt(px, py, rect, activeFloor, occlTargets) {
+      hoverNdc.x = ((px - rect.left) / rect.width) * 2 - 1;
+      hoverNdc.y = -((py - rect.top) / rect.height) * 2 + 1;
       hoverRaycaster.setFromCamera(hoverNdc, camera);
       hoverRaycaster.far = 20;
-
-      const activeFloor = man.floor === 2 ? 2 : 1;
-      const occlTargets = activeFloor === 2 ? collidableFloor2 : collidableFloor1;
 
       let dChk = Infinity;
       _chkFloorTargets.length = 0;
@@ -6794,6 +7549,63 @@
       return { kind: 'none', occluded };
     }
 
+    function pickPointerTargetAt(clientX, clientY, { touchRadiusPx = 0 } = {}) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { kind: 'none', occluded: false };
+
+      const activeFloor = man.floor === 2 ? 2 : 1;
+      const occlTargets = activeFloor === 2 ? collidableFloor2 : collidableFloor1;
+
+      const centerHit = castSingleRayAt(clientX, clientY, rect, activeFloor, occlTargets);
+      if (centerHit.kind === 'checkout' || centerHit.kind === 'product') {
+        return centerHit;
+      }
+
+      const radiusPx = Number(touchRadiusPx) || 0;
+      if (radiusPx <= 0) {
+        return centerHit;
+      }
+
+      const clampX = (x) => Math.max(rect.left + 1, Math.min(rect.right - 1, x));
+      const clampY = (y) => Math.max(rect.top + 1, Math.min(rect.bottom - 1, y));
+
+      let bestCheckout = null;
+      let anyOccluded = Boolean(centerHit.occluded);
+
+      const castRing = (r, anglesDeg) => {
+        let bestProd = null;
+        for (let i = 0; i < anglesDeg.length; i++) {
+          const rad = (anglesDeg[i] * Math.PI) / 180;
+          const px = clampX(clientX + Math.cos(rad) * r);
+          const py = clampY(clientY + Math.sin(rad) * r);
+          const hit = castSingleRayAt(px, py, rect, activeFloor, occlTargets);
+          if (hit.occluded) anyOccluded = true;
+          if (hit.kind === 'product' && hit.meta) {
+            if (!bestProd || hit.distance < bestProd.distance) {
+              bestProd = hit;
+            }
+          } else if (hit.kind === 'checkout') {
+            if (!bestCheckout || hit.distance < bestCheckout.distance) {
+              bestCheckout = hit;
+            }
+          }
+        }
+        return bestProd;
+      };
+
+      const r1 = Math.min(8, radiusPx * 0.5);
+      if (r1 > 0) {
+        const ring1Prod = castRing(r1, [0, 60, 120, 180, 240, 300]);
+        if (ring1Prod) return ring1Prod;
+      }
+
+      const ring2Prod = castRing(radiusPx, [30, 90, 150, 210, 270, 330]);
+      if (ring2Prod) return ring2Prod;
+
+      if (bestCheckout) return bestCheckout;
+      return { kind: 'none', occluded: anyOccluded };
+    }
+
     function pickInstancedProductAt(clientX, clientY) {
       const t = pickPointerTargetAt(clientX, clientY);
       return t.kind === 'product' ? t.meta : null;
@@ -6801,7 +7613,12 @@
 
     let lastHoverCheckMs = 0;
     let hoverTrailTimer = null;
-    function updateHoverAt(clientX, clientY) {
+    function updateHoverAt(clientX, clientY, pointerType = lastPointerType) {
+      if (pointerType === 'touch' || lastPointerType === 'touch') {
+        hideProductHoverCard();
+        hideCheckoutHoverHint();
+        return;
+      }
       const target = pickPointerTargetAt(clientX, clientY);
       if (target.kind === 'checkout') {
         if (hoverCardEl && hoverCardEl.style.display !== 'none') {
@@ -6818,11 +7635,23 @@
           checkoutHoverHintEl.textContent = cnt > 0
             ? `Floor ${target.floor} Checkout • ${waitText} • Click to complete (${cnt} item${cnt === 1 ? '' : 's'} • ₹${tot.toFixed(0)})`
             : `Floor ${target.floor} Checkout • ${waitText} • Cart empty`;
-          const left = Math.min(window.innerWidth - 310, clientX + 16);
-          const top = Math.min(window.innerHeight - 48, clientY + 16);
-          checkoutHoverHintEl.style.left = `${Math.max(8, left)}px`;
-          checkoutHoverHintEl.style.top = `${Math.max(8, top)}px`;
+          const sa = getSafeAreaInsets();
+          const minLeft = Math.max(8, Math.ceil(sa.left));
+          const minTop = Math.max(8, Math.ceil(sa.top));
+          const minRight = Math.max(8, Math.ceil(sa.right));
+          const minBottom = Math.max(8, Math.ceil(sa.bottom));
+          checkoutHoverHintEl.style.left = `${minLeft}px`;
+          checkoutHoverHintEl.style.top = `${minTop}px`;
           checkoutHoverHintEl.style.display = 'block';
+          const hintRect = checkoutHoverHintEl.getBoundingClientRect();
+          const hintW = Math.ceil(hintRect.width || checkoutHoverHintEl.offsetWidth || 270);
+          const hintH = Math.ceil(hintRect.height || checkoutHoverHintEl.offsetHeight || 40);
+          const maxLeft = Math.max(minLeft, window.innerWidth - hintW - minRight);
+          const maxTop = Math.max(minTop, window.innerHeight - hintH - minBottom);
+          const left = Math.min(maxLeft, Math.max(minLeft, clientX + 16));
+          const top = Math.min(maxTop, Math.max(minTop, clientY + 16));
+          checkoutHoverHintEl.style.left = `${left}px`;
+          checkoutHoverHintEl.style.top = `${top}px`;
         }
         return;
       }
@@ -6841,14 +7670,33 @@
         hpcCategoryEl.textContent = meta.category;
         hpcLocationEl.textContent = `Floor ${meta.floor} • ${meta.rack} (${meta.side}) • Shelf ${meta.shelf} • Slot ${meta.slot}`;
         renderHoverCardStock(meta);
-        const left = Math.min(window.innerWidth - 280, clientX + 16);
-        const top = Math.min(window.innerHeight - 160, clientY + 16);
-        hoverCardEl.style.left = `${Math.max(8, left)}px`;
-        hoverCardEl.style.top = `${Math.max(8, top)}px`;
+        const sa = getSafeAreaInsets();
+        const minLeft = Math.max(8, Math.ceil(sa.left));
+        const minTop = Math.max(8, Math.ceil(sa.top));
+        const minRight = Math.max(8, Math.ceil(sa.right));
+        const minBottom = Math.max(8, Math.ceil(sa.bottom));
+        hoverCardEl.style.left = `${minLeft}px`;
+        hoverCardEl.style.top = `${minTop}px`;
         hoverCardEl.style.display = 'block';
+        const cardRect = hoverCardEl.getBoundingClientRect();
+        const cardW = Math.ceil(cardRect.width || hoverCardEl.offsetWidth || 270);
+        const cardH = Math.ceil(cardRect.height || hoverCardEl.offsetHeight || 152);
+        const maxLeft = Math.max(minLeft, window.innerWidth - cardW - minRight);
+        const maxTop = Math.max(minTop, window.innerHeight - cardH - minBottom);
+        const left = Math.min(maxLeft, Math.max(minLeft, clientX + 16));
+        const top = Math.min(maxTop, Math.max(minTop, clientY + 16));
+        hoverCardEl.style.left = `${left}px`;
+        hoverCardEl.style.top = `${top}px`;
       }
     }
     renderer.domElement.addEventListener('pointermove', (e) => {
+      lastPointerType = e.pointerType || lastPointerType;
+      if (e.pointerType === 'touch') {
+        clearTimeout(hoverTrailTimer);
+        hideProductHoverCard();
+        hideCheckoutHoverHint();
+        return;
+      }
       if (povDragging) {
         clearTimeout(hoverTrailTimer);
         hideProductHoverCard();
@@ -6860,11 +7708,12 @@
       clearTimeout(hoverTrailTimer);
       if (now - lastHoverCheckMs < 35) {
         const cx = e.clientX, cy = e.clientY;
-        hoverTrailTimer = setTimeout(() => updateHoverAt(cx, cy), 35);
+        const pt = e.pointerType || lastPointerType;
+        hoverTrailTimer = setTimeout(() => updateHoverAt(cx, cy, pt), 35);
         return;
       }
       lastHoverCheckMs = now;
-      updateHoverAt(e.clientX, e.clientY);
+      updateHoverAt(e.clientX, e.clientY, e.pointerType || lastPointerType);
     });
     renderer.domElement.addEventListener('pointerleave', () => {
       clearTimeout(hoverTrailTimer);
@@ -6874,39 +7723,87 @@
     });
 
     renderer.domElement.addEventListener('pointerdown', (e) => {
+      lastPointerType = e.pointerType || 'mouse';
+      if (e.pointerType === 'touch') {
+        clearTimeout(hoverTrailTimer);
+        hideProductHoverCard();
+        hideCheckoutHoverHint();
+      }
       if (mobileControls.isPointerActive(e.pointerId)) return;
       if (povPointerId !== null) return;
       povPointerId = e.pointerId;
-      downPos = { x: e.clientX, y: e.clientY, pointerId: e.pointerId, time: performance.now() };
+      downPos = {
+        x: e.clientX,
+        y: e.clientY,
+        pointerId: e.pointerId,
+        pointerType: e.pointerType || 'mouse',
+        time: performance.now(),
+      };
       povDragging = true;
       lastLook = { x: e.clientX, y: e.clientY };
     });
+    function resetPovDragState() {
+      povDragging = false;
+      povDraggingTurned = false;
+      povPointerId = null;
+      downPos.pointerId = null;
+      renderer.domElement.style.cursor = 'grab';
+    }
     function releasePovPointer(e) {
       if (e.pointerId === povPointerId) {
         povDragging = false;
         povPointerId = null;
         renderer.domElement.style.cursor = 'grab';
       }
+      if (e.pointerId === downPos.pointerId && (e.type === 'pointercancel' || e.target !== renderer.domElement)) {
+        downPos.pointerId = null;
+      }
     }
     window.addEventListener('pointerup', releasePovPointer);
     window.addEventListener('pointercancel', releasePovPointer);
+    window.addEventListener('blur', resetPovDragState);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || document.visibilityState === 'hidden') {
+        resetPovDragState();
+        handleCameraLifecyclePause();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      resetPovDragState();
+      handleCameraLifecyclePause();
+    });
     renderer.domElement.addEventListener('pointerup', (e) => {
       if (e.pointerId !== downPos.pointerId) return;
+      const pointerType = e.pointerType || downPos.pointerType || 'mouse';
       const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
       const elapsed = performance.now() - downPos.time;
       downPos.pointerId = null;
-      if (dist > 5 || elapsed > 450 || mobileControls.isPointerActive(e.pointerId)) return;
+      const maxTapDist = pointerType === 'touch' ? 12 : 5;
+      if (dist > maxTapDist || elapsed > 450 || mobileControls.isPointerActive(e.pointerId)) return;
       if (e.target !== renderer.domElement) return;
-      const target = pickPointerTargetAt(e.clientX, e.clientY);
+      const isTouchTap = pointerType === 'touch';
+      const target = pickPointerTargetAt(e.clientX, e.clientY, { touchRadiusPx: isTouchTap ? 16 : 0 });
       if (target.kind === 'checkout') {
-        completeMiniCartCheckout(target.floor);
+        if (isTouchTap) {
+          openTouchCheckoutCard(target.floor);
+        } else {
+          completeMiniCartCheckout(target.floor);
+        }
         return;
       }
       if (target.kind === 'product' && target.meta) {
-        addMetaToMiniCart(target.meta);
+        if (isTouchTap) {
+          openTouchInspectCard(target.meta);
+        } else {
+          addMetaToMiniCart(target.meta);
+        }
         return;
       }
       if (target.occluded) {
+        return;
+      }
+      if (isTouchTap) {
+        closeTouchInspectCard();
         return;
       }
       const sku = getAimedProductSku();
@@ -7505,13 +8402,17 @@
       if (savedMode === 'nearest' || savedMode === 'full') routeMode = savedMode;
     } catch (_e) { }
     const routeModeToggleBtnEl = document.getElementById('routeModeToggleBtn');
+    const mobileRouteModeBtnEl = document.getElementById('mobileRouteModeBtn');
     function syncRouteModeButtonUi() {
-      if (!routeModeToggleBtnEl) return;
       const isFull = routeMode === 'full';
-      routeModeToggleBtnEl.textContent = isFull ? 'Full Tour + Checkout' : 'Nearest Item';
-      routeModeToggleBtnEl.setAttribute('aria-pressed', isFull ? 'true' : 'false');
-      routeModeToggleBtnEl.style.borderColor = isFull ? '#2dd4bf' : '#38bdf8';
-      routeModeToggleBtnEl.style.color = isFull ? '#5eead4' : '#7dd3fc';
+      const label = isFull ? 'Full Tour + Checkout' : 'Nearest Item';
+      for (const btn of [routeModeToggleBtnEl, mobileRouteModeBtnEl]) {
+        if (!btn) continue;
+        btn.textContent = label;
+        btn.setAttribute('aria-pressed', isFull ? 'true' : 'false');
+        btn.style.borderColor = isFull ? '#2dd4bf' : '#38bdf8';
+        btn.style.color = isFull ? '#5eead4' : '#7dd3fc';
+      }
     }
     syncRouteModeButtonUi();
     function getRouteMode() {
@@ -7525,6 +8426,11 @@
       return routeMode;
     }
     routeModeToggleBtnEl?.addEventListener('click', () => {
+      const next = setRouteMode(routeMode === 'full' ? 'nearest' : 'full');
+      showCartToast(next === 'full' ? 'Collection Mode: Full Tour + Nearest Checkout' : 'Collection Mode: Nearest Item');
+    });
+    mobileRouteModeBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
       const next = setRouteMode(routeMode === 'full' ? 'nearest' : 'full');
       showCartToast(next === 'full' ? 'Collection Mode: Full Tour + Nearest Checkout' : 'Collection Mode: Nearest Item');
     });
@@ -7549,16 +8455,33 @@
       medium: document.getElementById('crowdMediumBtn'),
       more: document.getElementById('crowdMoreBtn'),
     };
+    const mobileCrowdBtnEls = {
+      less: document.getElementById('mobileCrowdLessBtn'),
+      medium: document.getElementById('mobileCrowdMediumBtn'),
+      more: document.getElementById('mobileCrowdMoreBtn'),
+    };
+    const mobileRouteCrowdDockEl = document.getElementById('mobileRouteCrowdDock');
+    mobileRouteCrowdDockEl?.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+    });
     function syncCrowdModeUi() {
       const accent = crowdMode === 'more' ? '#22c55e' : (crowdMode === 'medium' ? '#fbbf24' : '#38bdf8');
       for (const key of ['less', 'medium', 'more']) {
-        const btn = crowdBtnEls[key];
-        if (!btn) continue;
         const active = key === crowdMode;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.style.borderColor = active ? accent : 'transparent';
-        btn.style.color = active ? '#f8fafc' : '#94a3b8';
+        const desktopBtn = crowdBtnEls[key];
+        if (desktopBtn) {
+          desktopBtn.classList.toggle('active', active);
+          desktopBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          desktopBtn.style.borderColor = active ? accent : 'transparent';
+          desktopBtn.style.color = active ? '#f8fafc' : '#94a3b8';
+        }
+        const mobileBtn = mobileCrowdBtnEls[key];
+        if (mobileBtn) {
+          mobileBtn.classList.toggle('active', active);
+          mobileBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          mobileBtn.style.borderColor = active ? accent : 'rgba(71, 85, 105, 0.65)';
+          mobileBtn.style.color = active ? '#f8fafc' : '#94a3b8';
+        }
       }
     }
     syncCrowdModeUi();
@@ -7581,6 +8504,11 @@
     }
     for (const key of ['less', 'medium', 'more']) {
       crowdBtnEls[key]?.addEventListener('click', () => {
+        const next = setCrowdMode(key);
+        showCartToast(`Demo Crowd: ${CROWD_MODE_LABELS[next]} (${CROWD_MODE_COUNTS[next]} shoppers)`);
+      });
+      mobileCrowdBtnEls[key]?.addEventListener('click', (e) => {
+        e.stopPropagation();
         const next = setCrowdMode(key);
         showCartToast(`Demo Crowd: ${CROWD_MODE_LABELS[next]} (${CROWD_MODE_COUNTS[next]} shoppers)`);
       });
@@ -8459,11 +9387,12 @@
     }
 
     function renderShoppingList() {
-      document.getElementById('listCount').textContent = shoppingList.reduce((s, x) => s + x.qty, 0);
-      syncHudDrawerBadge();
+      const listCountEl = document.getElementById('listCount');
+      if (listCountEl) listCountEl.textContent = shoppingList.reduce((s, x) => s + x.qty, 0);
       const box = document.getElementById('shoppingList');
       const valEl = document.getElementById('listValidation');
-      valEl.style.display = 'none';
+      if (valEl) valEl.style.display = 'none';
+      if (!box) return;
       if (shoppingList.length === 0) {
         box.innerHTML = '<div style="color:#64748b;">Search above and click <strong>+ List</strong> to plan a store route.</div>';
         return;
@@ -9089,6 +10018,34 @@
       getRestockAlerts: () => readRestockAlertsStore(),
       getSkuTelemetry: () => readSkuTelemetryStore(),
       getAisleHeatmap: () => readAisleHeatmapStore(),
+      getMiniCartState: () => ({
+        count: miniCartSummary.count,
+        total: miniCartSummary.total,
+        items: Array.from(miniCart.values()).map((x) => ({ ...x })),
+      }),
+      getTouchInspectState: () => ({
+        open: Boolean(touchInspectCardEl && touchInspectCardEl.style.display === 'block'),
+        mode: touchInspectMode,
+        key: touchInspectMode === 'product' && activeInspectMeta ? activeInspectMeta.key : null,
+        floor: touchInspectMode === 'checkout' ? activeInspectCheckoutFloor : null,
+      }),
+      pickPointerTargetAt: (clientX, clientY, opts) => pickPointerTargetAt(clientX, clientY, opts),
+      projectWorldToClient: (x, y, z) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        camera.updateMatrixWorld(true);
+        const v = new THREE.Vector3(Number(x), Number(y), Number(z));
+        const camSpace = v.clone().applyMatrix4(camera.matrixWorldInverse);
+        v.project(camera);
+        const cx = rect.left + (v.x * 0.5 + 0.5) * rect.width;
+        const cy = rect.top + (-v.y * 0.5 + 0.5) * rect.height;
+        const visible = Boolean(
+          camSpace.z < -0.05 &&
+          v.x >= -1 && v.x <= 1 &&
+          v.y >= -1 && v.y <= 1 &&
+          v.z >= -1 && v.z <= 1
+        );
+        return { x: cx, y: cy, visible, ndcX: v.x, ndcY: v.y, ndcZ: v.z };
+      },
     };
 
     const searchBox = document.getElementById('searchBox');
@@ -9171,10 +10128,35 @@
           const stairNote = p.floor === 2 ? ' → Climb Stairs (West) to Floor 2' : '';
           document.getElementById('pathText').innerHTML =
             `Entrance${stairNote} → <strong>${escapeHtml(p.rack_id)}</strong> (${escapeHtml(p.category)}) → <strong>Shelf ${Number(p.shelf_number)}, Slot ${escapeHtml(p.slot)}</strong>`;
-          if (isMobileLayout()) setMobileDrawerOpen(true);
         };
       });
     });
+    }
+
+    const hudTopElForClear = document.querySelector('.hud-top');
+    const hudBottomElForClear = document.querySelector('.hud-bottom');
+    function updateHudClearances() {
+      const rootStyle = document.documentElement.style;
+      if (hudTopElForClear) {
+        const r = hudTopElForClear.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0) {
+          rootStyle.setProperty('--sp-hud-top-clear', `${Math.ceil(r.bottom + 6)}px`);
+        }
+      }
+      if (hudBottomElForClear) {
+        const r = hudBottomElForClear.getBoundingClientRect();
+        if (r.height > 0 && r.top > 0) {
+          rootStyle.setProperty('--sp-hud-bottom-clear', `${Math.max(0, Math.ceil(window.innerHeight - r.top + 6))}px`);
+        }
+      }
+    }
+    updateHudClearances();
+    if (typeof ResizeObserver === 'function') {
+      const hudClearObserver = new ResizeObserver(() => {
+        updateHudClearances();
+      });
+      if (hudTopElForClear) hudClearObserver.observe(hudTopElForClear);
+      if (hudBottomElForClear) hudClearObserver.observe(hudBottomElForClear);
     }
 
     function handleViewportResize() {
@@ -9182,7 +10164,8 @@
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(window.innerWidth, window.innerHeight);
-      setMobileDrawerOpen(isMobileLayout() ? mobileDrawerOpen : false);
+      if (typeof syncOpenDrawersLayout === 'function') syncOpenDrawersLayout();
+      updateHudClearances();
     }
     window.addEventListener('resize', handleViewportResize);
     window.addEventListener('orientationchange', handleViewportResize);
@@ -10130,6 +11113,13 @@
 
     init();
     animate();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
   </script>
 </body>
 

@@ -638,6 +638,11 @@ export class PdrTracker {
       geolocation: 'unknown',
     };
 
+    this._sensorEnv = opts.sensorEnv ?? globalThis;
+    this._attachedWindow = null;
+    this._lastPermissionReason = null;
+    this._insecureContext = false;
+    this._lastAbsSensorError = null;
     this._lastStepTs = null;
     this._stepClockDomain = null;
     this._lastStepWallMs = 0;
@@ -685,7 +690,9 @@ export class PdrTracker {
       }
     };
 
-    this._handleAbsSensorError = () => {
+    this._handleAbsSensorError = (err) => {
+      this._lastAbsSensorError =
+        err?.error?.name || err?.name || err?.message || 'sensor_error';
       this._stopAbsSensor();
     };
   }
@@ -706,6 +713,23 @@ export class PdrTracker {
       lastGpsAt: this.lastGpsAt,
       lastGpsWeight: this.lastGpsWeight,
       permissionState: { ...this.permissionState },
+    };
+  }
+
+  getDiagnostics() {
+    return {
+      active: this.active,
+      mode: this.mode,
+      gpsStatus: this.gpsStatus,
+      accuracyMeters: this.accuracyMeters,
+      headingSource: this.headingSource,
+      permissionState: { ...this.permissionState },
+      lastPermissionReason: this._lastPermissionReason,
+      insecureContext: Boolean(this._insecureContext),
+      listenersAttached: this._listenersAttached,
+      absOrientationListenerAttached: this._absOrientationListenerAttached,
+      absSensorActive: Boolean(this._absSensor),
+      lastAbsSensorError: this._lastAbsSensorError,
     };
   }
 
@@ -748,30 +772,45 @@ export class PdrTracker {
     }
   }
 
-  _attachListeners() {
-    if (
-      this._listenersAttached ||
-      typeof window === 'undefined' ||
-      typeof window.addEventListener !== 'function'
-    ) {
+  _attachListeners(sensorEnv = this._sensorEnv) {
+    const env = sensorEnv ?? this._sensorEnv ?? globalThis;
+    const win =
+      env?.window ??
+      (typeof globalThis.window !== 'undefined' ? globalThis.window : undefined);
+
+    if (!win || typeof win.addEventListener !== 'function') {
       return;
     }
-    window.addEventListener('devicemotion', this._handleDeviceMotion);
-    if ('ondeviceorientationabsolute' in window) {
-      window.addEventListener(
-        'deviceorientationabsolute',
-        this._handleDeviceOrientationAbsolute
-      );
-      this._absOrientationListenerAttached = true;
-    }
-    window.addEventListener('deviceorientation', this._handleDeviceOrientation);
 
     if (
-      typeof globalThis.AbsoluteOrientationSensor === 'function' &&
-      !this._absSensor
+      this._listenersAttached &&
+      this._attachedWindow &&
+      this._attachedWindow !== win
     ) {
+      this._detachListeners();
+    }
+
+    if (!this._listenersAttached) {
+      win.addEventListener('devicemotion', this._handleDeviceMotion);
+      if ('ondeviceorientationabsolute' in win) {
+        win.addEventListener(
+          'deviceorientationabsolute',
+          this._handleDeviceOrientationAbsolute
+        );
+        this._absOrientationListenerAttached = true;
+      }
+      win.addEventListener('deviceorientation', this._handleDeviceOrientation);
+      this._attachedWindow = win;
+      this._listenersAttached = true;
+    }
+
+    const AbsSensorCtor =
+      env?.AbsoluteOrientationSensor ??
+      win?.AbsoluteOrientationSensor ??
+      globalThis.AbsoluteOrientationSensor;
+    if (typeof AbsSensorCtor === 'function' && !this._absSensor) {
       try {
-        const sensor = new globalThis.AbsoluteOrientationSensor({
+        const sensor = new AbsSensorCtor({
           frequency: 30,
           referenceFrame: 'device',
         });
@@ -779,42 +818,46 @@ export class PdrTracker {
         sensor.addEventListener('error', this._handleAbsSensorError);
         sensor.start();
         this._absSensor = sensor;
-      } catch {
+        this._lastAbsSensorError = null;
+      } catch (err) {
+        this._lastAbsSensorError =
+          err?.error?.name || err?.name || err?.message || 'sensor_error';
         this._absSensor = null;
       }
     }
-
-    this._listenersAttached = true;
   }
 
   _detachListeners() {
     this._stopAbsSensor();
+    const win =
+      this._attachedWindow ??
+      (typeof globalThis.window !== 'undefined' ? globalThis.window : undefined);
     if (
-      !this._listenersAttached ||
-      typeof window === 'undefined' ||
-      typeof window.removeEventListener !== 'function'
+      this._listenersAttached &&
+      win &&
+      typeof win.removeEventListener === 'function'
     ) {
-      return;
-    }
-    window.removeEventListener('devicemotion', this._handleDeviceMotion);
-    if (this._absOrientationListenerAttached) {
-      window.removeEventListener(
-        'deviceorientationabsolute',
-        this._handleDeviceOrientationAbsolute
+      win.removeEventListener('devicemotion', this._handleDeviceMotion);
+      if (this._absOrientationListenerAttached) {
+        win.removeEventListener(
+          'deviceorientationabsolute',
+          this._handleDeviceOrientationAbsolute
+        );
+      }
+      win.removeEventListener(
+        'deviceorientation',
+        this._handleDeviceOrientation
       );
-      this._absOrientationListenerAttached = false;
     }
-    window.removeEventListener(
-      'deviceorientation',
-      this._handleDeviceOrientation
-    );
+    this._attachedWindow = null;
     this._listenersAttached = false;
+    this._absOrientationListenerAttached = false;
   }
 
   start() {
     this.active = true;
-    if (typeof window !== 'undefined' && this.mode !== 'anchor_only') {
-      this._attachListeners();
+    if (this.mode !== 'anchor_only') {
+      this._attachListeners(this._sensorEnv);
     }
     return this.getState();
   }
@@ -942,11 +985,16 @@ export class PdrTracker {
   }
 
   async requestSensorPermission(sensorEnv = globalThis) {
-    if (
-      sensorEnv?.isSecureContext === false ||
-      sensorEnv?.window?.isSecureContext === false
-    ) {
+    const env = sensorEnv ?? globalThis;
+    this._sensorEnv = env;
+    const isInsecure = Boolean(
+      env?.isSecureContext === false || env?.window?.isSecureContext === false
+    );
+    this._insecureContext = isInsecure;
+
+    if (isInsecure) {
       this.mode = 'anchor_only';
+      this._lastPermissionReason = 'insecure_context';
       this._detachListeners();
       this.permissionState = {
         ...this.permissionState,
@@ -961,14 +1009,15 @@ export class PdrTracker {
       };
     }
 
-    const motionEvent = sensorEnv?.DeviceMotionEvent;
-    const orientationEvent = sensorEnv?.DeviceOrientationEvent;
+    const motionEvent = env?.DeviceMotionEvent;
+    const orientationEvent = env?.DeviceOrientationEvent;
 
     if (
-      typeof sensorEnv?.window === 'undefined' ||
+      typeof env?.window === 'undefined' ||
       typeof motionEvent === 'undefined'
     ) {
       this.mode = 'anchor_only';
+      this._lastPermissionReason = 'sensors_unavailable';
       this._detachListeners();
       this.permissionState = {
         ...this.permissionState,
@@ -1035,6 +1084,7 @@ export class PdrTracker {
 
         if (!motionGranted || !orientationGranted) {
           this.mode = 'anchor_only';
+          this._lastPermissionReason = 'permission_denied';
           this._detachListeners();
           this.onStateChange?.(this.getState());
           return {
@@ -1045,8 +1095,9 @@ export class PdrTracker {
         }
 
         this.mode = 'imu';
+        this._lastPermissionReason = 'granted';
         if (this.active) {
-          this._attachListeners();
+          this._attachListeners(env);
         }
         this.onStateChange?.(this.getState());
         return {
@@ -1056,6 +1107,7 @@ export class PdrTracker {
         };
       } catch {
         this.mode = 'anchor_only';
+        this._lastPermissionReason = 'permission_denied';
         this._detachListeners();
         this.permissionState = {
           ...this.permissionState,
@@ -1074,6 +1126,7 @@ export class PdrTracker {
     }
 
     this.mode = 'imu';
+    this._lastPermissionReason = 'implicit';
     this.permissionState = {
       ...this.permissionState,
       motion: 'implicit',
@@ -1081,7 +1134,7 @@ export class PdrTracker {
         typeof orientationEvent === 'undefined' ? 'unavailable' : 'implicit',
     };
     if (this.active) {
-      this._attachListeners();
+      this._attachListeners(env);
     }
     this.onStateChange?.(this.getState());
     return {
@@ -1468,6 +1521,180 @@ export class PdrTracker {
     this.onStateChange?.(state);
     return state;
   }
+}
+
+export function getSensorPermissionGuidance(diagnosticsOrReason, opts = {}) {
+  const diag =
+    diagnosticsOrReason && typeof diagnosticsOrReason === 'object'
+      ? diagnosticsOrReason
+      : null;
+  const rawReason =
+    typeof diagnosticsOrReason === 'string'
+      ? diagnosticsOrReason
+      : (diag?.lastPermissionReason ?? null);
+  const gpsStatus =
+    typeof opts?.gpsStatus === 'string'
+      ? opts.gpsStatus
+      : (diag?.gpsStatus ?? 'idle');
+  const isSecureContext =
+    typeof opts?.isSecureContext === 'boolean'
+      ? opts.isSecureContext
+      : diag?.insecureContext === true
+        ? false
+        : true;
+
+  const effectiveReason =
+    isSecureContext === false ? 'insecure_context' : rawReason;
+
+  if (effectiveReason === 'insecure_context') {
+    const nextSteps = [
+      'Open StorePilot over HTTPS (or localhost) to unlock mobile GPS, IMU sensors, and Camera.',
+    ];
+    if (gpsStatus === 'denied') {
+      nextSteps.push(
+        'Enter Entrance Lat/Lon manually below or switch to HTTPS to allow GPS and QR/Camera re-anchor.'
+      );
+    } else {
+      nextSteps.push(
+        'Enter Entrance Lat/Lon manually below or use Re-anchor via QR/Camera once on HTTPS.'
+      );
+    }
+    return {
+      severity: 'error',
+      code: 'insecure_context',
+      title: 'HTTPS Required for Mobile Sensors',
+      message:
+        'Mobile motion sensors, GPS, and camera require a secure HTTPS (or localhost) connection. Running in anchor_only mode.',
+      nextSteps,
+      canRetrySensors: false,
+      showQrFallback: true,
+    };
+  }
+
+  if (effectiveReason === 'permission_denied') {
+    const nextSteps = [
+      'On iOS Safari / App: open Settings > Safari (or App Permissions) and allow Motion & Orientation Access, then tap Retry Sensors & GPS.',
+    ];
+    let message =
+      'Motion & Orientation permission was denied, so step and compass tracking are paused in anchor_only mode.';
+    let title = 'Motion & Orientation Access Denied';
+    let code = 'permission_denied';
+
+    if (gpsStatus === 'denied') {
+      code = 'imu_and_gps_denied';
+      title = 'Motion & GPS Permissions Denied';
+      message =
+        'Both Motion & Orientation and GPS Location access were denied. Enter Entrance coordinates manually or re-anchor indoors.';
+      nextSteps.push(
+        'Allow Location access for your browser/app in device Settings, or enter Entrance Lat/Lon manually below.'
+      );
+    } else if (gpsStatus === 'unavailable' || gpsStatus === 'degraded') {
+      message += ' Indoor GPS is also weak or unavailable.';
+    }
+    nextSteps.push('Or tap Re-anchor via QR/Camera to snap your store position.');
+
+    return {
+      severity: 'warn',
+      code,
+      title,
+      message,
+      nextSteps,
+      canRetrySensors: true,
+      showQrFallback: true,
+    };
+  }
+
+  if (effectiveReason === 'sensors_unavailable') {
+    const nextSteps = [];
+    let code = 'sensors_unavailable';
+    let title = 'Motion Sensors Unavailable';
+    let message =
+      'This device or browser does not expose motion sensors. StorePilot is running in anchor_only mode.';
+
+    if (gpsStatus === 'denied') {
+      code = 'sensors_unavailable_gps_denied';
+      title = 'Sensors Unavailable & GPS Denied';
+      message =
+        'Motion sensors are unavailable and GPS permission is blocked in browser/app Settings.';
+      nextSteps.push(
+        'Allow Location permission in browser/device Settings or enter Entrance Lat/Lon manually below.'
+      );
+    } else if (gpsStatus === 'unavailable' || gpsStatus === 'degraded') {
+      message += ' Indoor GPS is currently weak or unavailable.';
+    }
+    nextSteps.push(
+      'Tap Re-anchor via QR/Camera anytime to set your indoor position.'
+    );
+
+    return {
+      severity: 'warn',
+      code,
+      title,
+      message,
+      nextSteps,
+      canRetrySensors: false,
+      showQrFallback: true,
+    };
+  }
+
+  if (gpsStatus === 'denied') {
+    return {
+      severity: 'warn',
+      code: 'gps_denied',
+      title: 'Location (GPS) Permission Denied',
+      message:
+        'GPS permission is blocked in browser or app Settings. Enter Entrance coordinates manually or re-anchor with QR/Camera.',
+      nextSteps: [
+        'Enable Location Services for your browser/app in device Settings and tap Retry Sensors & GPS.',
+        'Or enter Entrance Lat/Lon manually below, or tap Re-anchor via QR/Camera.',
+      ],
+      canRetrySensors: true,
+      showQrFallback: true,
+    };
+  }
+
+  if (gpsStatus === 'unavailable' || gpsStatus === 'degraded') {
+    return {
+      severity: 'warn',
+      code: gpsStatus === 'unavailable' ? 'gps_unavailable' : 'gps_degraded',
+      title:
+        gpsStatus === 'unavailable'
+          ? 'GPS Signal Unavailable'
+          : 'Weak Indoor GPS Signal',
+      message:
+        'Indoor GPS signal is weak or unavailable. IMU tracking continues if active, or you can re-anchor via QR/Camera.',
+      nextSteps: [
+        'Step near an entrance/window and tap Retry Sensors & GPS, or tap Re-anchor via QR/Camera.',
+      ],
+      canRetrySensors: true,
+      showQrFallback: true,
+    };
+  }
+
+  if (effectiveReason === 'granted' || effectiveReason === 'implicit') {
+    return {
+      severity: 'ok',
+      code: effectiveReason,
+      title: 'Sensors Active',
+      message: 'Motion and orientation sensors are enabled.',
+      nextSteps: [],
+      canRetrySensors: false,
+      showQrFallback: false,
+    };
+  }
+
+  return {
+    severity: 'info',
+    code: 'idle',
+    title: 'Sensors Ready',
+    message:
+      'Enable Sensors or Set GPS Entrance to calibrate live indoor positioning.',
+    nextSteps: [
+      'Tap Retry Sensors & GPS to request permissions, or use Re-anchor via QR/Camera.',
+    ],
+    canRetrySensors: true,
+    showQrFallback: true,
+  };
 }
 
 export default PdrTracker;

@@ -1,0 +1,11 @@
+{
+  "appId": "com.storepilot.app",
+  "appName": "StorePilot",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

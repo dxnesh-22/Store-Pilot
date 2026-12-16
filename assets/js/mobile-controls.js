@@ -17,6 +17,7 @@ export function createMobileControls({
   toggleBtn = null,
   deadzone = 0.12,
   maxRadius = 38,
+  recenterOnDown = true,
 } = {}) {
   const state = {
     fwd: 0,
@@ -46,6 +47,7 @@ export function createMobileControls({
   const knobEl = wrapEl.querySelector('.joystick-knob');
 
   let activePointerId = null;
+  let captureEl = null;
   let userOverride = null; // null | boolean
   let visible = false;
   let centerX = 0;
@@ -65,8 +67,20 @@ export function createMobileControls({
     }
   }
 
+  function releaseActiveCapture() {
+    if (captureEl && activePointerId !== null && typeof captureEl.releasePointerCapture === 'function') {
+      try {
+        if (!captureEl.hasPointerCapture || captureEl.hasPointerCapture(activePointerId)) {
+          captureEl.releasePointerCapture(activePointerId);
+        }
+      } catch (_err) {}
+    }
+  }
+
   function resetStick() {
+    releaseActiveCapture();
     activePointerId = null;
+    captureEl = null;
     state.fwd = 0;
     state.strafe = 0;
     state.turn = 0;
@@ -97,36 +111,54 @@ export function createMobileControls({
     }
 
     const scaled = (normMag - deadzone) / (1 - deadzone);
-    const nx = dist > 1e-6 ? (dx / dist) * scaled : 0;
-    const ny = dist > 1e-6 ? (dy / dist) * scaled : 0;
+    const curved = scaled * (0.45 + 0.55 * scaled);
+    const nx = dist > 1e-6 ? (dx / dist) * curved : 0;
+    const ny = dist > 1e-6 ? (dy / dist) * curved : 0;
 
     state.strafe = Math.max(-1, Math.min(1, nx));
     state.fwd = Math.max(-1, Math.min(1, -ny));
     state.turn = 0;
   }
 
-  function onPointerDown(e) {
+  function acquirePointer(e, targetEl) {
     e.preventDefault();
     e.stopPropagation();
     if (e.pointerId === undefined || e.pointerId === null) return;
     if (activePointerId !== null) return;
 
-    const rect = baseEl.getBoundingClientRect();
-    centerX = rect.left + rect.width * 0.5;
-    centerY = rect.top + rect.height * 0.5;
+    if (recenterOnDown) {
+      centerX = e.clientX;
+      centerY = e.clientY;
+    } else {
+      const rect = baseEl.getBoundingClientRect();
+      centerX = rect.left + rect.width * 0.5;
+      centerY = rect.top + rect.height * 0.5;
+    }
 
     activePointerId = e.pointerId;
+    captureEl = targetEl || baseEl;
     state.active = true;
     baseEl.classList.add('is-active');
 
-    if (typeof baseEl.setPointerCapture === 'function') {
+    if (captureEl && typeof captureEl.setPointerCapture === 'function') {
       try {
-        baseEl.setPointerCapture(e.pointerId);
+        captureEl.setPointerCapture(e.pointerId);
       } catch (_err) {
         // Ignore synthetic pointer events without active capture
       }
     }
     updateFromClientPos(e.clientX, e.clientY);
+  }
+
+  function onBasePointerDown(e) {
+    acquirePointer(e, baseEl);
+  }
+
+  function onWrapPointerDown(e) {
+    e.stopPropagation();
+    if (e.target === wrapEl) {
+      acquirePointer(e, wrapEl);
+    }
   }
 
   function onPointerMove(e) {
@@ -139,14 +171,18 @@ export function createMobileControls({
   function onPointerRelease(e) {
     if (e.pointerId !== activePointerId) return;
     e.stopPropagation();
-    if (typeof baseEl.releasePointerCapture === 'function') {
-      try {
-        if (baseEl.hasPointerCapture && baseEl.hasPointerCapture(e.pointerId)) {
-          baseEl.releasePointerCapture(e.pointerId);
-        }
-      } catch (_err) {}
-    }
     resetStick();
+  }
+
+  function onLostPointerCapture(e) {
+    if (e.pointerId !== activePointerId) return;
+    resetStick();
+  }
+
+  function onWindowBlur() {
+    if (activePointerId !== null || state.active) {
+      resetStick();
+    }
   }
 
   function stopBubble(e) {
@@ -164,13 +200,15 @@ export function createMobileControls({
     applyVisibility(isTouchOrNarrowViewport());
   }
 
-  baseEl.addEventListener('pointerdown', onPointerDown);
+  baseEl.addEventListener('pointerdown', onBasePointerDown);
+  baseEl.addEventListener('lostpointercapture', onLostPointerCapture);
+  wrapEl.addEventListener('pointerdown', onWrapPointerDown);
+  wrapEl.addEventListener('click', stopBubble);
+  wrapEl.addEventListener('lostpointercapture', onLostPointerCapture);
   window.addEventListener('pointermove', onPointerMove, { passive: false });
   window.addEventListener('pointerup', onPointerRelease);
   window.addEventListener('pointercancel', onPointerRelease);
-  wrapEl.addEventListener('pointerdown', stopBubble);
-  wrapEl.addEventListener('pointerup', stopBubble);
-  wrapEl.addEventListener('click', stopBubble);
+  window.addEventListener('blur', onWindowBlur);
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', onToggleClick);
@@ -191,13 +229,15 @@ export function createMobileControls({
     },
     isVisible: () => visible,
     destroy: () => {
-      baseEl.removeEventListener('pointerdown', onPointerDown);
+      baseEl.removeEventListener('pointerdown', onBasePointerDown);
+      baseEl.removeEventListener('lostpointercapture', onLostPointerCapture);
+      wrapEl.removeEventListener('pointerdown', onWrapPointerDown);
+      wrapEl.removeEventListener('click', stopBubble);
+      wrapEl.removeEventListener('lostpointercapture', onLostPointerCapture);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerRelease);
       window.removeEventListener('pointercancel', onPointerRelease);
-      wrapEl.removeEventListener('pointerdown', stopBubble);
-      wrapEl.removeEventListener('pointerup', stopBubble);
-      wrapEl.removeEventListener('click', stopBubble);
+      window.removeEventListener('blur', onWindowBlur);
       if (toggleBtn) toggleBtn.removeEventListener('click', onToggleClick);
       window.removeEventListener('resize', syncViewportVisibility);
       window.removeEventListener('orientationchange', syncViewportVisibility);
