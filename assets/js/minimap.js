@@ -27,6 +27,7 @@ export function createMinimap({
       markDirty: () => {},
       setExpanded: () => {},
       isExpanded: () => false,
+      destroy: () => {},
     };
   }
 
@@ -38,6 +39,9 @@ export function createMinimap({
   let lastQx = NaN;
   let lastQz = NaN;
   let lastQyaw = NaN;
+  let lastQAcc = -1;
+  let lastLocSource = '';
+  let lastGpsStatus = '';
   let lastRouteSig = '';
   let lastCssW = 0;
   let lastCssH = 0;
@@ -89,7 +93,20 @@ export function createMinimap({
     return { cssW, cssH, dpr };
   }
 
-  function render({ floor, x, z, yaw, stairBounds, routeData, polylinePoints, baselinePolylinePoints, crowdRerouted, checklistItems, npcMarkers }) {
+  function formatLocSourceTag(locSource) {
+    const raw = typeof locSource === 'string' ? locSource.trim().toLowerCase() : '';
+    if (!raw) return '';
+    if (raw === 'gps+imu') return 'GPS+IMU';
+    if (raw === 'gps') return 'GPS';
+    if (raw === 'imu') return 'IMU';
+    if (raw === 'qr') return 'QR';
+    if (raw === 'visual') return 'VIS';
+    if (raw === 'ocr') return 'OCR';
+    if (raw === 'anchor_only') return 'ANCHOR';
+    return raw.toUpperCase();
+  }
+
+  function render({ floor, x, z, yaw, stairBounds, routeData, polylinePoints, baselinePolylinePoints, crowdRerouted, checklistItems, npcMarkers, gpsAccuracyMeters, locSource, gpsStatus }) {
     if (!ctx) return;
     const { cssW, cssH, dpr } = syncCanvasResolution();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -229,6 +246,7 @@ export function createMinimap({
       for (let i = 0; i < baselinePolylinePoints.length - 1; i++) {
         const p0 = baselinePolylinePoints[i];
         const p1 = baselinePolylinePoints[i + 1];
+        if (!Number.isFinite(p0?.x) || !Number.isFinite(p0?.z) || !Number.isFinite(p1?.x) || !Number.isFinite(p1?.z)) continue;
         const f0 = Number(p0.y) >= 2.8 ? 2 : 1;
         const f1 = Number(p1.y) >= 2.8 ? 2 : 1;
         const onFloor = f0 === floor || f1 === floor;
@@ -257,6 +275,7 @@ export function createMinimap({
       for (let i = 0; i < polylinePoints.length - 1; i++) {
         const p0 = polylinePoints[i];
         const p1 = polylinePoints[i + 1];
+        if (!Number.isFinite(p0?.x) || !Number.isFinite(p0?.z) || !Number.isFinite(p1?.x) || !Number.isFinite(p1?.z)) continue;
         const f0 = Number(p0.y) >= 2.8 ? 2 : 1;
         const f1 = Number(p1.y) >= 2.8 ? 2 : 1;
         const onFloor = f0 === floor || f1 === floor;
@@ -286,7 +305,7 @@ export function createMinimap({
       const st = stops[i];
       const stFloor = Number(st.floor || (Number(st.position?.y) >= 2.8 ? 2 : 1));
       const pos = st.position;
-      if (!pos) continue;
+      if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.z)) continue;
       const cp = worldToCanvas(pos.x, pos.z, pad, drawW, drawH);
       ctx.beginPath();
       ctx.arc(cp.x, cp.y, i === 0 ? 4.2 : 3.0, 0, Math.PI * 2);
@@ -304,7 +323,7 @@ export function createMinimap({
     }
 
     // Checkout marker (on Floor 1)
-    if (routeData?.checkout?.position) {
+    if (routeData?.checkout?.position && Number.isFinite(routeData.checkout.position.x) && Number.isFinite(routeData.checkout.position.z)) {
       const cpos = routeData.checkout.position;
       const cFloor = Number(cpos.y) >= 2.8 ? 2 : 1;
       const cp = worldToCanvas(cpos.x, cpos.z, pad, drawW, drawH);
@@ -410,8 +429,31 @@ export function createMinimap({
       }
     }
 
-    // Live shopper position + heading arrow
+    // Live shopper position + GPS accuracy ring + heading arrow
     const sp = worldToCanvas(x, z, pad, drawW, drawH);
+
+    if (Number.isFinite(gpsAccuracyMeters) && gpsAccuracyMeters > 0) {
+      const pxPerMeter = drawW / (WORLD_MAX_X - WORLD_MIN_X);
+      const maxRingRadius = Math.max(8, Math.min(drawW, drawH) * 0.45);
+      const ringRadius = Math.max(4, Math.min(maxRingRadius, gpsAccuracyMeters * pxPerMeter));
+      const isDegraded = gpsStatus === 'degraded' || gpsStatus === 'searching' || (gpsStatus !== 'locked' && gpsAccuracyMeters > 10);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, ringRadius, 0, Math.PI * 2);
+      ctx.fillStyle = isDegraded ? 'rgba(251, 191, 36, 0.14)' : 'rgba(45, 212, 191, 0.16)';
+      ctx.fill();
+      ctx.lineWidth = 1.25;
+      if (isDegraded) {
+        ctx.setLineDash([3, 2]);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.78)';
+      } else {
+        ctx.strokeStyle = 'rgba(94, 234, 212, 0.76)';
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
     ctx.save();
     ctx.translate(sp.x, sp.y);
     ctx.rotate(-yaw);
@@ -439,7 +481,8 @@ export function createMinimap({
     ctx.restore();
 
     if (titleEl) {
-      titleEl.textContent = `MAP • F${floor}`;
+      const srcTag = formatLocSourceTag(locSource);
+      titleEl.textContent = srcTag ? `MAP • F${floor} • ${srcTag}` : `MAP • F${floor}`;
     }
   }
 
@@ -466,14 +509,20 @@ export function createMinimap({
   applyExpanded(expanded);
 
   return {
-    update({ floor, x, z, yaw, stairBounds, routeActive, crowdRerouted = false, routeData, polylinePoints, baselinePolylinePoints = [], checklistItems, npcMarkers = [] }) {
+    update({ floor = 1, x, z, yaw, stairBounds, routeActive, crowdRerouted = false, routeData, polylinePoints, baselinePolylinePoints = [], checklistItems, npcMarkers = [], gpsAccuracyMeters = null, locSource = '', gpsStatus = '' } = {}) {
       if (!expanded) return;
+      const sfloor = Number(floor) === 2 ? 2 : 1;
       const sx = Number.isFinite(x) ? x : 0;
       const sz = Number.isFinite(z) ? z : 0;
       const syaw = Number.isFinite(yaw) ? yaw : 0;
       const qx = Math.round(sx * 64);
       const qz = Math.round(sz * 64);
       const qyaw = Math.round(syaw * 50);
+      const parsedAcc = parseFiniteCoord(gpsAccuracyMeters);
+      const accMeters = Number.isFinite(parsedAcc) && parsedAcc > 0 ? parsedAcc : null;
+      const qAcc = accMeters !== null ? Math.round(accMeters * 4) : -1;
+      const normLocSource = typeof locSource === 'string' ? locSource.trim() : '';
+      const normGpsStatus = typeof gpsStatus === 'string' ? gpsStatus.trim() : '';
       const stopCount = routeData?.stops?.length || 0;
       const ptsLen = polylinePoints?.length || 0;
       const basePtsLen = baselinePolylinePoints?.length || 0;
@@ -496,22 +545,28 @@ export function createMinimap({
 
       if (
         !dirty &&
-        floor === lastFloor &&
+        sfloor === lastFloor &&
         qx === lastQx &&
         qz === lastQz &&
         qyaw === lastQyaw &&
+        qAcc === lastQAcc &&
+        normLocSource === lastLocSource &&
+        normGpsStatus === lastGpsStatus &&
         routeSig === lastRouteSig
       ) {
         return;
       }
 
-      lastFloor = floor;
+      lastFloor = sfloor;
       lastQx = qx;
       lastQz = qz;
       lastQyaw = qyaw;
+      lastQAcc = qAcc;
+      lastLocSource = normLocSource;
+      lastGpsStatus = normGpsStatus;
       lastRouteSig = routeSig;
 
-      render({ floor, x: sx, z: sz, yaw: syaw, stairBounds, routeData, polylinePoints, baselinePolylinePoints, crowdRerouted, checklistItems, npcMarkers });
+      render({ floor: sfloor, x: sx, z: sz, yaw: syaw, stairBounds, routeData, polylinePoints, baselinePolylinePoints, crowdRerouted, checklistItems, npcMarkers, gpsAccuracyMeters: accMeters, locSource: normLocSource, gpsStatus: normGpsStatus });
       dirty = false;
     },
     markDirty() {

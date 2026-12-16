@@ -490,10 +490,212 @@ canvas {
   font-size: 11px;
   color: var(--sp-text-muted);
   display: flex;
-  gap: 10px;
+  gap: 6px 9px;
   align-items: center;
   flex-wrap: wrap;
   padding: 6px 11px;
+}
+
+.loc-hud strong,
+#gpsAccuracy,
+#locHeading,
+#locDrift,
+#locSteps {
+  font-variant-numeric: tabular-nums;
+}
+
+#gpsStatusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border: 1px solid rgba(71, 85, 105, 0.75);
+  background: rgba(51, 65, 85, 0.72);
+  color: #cbd5e1;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#gpsStatusBadge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+#gpsStatusBadge[data-gps-state="idle"] {
+  background: rgba(51, 65, 85, 0.72);
+  border-color: rgba(100, 116, 139, 0.65);
+  color: #cbd5e1;
+}
+
+#gpsStatusBadge[data-gps-state="searching"] {
+  background: rgba(14, 116, 144, 0.36);
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #7dd3fc;
+}
+
+#gpsStatusBadge[data-gps-state="locked"] {
+  background: rgba(13, 148, 136, 0.34);
+  border-color: rgba(45, 212, 191, 0.78);
+  color: #5eead4;
+}
+
+#gpsStatusBadge[data-gps-state="degraded"] {
+  background: rgba(180, 83, 9, 0.38);
+  border-color: rgba(251, 191, 36, 0.78);
+  color: #fde68a;
+}
+
+#gpsStatusBadge[data-gps-state="denied"] {
+  background: rgba(185, 28, 28, 0.38);
+  border-color: rgba(248, 113, 113, 0.78);
+  color: #fca5a5;
+}
+
+#gpsStatusBadge[data-gps-state="unavailable"] {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(100, 116, 139, 0.55);
+  color: #94a3b8;
+}
+
+.loc-hud-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(51, 65, 85, 0.78);
+  color: var(--sp-text-muted);
+  white-space: nowrap;
+}
+
+#gpsAccuracy {
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
+#locHeading {
+  color: #99f6e4;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#locSource {
+  color: var(--sp-teal-bright);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+#btnCalibrateEntrance {
+  border-color: rgba(45, 212, 191, 0.55);
+  color: #ccfbf1;
+}
+
+#btnCalibrateEntrance:hover:not(:disabled) {
+  background: var(--sp-teal);
+  border-color: var(--sp-teal-bright);
+  color: #ffffff;
+}
+
+/* Geo-Anchor Calibration Popover */
+#geoAnchorPanel {
+  display: none;
+  position: fixed;
+  bottom: max(96px, calc(env(safe-area-inset-bottom) + 96px));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 35;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: var(--sp-bg-strong);
+  border: 1px solid var(--sp-border-teal);
+  border-radius: var(--sp-radius);
+  padding: 11px 13px;
+  box-shadow: 0 16px 38px rgba(2, 6, 23, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+#geoAnchorPanel.is-open {
+  display: block;
+}
+
+.geo-anchor-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.geo-anchor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.geo-anchor-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sp-teal-bright);
+  letter-spacing: 0.02em;
+}
+
+.geo-anchor-status {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--sp-text-muted);
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(51, 65, 85, 0.82);
+}
+
+.geo-anchor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.geo-anchor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.geo-anchor-field-full {
+  grid-column: 1 / -1;
+}
+
+.geo-anchor-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--sp-text-dim);
+}
+
+.geo-anchor-input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.geo-anchor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  padding-top: 4px;
+  border-top: 1px solid rgba(51, 65, 85, 0.65);
 }
 
 .controls-bar {
@@ -642,6 +844,100 @@ canvas {
   line-height: 1.35;
 }
 
+.reanchor-qr-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+}
+
+.reanchor-qr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reanchor-qr-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sp-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.reanchor-scan-pill,
+#reanchorQrScanPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid rgba(71, 85, 105, 0.75);
+  background: rgba(30, 41, 59, 0.9);
+  color: var(--sp-text-muted);
+  white-space: nowrap;
+}
+
+.reanchor-scan-pill[data-scan-state="scanning"],
+#reanchorQrScanPill[data-scan-state="scanning"] {
+  border-color: rgba(56, 189, 248, 0.7);
+  background: rgba(12, 74, 110, 0.48);
+  color: #7dd3fc;
+}
+
+.reanchor-scan-pill[data-scan-state="detected"],
+#reanchorQrScanPill[data-scan-state="detected"] {
+  border-color: rgba(52, 211, 153, 0.75);
+  background: rgba(6, 78, 59, 0.55);
+  color: #6ee7b7;
+}
+
+.reanchor-scan-pill[data-scan-state="unsupported"],
+#reanchorQrScanPill[data-scan-state="unsupported"] {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(120, 53, 15, 0.35);
+  color: #fde68a;
+}
+
+.reanchor-qr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reanchor-qr-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(71, 85, 105, 0.8);
+  background: rgba(30, 41, 59, 0.92);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.reanchor-qr-chip:hover {
+  border-color: var(--sp-teal-bright);
+  background: rgba(13, 148, 136, 0.28);
+  color: #ffffff;
+}
+
+.reanchor-qr-chip.is-active {
+  border-color: var(--sp-teal-bright);
+  background: rgba(13, 148, 136, 0.42);
+  color: #ccfbf1;
+}
+
 .reanchor-text-block {
   display: flex;
   flex-direction: column;
@@ -784,6 +1080,12 @@ canvas {
   border-color: rgba(251, 191, 36, 0.6);
   color: #fde68a;
   background: rgba(120, 53, 15, 0.4);
+}
+
+.reanchor-badge-qr {
+  border-color: rgba(45, 212, 191, 0.72);
+  color: #99f6e4;
+  background: rgba(13, 148, 136, 0.36);
 }
 
 .reanchor-candidate-meta {
@@ -976,6 +1278,10 @@ canvas {
 @media (pointer: coarse), (max-width: 900px) {
   .mobile-controls-toggle {
     display: inline-flex;
+  }
+
+  .mobile-controls-wrap {
+    bottom: max(138px, calc(env(safe-area-inset-bottom) + 138px));
   }
 
   .hint-desktop {
@@ -1177,7 +1483,7 @@ canvas {
 
   .mobile-controls-wrap {
     left: max(12px, env(safe-area-inset-left));
-    bottom: max(96px, calc(env(safe-area-inset-bottom) + 96px));
+    bottom: max(168px, calc(env(safe-area-inset-bottom) + 168px));
   }
 
   .joystick-base {
@@ -1194,15 +1500,48 @@ canvas {
   }
 
   .loc-hud {
-    padding: 5px 9px;
-    gap: 7px;
+    padding: 5px 8px;
+    gap: 5px 7px;
     font-size: 10.5px;
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 
   .loc-hud .btn {
     min-height: 32px;
+    padding: 4px 8px;
+    font-size: 10.5px;
+  }
+
+  #gpsStatusBadge {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+
+  .loc-hud-metric {
+    padding: 2px 5px;
+    font-size: 10px;
+  }
+
+  #geoAnchorPanel {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(160px, calc(env(safe-area-inset-bottom) + 160px));
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    padding: 10px 11px;
+  }
+
+  .geo-anchor-actions .btn {
+    min-height: 36px;
+    flex: 1 1 auto;
+  }
+
+  .reanchor-qr-chip {
+    min-height: 32px;
     padding: 4px 9px;
+    font-size: 11px;
   }
 
   .controls-bar {

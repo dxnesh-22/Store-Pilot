@@ -248,7 +248,7 @@
       gap: 12px;
     }
 
-    .sk-view-scroll > .sk-card {
+    .sk-view-scroll>.sk-card {
       flex: 0 0 auto;
     }
 
@@ -1034,10 +1034,14 @@
         </div>
 
         <nav class="sk-nav-tabs" role="tablist" aria-label="Operations Views">
-          <button class="sk-tab-btn active" type="button" role="tab" aria-selected="true" data-tab="restock">3D Restock Queue</button>
-          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="dropoff">Drop-Off Tracking</button>
-          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="heatmap">Aisle Heatmaps</button>
-          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="reports">Daily, Weekly &amp; Monthly Reports</button>
+          <button class="sk-tab-btn active" type="button" role="tab" aria-selected="true" data-tab="restock">3D Restock
+            Queue</button>
+          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="dropoff">Drop-Off
+            Tracking</button>
+          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="heatmap">Aisle
+            Heatmaps</button>
+          <button class="sk-tab-btn" type="button" role="tab" aria-selected="false" data-tab="reports">Daily, Weekly
+            &amp; Monthly Reports</button>
         </nav>
 
         <div class="sk-header-actions">
@@ -1066,10 +1070,12 @@
             <div class="sk-card-head">
               <div>
                 <div class="sk-card-title">3D Store Digital Twin</div>
-                <div class="sk-card-sub" id="twinSubtitle">Exact shelf-surface alert pins • Click any pin to focus &amp; inspect</div>
+                <div class="sk-card-sub" id="twinSubtitle">Exact shelf-surface alert pins • Click any pin to focus &amp;
+                  inspect</div>
               </div>
               <div class="sk-row-flex">
-                <button class="btn btn-xs active" id="floorAllBtn" type="button" data-floor-filter="all">All Floors</button>
+                <button class="btn btn-xs active" id="floorAllBtn" type="button" data-floor-filter="all">All
+                  Floors</button>
                 <button class="btn btn-xs" id="floor1Btn" type="button" data-floor-filter="1">Floor 1</button>
                 <button class="btn btn-xs" id="floor2Btn" type="button" data-floor-filter="2">Floor 2</button>
                 <button class="btn btn-xs" id="resetTwinViewBtn" type="button">Reset View</button>
@@ -1078,19 +1084,28 @@
             <div class="sk-twin-wrap" id="twinCanvasWrap">
               <canvas id="twinCanvas"></canvas>
               <div class="sk-twin-pad" role="group" aria-label="Pan 3D store twin">
-                <button class="sk-twin-pad-btn" type="button" data-twin-pan="up" aria-label="Pan up (Y+)" title="Pan up (Y+)">Y+</button>
-                <button class="sk-twin-pad-btn" type="button" data-twin-pan="forward" aria-label="Pan forward (W / Up)" title="Pan forward (W / ArrowUp)">▲</button>
-                <button class="sk-twin-pad-btn" type="button" data-twin-pan="down" aria-label="Pan down (Y-)" title="Pan down (Y-)">Y-</button>
-                <button class="sk-twin-pad-btn" type="button" data-twin-pan="left" aria-label="Pan left (A / Left)" title="Pan left (A / ArrowLeft)">◀</button>
-                <button class="sk-twin-pad-btn" type="button" data-twin-pan="back" aria-label="Pan backward (S / Down)" title="Pan backward (S / ArrowDown)">▼</button>
-                <button class="sk-twin-pad-btn" type="button" data-twin-pan="right" aria-label="Pan right (D / Right)" title="Pan right (D / ArrowRight)">▶</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="up" aria-label="Pan up (Y+)"
+                  title="Pan up (Y+)">Y+</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="forward" aria-label="Pan forward (W / Up)"
+                  title="Pan forward (W / ArrowUp)">▲</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="down" aria-label="Pan down (Y-)"
+                  title="Pan down (Y-)">Y-</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="left" aria-label="Pan left (A / Left)"
+                  title="Pan left (A / ArrowLeft)">◀</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="back" aria-label="Pan backward (S / Down)"
+                  title="Pan backward (S / ArrowDown)">▼</button>
+                <button class="sk-twin-pad-btn" type="button" data-twin-pan="right" aria-label="Pan right (D / Right)"
+                  title="Pan right (D / ArrowRight)">▶</button>
               </div>
               <div id="twinPinTooltip" class="sk-twin-tooltip" role="tooltip"></div>
               <div class="sk-twin-overlay-bottom">
                 <div class="sk-legend">
-                  <span><span class="sk-dot" style="background:#ef4444;box-shadow:0 0 8px #ef4444;"></span>Out-of-Stock</span>
-                  <span><span class="sk-dot" style="background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></span>Low-Stock (≤2)</span>
-                  <span><span class="sk-dot" style="background:#5eead4;box-shadow:0 0 8px #5eead4;"></span>Selected</span>
+                  <span><span class="sk-dot"
+                      style="background:#ef4444;box-shadow:0 0 8px #ef4444;"></span>Out-of-Stock</span>
+                  <span><span class="sk-dot" style="background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></span>Low-Stock
+                    (≤2)</span>
+                  <span><span class="sk-dot"
+                      style="background:#5eead4;box-shadow:0 0 8px #5eead4;"></span>Selected</span>
                 </div>
                 <div class="sk-legend" id="twinPinSummary">0 active pins</div>
               </div>
@@ -1105,13 +1120,16 @@
                 <div class="sk-card-sub" id="queueSubtitle">Ranked by Demand &amp; Traffic Priority Score</div>
               </div>
               <div class="sk-row-flex" role="group" aria-label="Queue display mode">
-                <button class="btn btn-xs active" id="modeAlertsBtn" type="button" data-queue-mode="alerts">Alerts Only</button>
-                <button class="btn btn-xs" id="modeCatalogBtn" type="button" data-queue-mode="catalog">All Catalog (752)</button>
+                <button class="btn btn-xs active" id="modeAlertsBtn" type="button" data-queue-mode="alerts">Alerts
+                  Only</button>
+                <button class="btn btn-xs" id="modeCatalogBtn" type="button" data-queue-mode="catalog">All Catalog
+                  (752)</button>
               </div>
             </div>
             <div class="sk-queue-controls">
               <div class="sk-row-flex">
-                <input id="queueSearchInput" class="sk-input" type="search" placeholder="Search SKU, product, rack, category..." style="flex:1;min-width:140px;" />
+                <input id="queueSearchInput" class="sk-input" type="search"
+                  placeholder="Search SKU, product, rack, category..." style="flex:1;min-width:140px;" />
                 <select id="queueFloorSelect" class="sk-select" aria-label="Filter by floor">
                   <option value="all">All Floors</option>
                   <option value="1">Floor 1</option>
@@ -1129,7 +1147,8 @@
                   <option value="out_of_stock">Out of Stock</option>
                   <option value="low_stock">Low Stock (1–2)</option>
                 </select>
-                <button class="btn btn-xs" id="queueChimeToggleBtn" type="button" aria-pressed="false" title="Play chime on new live out-of-stock alerts">Chime: Off</button>
+                <button class="btn btn-xs" id="queueChimeToggleBtn" type="button" aria-pressed="false"
+                  title="Play chime on new live out-of-stock alerts">Chime: Off</button>
               </div>
             </div>
             <div id="queueListEl" class="sk-queue-list" tabindex="0"></div>
@@ -1139,7 +1158,8 @@
               <button class="btn btn-xs" id="queuePageNextBtn" type="button">Next →</button>
             </div>
             <div class="sk-recently-strip" id="recentlyRestockedStrip">
-              <button class="sk-recently-toggle" id="recentlyRestockedToggleBtn" type="button" aria-expanded="false" aria-controls="recentlyRestockedBody">
+              <button class="sk-recently-toggle" id="recentlyRestockedToggleBtn" type="button" aria-expanded="false"
+                aria-controls="recentlyRestockedBody">
                 <span id="recentlyRestockedLabel">Recently Restocked (0)</span>
                 <span id="recentlyRestockedChevron" aria-hidden="true">▸</span>
               </button>
@@ -1160,12 +1180,14 @@
             <div class="sk-inspector-body">
               <div class="sk-inspector-canvas-wrap" id="inspectorCanvasWrap">
                 <canvas id="inspectorCanvas"></canvas>
-                <button id="inspSpinToggleBtn" class="btn btn-xs sk-insp-spin-btn" type="button" aria-pressed="false" title="Pause or resume turntable spin">Pause Spin</button>
+                <button id="inspSpinToggleBtn" class="btn btn-xs sk-insp-spin-btn" type="button" aria-pressed="false"
+                  title="Pause or resume turntable spin">Pause Spin</button>
                 <div id="inspectorModelStatus" class="sk-inspector-model-status">Loading model...</div>
               </div>
 
               <div>
-                <div id="inspectorName" style="font-size:15px;font-weight:800;color:#ffffff;line-height:1.25;">Select a product</div>
+                <div id="inspectorName" style="font-size:15px;font-weight:800;color:#ffffff;line-height:1.25;">Select a
+                  product</div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
                   <span id="inspectorCategory" style="font-size:11.5px;color:#5eead4;font-weight:600;">—</span>
                   <span id="inspectorPrice" style="font-size:15px;font-weight:800;color:#fde68a;">₹0</span>
@@ -1179,7 +1201,8 @@
                 </div>
                 <div class="sk-meta-box" style="grid-column: 1 / -1;">
                   <div class="sk-meta-label">World Coordinates (X, Y, Z)</div>
-                  <div id="inspectorCoords" class="sk-meta-val" style="font-family:ui-monospace,Consolas,monospace;font-size:11.5px;">—</div>
+                  <div id="inspectorCoords" class="sk-meta-val"
+                    style="font-family:ui-monospace,Consolas,monospace;font-size:11.5px;">—</div>
                 </div>
                 <div class="sk-meta-box">
                   <div class="sk-meta-label">3D Routed / Picked</div>
@@ -1191,16 +1214,21 @@
                 </div>
               </div>
 
-              <div style="padding:10px;border-radius:9px;background:rgba(30,41,59,0.58);border:1px solid rgba(71,85,105,0.65);display:flex;flex-direction:column;gap:8px;">
-                <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">Instant Restock &amp; Stock Actions</div>
+              <div
+                style="padding:10px;border-radius:9px;background:rgba(30,41,59,0.58);border:1px solid rgba(71,85,105,0.65);display:flex;flex-direction:column;gap:8px;">
+                <div
+                  style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">
+                  Instant Restock &amp; Stock Actions</div>
                 <div class="sk-row-flex">
                   <button class="btn btn-xs active" id="inspAdd6Btn" type="button">+6</button>
                   <button class="btn btn-xs active" id="inspAdd10Btn" type="button">+10</button>
                   <button class="btn btn-xs btn-teal-soft" id="inspFocusBtn" type="button">Focus in 3D</button>
-                  <button class="btn btn-xs btn-danger" id="inspSetZeroBtn" type="button" title="Simulate shelf stockout">Set 0</button>
+                  <button class="btn btn-xs btn-danger" id="inspSetZeroBtn" type="button"
+                    title="Simulate shelf stockout">Set 0</button>
                 </div>
                 <div class="sk-row-flex">
-                  <input id="inspCustomQtyInput" class="sk-input" type="number" min="0" max="999" value="6" style="width:76px;" aria-label="Custom stock quantity" />
+                  <input id="inspCustomQtyInput" class="sk-input" type="number" min="0" max="999" value="6"
+                    style="width:76px;" aria-label="Custom stock quantity" />
                   <select id="inspCustomModeSelect" class="sk-select" aria-label="Stock apply mode">
                     <option value="add">Add (+qty)</option>
                     <option value="set">Set Exact (=qty)</option>
@@ -1247,7 +1275,8 @@
           <div class="sk-card-head">
             <div>
               <div class="sk-card-title">SKU Funnel &amp; Drop-Off Tracking</div>
-              <div class="sk-card-sub" id="doStatusSub">Live <code>sp_sku_telemetry_v2</code> joined with 752-SKU catalog</div>
+              <div class="sk-card-sub" id="doStatusSub">Live <code>sp_sku_telemetry_v2</code> joined with 752-SKU
+                catalog</div>
             </div>
             <div class="sk-row-flex">
               <select id="doWindowSelect" class="sk-select" aria-label="Drop-off window">
@@ -1255,7 +1284,8 @@
                 <option value="7d">Window: Last 7 Days</option>
                 <option value="30d">Window: Last 30 Days</option>
               </select>
-              <input id="dropoffSearchInput" class="sk-input" type="search" placeholder="Filter SKU, product, category..." />
+              <input id="dropoffSearchInput" class="sk-input" type="search"
+                placeholder="Filter SKU, product, category..." />
               <select id="dropoffFloorSelect" class="sk-select" aria-label="Drop-off floor filter">
                 <option value="all">All Floors</option>
                 <option value="1">Floor 1</option>
@@ -1292,12 +1322,15 @@
                 <option value="sim">Simulated Peak</option>
               </select>
               <div class="sk-row-flex" role="group" aria-label="Heatmap source mode">
-                <button class="btn btn-xs active" id="hmModeLiveBtn" type="button" data-hm-source="live">Live (sp_aisle_heatmap_v2)</button>
+                <button class="btn btn-xs active" id="hmModeLiveBtn" type="button" data-hm-source="live">Live
+                  (sp_aisle_heatmap_v2)</button>
                 <button class="btn btn-xs" id="hmModeSimBtn" type="button" data-hm-source="sim">Simulated Peak</button>
               </div>
               <div class="sk-row-flex" id="hmSubModeWrap" role="group" aria-label="Live snapshot type">
-                <button class="btn btn-xs active" id="hmSubCumulativeBtn" type="button" data-hm-layer="floors">Cumulative EMA</button>
-                <button class="btn btn-xs" id="hmSubInstantBtn" type="button" data-hm-layer="instantFloors">Instant</button>
+                <button class="btn btn-xs active" id="hmSubCumulativeBtn" type="button"
+                  data-hm-layer="floors">Cumulative EMA</button>
+                <button class="btn btn-xs" id="hmSubInstantBtn" type="button"
+                  data-hm-layer="instantFloors">Instant</button>
               </div>
             </div>
           </div>
@@ -1359,7 +1392,8 @@
                 <span>Daily, Weekly &amp; Monthly Product Performance Reports</span>
                 <span id="repDemoBadge" class="sk-demo-pill" hidden>SYNTHETIC DEMO</span>
               </div>
-              <div class="sk-card-sub" id="repSubHeader">Reads bucketed <code>sp_sku_telemetry_v2</code> (Live Telemetry Only by default; opt-in Synthetic Demo Baseline)</div>
+              <div class="sk-card-sub" id="repSubHeader">Reads bucketed <code>sp_sku_telemetry_v2</code> (Live Telemetry
+                Only by default; opt-in Synthetic Demo Baseline)</div>
             </div>
             <div class="sk-row-flex">
               <div class="sk-row-flex" role="group" aria-label="Report period">
@@ -1388,9 +1422,12 @@
               </select>
               <button class="btn btn-xs btn-teal-soft" id="exportReportCsvBtn" type="button">Export CSV</button>
               <button class="btn btn-xs btn-teal-soft" id="exportReportJsonBtn" type="button">Export JSON</button>
-              <button class="btn btn-xs" id="exportDailyCsvBtn" type="button" title="Export Daily CSV">Daily CSV</button>
-              <button class="btn btn-xs" id="exportWeeklyCsvBtn" type="button" title="Export Weekly CSV">Weekly CSV</button>
-              <button class="btn btn-xs" id="exportMonthlyCsvBtn" type="button" title="Export Monthly CSV">Monthly CSV</button>
+              <button class="btn btn-xs" id="exportDailyCsvBtn" type="button" title="Export Daily CSV">Daily
+                CSV</button>
+              <button class="btn btn-xs" id="exportWeeklyCsvBtn" type="button" title="Export Weekly CSV">Weekly
+                CSV</button>
+              <button class="btn btn-xs" id="exportMonthlyCsvBtn" type="button" title="Export Monthly CSV">Monthly
+                CSV</button>
             </div>
           </div>
         </div>
@@ -1841,7 +1878,7 @@
         chimeAudioCtx = new AudioCtx();
       }
       if (chimeAudioCtx.state === 'suspended') {
-        chimeAudioCtx.resume().catch(() => {});
+        chimeAudioCtx.resume().catch(() => { });
       }
       return chimeAudioCtx;
     }
@@ -2571,7 +2608,7 @@
       }
 
       if (lower === 'w' || lower === 'a' || lower === 's' || lower === 'd' ||
-          key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+        key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
         ev.preventDefault();
         cancelTwinFly();
         twinHeldKeys.add(lower);
@@ -3247,9 +3284,9 @@
           </thead>
           <tbody>
             ${filtered.map((r) => {
-              const badgeCls = r.stock === 0 ? 'sk-badge-out' : (r.stock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
-              const rateColor = r.dropOffPct >= 50 ? '#fca5a5' : (r.dropOffPct >= 25 ? '#fde68a' : '#86efac');
-              return `
+        const badgeCls = r.stock === 0 ? 'sk-badge-out' : (r.stock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
+        const rateColor = r.dropOffPct >= 50 ? '#fca5a5' : (r.dropOffPct >= 25 ? '#fde68a' : '#86efac');
+        return `
                 <tr>
                   <td>
                     <div style="font-weight:700;color:#fff;">${escapeHtml(r.item.name)}</div>
@@ -3264,7 +3301,7 @@
                   <td><button class="btn btn-xs btn-teal-soft" type="button" data-inspect-sku="${escapeHtml(r.item.key)}">Inspect / Restock</button></td>
                 </tr>
               `;
-            }).join('')}
+      }).join('')}
           </tbody>
         </table>
       `;
@@ -3977,11 +4014,11 @@
           </thead>
           <tbody>
             ${filtered.slice(0, 250).map((r) => {
-              const badgeCls = r.currentStock === 0 ? 'sk-badge-out' : (r.currentStock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
-              const demandPct = Math.min(100, Math.round((r.routed / maxRouted) * 100));
-              const convPct = Math.min(100, Math.round(r.checkoutConvPct));
-              const convColor = convPct >= 65 ? '#22c55e' : (convPct >= 35 ? '#f59e0b' : '#ef4444');
-              return `
+        const badgeCls = r.currentStock === 0 ? 'sk-badge-out' : (r.currentStock <= 2 ? 'sk-badge-low' : 'sk-badge-in');
+        const demandPct = Math.min(100, Math.round((r.routed / maxRouted) * 100));
+        const convPct = Math.min(100, Math.round(r.checkoutConvPct));
+        const convColor = convPct >= 65 ? '#22c55e' : (convPct >= 35 ? '#f59e0b' : '#ef4444');
+        return `
                 <tr>
                   <td>
                     <div style="font-weight:700;color:#fff;">${escapeHtml(r.item.name)}</div>
@@ -4004,7 +4041,7 @@
                   <td><button class="btn btn-xs btn-teal-soft" type="button" data-rep-inspect="${escapeHtml(r.item.key)}">Inspect</button></td>
                 </tr>
               `;
-            }).join('')}
+      }).join('')}
           </tbody>
         </table>
       `;

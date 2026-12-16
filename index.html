@@ -203,6 +203,21 @@
         Upload or capture any store scene (aisle, rack, stairwell, or shelf label) to localize your position.
       </div>
 
+      <div class="reanchor-qr-section">
+        <div class="reanchor-qr-head">
+          <span class="reanchor-qr-label">Store QR Scan &amp; Quick Anchors</span>
+          <span id="reanchorQrScanPill" class="reanchor-scan-pill" data-scan-state="idle">QR Scan: Ready</span>
+        </div>
+        <div id="reanchorQrChips" class="reanchor-qr-chips" role="group" aria-label="Quick Store QR Anchors">
+          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-ENTRANCE">QR-ENTRANCE</button>
+          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-AISLE-A">QR-F1-AISLE-A</button>
+          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-CENTER">QR-F1-CENTER</button>
+          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F1-CHECKOUT">QR-F1-CHECKOUT</button>
+          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F2-AISLE-B">QR-F2-AISLE-B</button>
+          <button class="reanchor-qr-chip" type="button" data-qr-id="QR-F2-STAIRS">QR-F2-STAIRS</button>
+        </div>
+      </div>
+
       <div class="reanchor-text-block">
         <div class="reanchor-text-head">
           <label for="reanchorRawText" class="reanchor-text-label">Detected / Editable Text Cues</label>
@@ -250,7 +265,49 @@
     <div id="dbgBench" style="color:#93c5fd;">Bench: idle</div>
   </div>
 
+  <div id="geoAnchorPanel" role="dialog" aria-label="Store Geo-Anchor Calibration" aria-hidden="true">
+    <div class="geo-anchor-inner">
+      <div class="geo-anchor-header">
+        <strong class="geo-anchor-title">Store Geo-Anchor (Entrance)</strong>
+        <button class="btn btn-icon-close" id="geoAnchorCloseBtn" type="button" aria-label="Close Geo-Anchor Panel">✕</button>
+      </div>
+      <div id="geoAnchorStatus" class="geo-anchor-status" role="status" aria-live="polite">
+        No GPS anchor configured yet. Stand at Store Entrance and lock GPS or enter coordinates manually.
+      </div>
+      <div class="geo-anchor-fields">
+        <label class="geo-anchor-field">
+          <span class="geo-anchor-label">Entrance Lat</span>
+          <input id="geoOriginLatInput" class="geo-anchor-input sp-input" type="number" step="any" placeholder="e.g. 12.971600" />
+        </label>
+        <label class="geo-anchor-field">
+          <span class="geo-anchor-label">Entrance Lon</span>
+          <input id="geoOriginLonInput" class="geo-anchor-input sp-input" type="number" step="any" placeholder="e.g. 77.594600" />
+        </label>
+        <label class="geo-anchor-field geo-anchor-field-full">
+          <span class="geo-anchor-label">Store Bearing (° CW from True North, -Z forward)</span>
+          <input id="geoBearingDegInput" class="geo-anchor-input sp-input" type="number" step="0.1" placeholder="0.0" />
+        </label>
+      </div>
+      <div class="geo-anchor-actions">
+        <button class="btn" id="geoAnchorUseGpsBtn" type="button">Use Current GPS</button>
+        <button class="btn active" id="geoAnchorSaveBtn" type="button">Save Anchor</button>
+        <button class="btn btn-danger" id="geoAnchorResetBtn" type="button">Reset Geo-Anchor</button>
+      </div>
+    </div>
+  </div>
+
   <div class="hud-bottom">
+    <div id="nearBanner" class="near-banner" role="status" aria-live="polite"></div>
+    <div class="panel loc-hud" aria-label="Localization Telemetry">
+      <span id="gpsStatusBadge" data-gps-state="idle">GPS: Off</span>
+      <span class="loc-hud-metric">Acc <strong id="gpsAccuracy">--</strong></span>
+      <span class="loc-hud-metric">Hdg <strong id="locHeading">000° • MANUAL</strong></span>
+      <span class="loc-hud-metric">Src <strong id="locSource">qr</strong></span>
+      <span class="loc-hud-metric">Drift <strong id="locDrift">0.00m</strong></span>
+      <span class="loc-hud-metric">Steps <strong id="locSteps">0</strong></span>
+      <button class="btn" id="btnImuToggle" type="button" aria-pressed="false">Sensors: Off</button>
+      <button class="btn" id="btnCalibrateEntrance" type="button" aria-expanded="false" aria-controls="geoAnchorPanel">Set Current GPS as Store Entrance</button>
+    </div>
     <div class="panel controls controls-bar">
       <span class="hint-desktop"><strong>WASD / Arrows</strong> Walk • <strong>Shift</strong> Crouch •
         <strong>Space</strong> Jump • <strong>Drag</strong> Look • <strong>Scroll</strong> Zoom • <strong>Hover</strong>
@@ -266,7 +323,19 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-    import { PdrTracker } from './assets/js/pdr.js';
+    import {
+      PdrTracker,
+      DEFAULT_ENTRANCE_ANCHOR,
+      readGeoAnchor,
+      writeGeoAnchor,
+      clearGeoAnchor,
+      normalizeGeoAnchor,
+      calibrateEntranceGeoAnchor,
+      extractCompassHeadingFromDeviceOrientation,
+      storeYawToCompassDeg,
+      normalizeAngle,
+      wrapDeg360,
+    } from './assets/js/pdr.js';
     import { createMobileControls } from './assets/js/mobile-controls.js';
     import { createMinimap } from './assets/js/minimap.js?v=20261213c';
     import { createCheckoutStations } from './assets/js/checkout-station.js';
@@ -639,7 +708,9 @@
       x: man.x,
       y: man.y,
       z: man.z,
+      floor: man.floor,
       heading: man.yaw,
+      headingSource: 'manual',
       source: 'qr',
       driftMeters: 0.0,
       stepCount: 0,
@@ -669,30 +740,122 @@
     shopperLiveMarker.add(markerOuterRing, markerInnerDot, markerDirDot);
     scene.add(shopperLiveMarker);
 
+    const GPS_STATUS_LABELS = {
+      idle: 'GPS: Off',
+      searching: 'GPS: Searching',
+      locked: 'GPS: Locked',
+      degraded: 'GPS: Degraded',
+      denied: 'GPS: Denied',
+      unavailable: 'GPS: Unavailable',
+    };
+    const HEADING_SOURCE_LABELS = {
+      manual: 'MANUAL',
+      abs_sensor: 'ABS',
+      compass: 'COMPASS',
+      gyro: 'GYRO',
+      gps: 'GPS',
+      qr: 'QR',
+      visual: 'VISUAL',
+    };
+
     let lastLocSourceText = null;
     let lastLocDriftText = null;
     let lastLocStepsText = null;
+    let lastGpsStateText = null;
+    let lastGpsLabelText = null;
+    let lastGpsAccText = null;
+    let lastLocHeadingText = null;
+
+    let minimapAuxReady = false;
+    function refreshMinimapFromState() {
+      if (!minimap) return;
+      try {
+        const pdrState = typeof pdr !== 'undefined' && pdr ? pdr.getState() : null;
+        const rState = minimapAuxReady ? routeState : null;
+        const clItems = minimapAuxReady ? Array.from(shoppingChecklist.values()) : [];
+        minimap.update({
+          floor: man.floor,
+          x: man.x,
+          z: man.z,
+          yaw: man.yaw,
+          stairBounds,
+          routeActive: Boolean(rState?.active),
+          crowdRerouted: Boolean(rState?.crowdRerouted),
+          routeData: rState?.routeData || null,
+          polylinePoints: rState?.polylinePoints || [],
+          baselinePolylinePoints: rState?.baselinePolylinePoints || [],
+          checklistItems: clItems,
+          npcMarkers: npcManager ? npcManager.getMinimapMarkers() : [],
+          gpsAccuracyMeters: pdrState ? pdrState.accuracyMeters : null,
+          locSource: locState.source,
+          gpsStatus: pdrState ? pdrState.gpsStatus : 'idle',
+        });
+      } catch (mmErr) {
+        console.warn('[Minimap] update failed:', mmErr);
+      }
+    }
+
     function syncShopperMarkerAndHud() {
       shopperLiveMarker.position.set(locState.x, locState.y + 0.04, locState.z);
       shopperLiveMarker.rotation.y = locState.heading;
-      const srcTxt = String(locState.source);
+
+      const pdrState = typeof pdr !== 'undefined' && pdr ? pdr.getState() : null;
+      const anchor = typeof pdr !== 'undefined' && pdr ? pdr.getGeoAnchor() : null;
+
+      const srcTxt = String(locState.source || pdrState?.source || 'qr');
       if (srcTxt !== lastLocSourceText) {
         const srcEl = document.getElementById('locSource');
         if (srcEl) srcEl.textContent = srcTxt;
         lastLocSourceText = srcTxt;
       }
-      const driftTxt = `${locState.driftMeters.toFixed(2)}m`;
+
+      const driftTxt = `${Number(locState.driftMeters || 0).toFixed(2)}m`;
       if (driftTxt !== lastLocDriftText) {
         const driftEl = document.getElementById('locDrift');
         if (driftEl) driftEl.textContent = driftTxt;
         lastLocDriftText = driftTxt;
       }
-      const stepsTxt = String(locState.stepCount);
+
+      const stepsTxt = String(locState.stepCount || 0);
       if (stepsTxt !== lastLocStepsText) {
         const stepsEl = document.getElementById('locSteps');
         if (stepsEl) stepsEl.textContent = stepsTxt;
         lastLocStepsText = stepsTxt;
       }
+
+      const gpsState = pdrState?.gpsStatus || 'idle';
+      const gpsLabel = GPS_STATUS_LABELS[gpsState] || 'GPS: Off';
+      if (gpsState !== lastGpsStateText || gpsLabel !== lastGpsLabelText) {
+        const badgeEl = document.getElementById('gpsStatusBadge');
+        if (badgeEl) {
+          badgeEl.dataset.gpsState = gpsState;
+          badgeEl.textContent = gpsLabel;
+        }
+        lastGpsStateText = gpsState;
+        lastGpsLabelText = gpsLabel;
+      }
+
+      const accVal = pdrState?.accuracyMeters;
+      const accTxt = Number.isFinite(accVal) && accVal >= 0 ? `±${accVal.toFixed(1)}m` : '--';
+      if (accTxt !== lastGpsAccText) {
+        const accEl = document.getElementById('gpsAccuracy');
+        if (accEl) accEl.textContent = accTxt;
+        lastGpsAccText = accTxt;
+      }
+
+      const bearingDeg = anchor?.storeBearingDeg ?? 0;
+      const compassDeg = Math.round(storeYawToCompassDeg(locState.heading, bearingDeg)) % 360;
+      const degPadded = String((compassDeg + 360) % 360).padStart(3, '0');
+      const hSrcKey = locState.headingSource || pdrState?.headingSource || 'manual';
+      const hSrcTag = HEADING_SOURCE_LABELS[hSrcKey] || String(hSrcKey).toUpperCase();
+      const hdgTxt = `${degPadded}° • ${hSrcTag}`;
+      if (hdgTxt !== lastLocHeadingText) {
+        const hdgEl = document.getElementById('locHeading');
+        if (hdgEl) hdgEl.textContent = hdgTxt;
+        lastLocHeadingText = hdgTxt;
+      }
+
+      refreshMinimapFromState();
     }
 
     const urlParams = new URLSearchParams(location.search);
@@ -824,28 +987,35 @@
     function handlePdrStep(stepState) {
       if (!pdr.active || pdr.mode !== 'imu' || isWalkingInputActive()) return;
       const heading = Number.isFinite(stepState?.heading) ? stepState.heading : man.yaw;
-      const stepDx = -Math.sin(heading) * pdr.strideMeters;
-      const stepDz = -Math.cos(heading) * pdr.strideMeters;
-      const cx = Math.max(-4.1, Math.min(3.8, man.x + stepDx));
-      const cz = Math.max(-3.5, Math.min(2.85, man.z + stepDz));
+      const nextX = Number.isFinite(stepState?.x) ? stepState.x : man.x;
+      const nextZ = Number.isFinite(stepState?.z) ? stepState.z : man.z;
       const prevX = man.x;
       const prevZ = man.z;
-      if (!collidesEnv(man.x, man.y, man.z, cx, man.z)) man.x = cx;
-      if (!collidesEnv(man.x, man.y, man.z, man.x, cz)) man.z = cz;
+
+      if (!collidesEnv(man.x, man.y, man.z, nextX, man.z)) man.x = nextX;
+      if (!collidesEnv(man.x, man.y, man.z, man.x, nextZ)) man.z = nextZ;
+      if (Math.abs(man.x - nextX) > 1e-4 || Math.abs(man.z - nextZ) > 1e-4) {
+        pdr.syncPose({ x: man.x, z: man.z });
+      }
+
       const moved = Math.hypot(man.x - prevX, man.z - prevZ);
       man.yaw = heading;
       locState.x = man.x;
       locState.y = man.y;
       locState.z = man.z;
+      locState.floor = man.floor;
       locState.heading = heading;
-      locState.source = 'imu';
-      locState.stepCount += 1;
+      locState.headingSource = stepState?.headingSource || pdr.headingSource || locState.headingSource;
+      locState.source = stepState?.source || 'imu';
+      locState.stepCount = Math.max(locState.stepCount + 1, Number(stepState?.stepCount) || 0);
       if (moved > 1e-4) {
         locState.driftMeters = Number((locState.driftMeters + moved).toFixed(4));
       }
+      forceAimRecheck = true;
       syncShopperMarkerAndHud();
+      minimap?.markDirty?.();
       sendWsLocationUpdate({
-        source: 'imu',
+        source: locState.source,
         x: locState.x,
         y: locState.y,
         z: locState.z,
@@ -855,30 +1025,580 @@
       });
     }
 
+    function handlePdrHeadingChange(state) {
+      if (!state || isWalkingInputActive()) return;
+      if (Number.isFinite(state.heading)) {
+        man.yaw = state.heading;
+        locState.heading = state.heading;
+        locState.headingSource = state.headingSource || locState.headingSource;
+        forceAimRecheck = true;
+        syncShopperMarkerAndHud();
+        minimap?.markDirty?.();
+      }
+    }
+
+    let lastSyncedGpsAt = null;
+    function handlePdrStateChange(state) {
+      if (state) {
+        if (state.headingSource) locState.headingSource = state.headingSource;
+        if (state.lastGpsAt && state.lastGpsAt !== lastSyncedGpsAt) {
+          lastSyncedGpsAt = state.lastGpsAt;
+          if (state.source) locState.source = state.source;
+          if (state.gpsStatus === 'locked' && state.lastGpsWeight > 0 && !isWalkingInputActive()) {
+            man.x = state.x;
+            man.z = state.z;
+            man.vx = 0;
+            man.vz = 0;
+            locState.x = state.x;
+            locState.z = state.z;
+            locState.driftMeters = state.driftMeters;
+            if (state.headingSource === 'gps' && Number.isFinite(state.heading)) {
+              man.yaw = state.heading;
+              locState.heading = state.heading;
+            }
+            forceAimRecheck = true;
+          }
+        }
+      }
+      if (typeof syncShopperMarkerAndHud === 'function') {
+        syncShopperMarkerAndHud();
+      }
+      if (typeof minimap !== 'undefined' && minimap) {
+        minimap.markDirty?.();
+      }
+    }
+
+    const initialGeoAnchor = readGeoAnchor();
     const pdr = new PdrTracker({
-      anchor: { x: man.x, y: man.y, z: man.z, heading: man.yaw },
+      anchor: { floor: man.floor, x: man.x, y: man.y, z: man.z, heading: man.yaw },
       strideMeters: STRIDE_METERS,
+      geoAnchor: initialGeoAnchor,
+      bounds: { minX: NAV_MIN_X, maxX: NAV_MAX_X, minZ: NAV_MIN_Z, maxZ: NAV_MAX_Z },
       onStep: handlePdrStep,
+      onHeadingChange: handlePdrHeadingChange,
+      onStateChange: handlePdrStateChange,
     });
 
-    syncShopperMarkerAndHud();
+    let gpsWatchId = null;
+    let lastGpsFix = null;
+    let lastCompassDeg = null;
+    let pendingCalibrateOnNextGpsFix = false;
+    let secureContextWarned = false;
 
     const btnImuToggle = document.getElementById('btnImuToggle');
+    const btnCalibrateEntrance = document.getElementById('btnCalibrateEntrance');
+    const geoAnchorPanelEl = document.getElementById('geoAnchorPanel');
+    const geoAnchorCloseBtnEl = document.getElementById('geoAnchorCloseBtn');
+    const geoAnchorStatusEl = document.getElementById('geoAnchorStatus');
+    const geoOriginLatInputEl = document.getElementById('geoOriginLatInput');
+    const geoOriginLonInputEl = document.getElementById('geoOriginLonInput');
+    const geoBearingDegInputEl = document.getElementById('geoBearingDegInput');
+    const geoAnchorUseGpsBtnEl = document.getElementById('geoAnchorUseGpsBtn');
+    const geoAnchorSaveBtnEl = document.getElementById('geoAnchorSaveBtn');
+    const geoAnchorResetBtnEl = document.getElementById('geoAnchorResetBtn');
+
+    function warnIfInsecureContext() {
+      if (window.isSecureContext === false) {
+        if (!secureContextWarned) {
+          secureContextWarned = true;
+          if (typeof showCartToast === 'function') {
+            showCartToast('HTTPS required for mobile sensors/GPS/camera — running in safe fallback mode.', 4200, true);
+          }
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function updateSensorToggleButtonUi() {
+      if (!btnImuToggle) return;
+      if (!pdr.active) {
+        btnImuToggle.textContent = 'Sensors: Off';
+        btnImuToggle.classList.remove('active');
+        btnImuToggle.setAttribute('aria-pressed', 'false');
+      } else if (pdr.mode === 'anchor_only') {
+        btnImuToggle.textContent = 'Sensors: Anchor Only';
+        btnImuToggle.classList.add('active');
+        btnImuToggle.setAttribute('aria-pressed', 'true');
+      } else {
+        btnImuToggle.textContent = 'Sensors: On';
+        btnImuToggle.classList.add('active');
+        btnImuToggle.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    function syncGeoAnchorPanelFields(anchor = pdr.getGeoAnchor(), statusOverride = null) {
+      if (anchor) {
+        if (geoOriginLatInputEl) geoOriginLatInputEl.value = anchor.originLat.toFixed(6);
+        if (geoOriginLonInputEl) geoOriginLonInputEl.value = anchor.originLon.toFixed(6);
+        if (geoBearingDegInputEl) geoBearingDegInputEl.value = anchor.storeBearingDeg.toFixed(1);
+      } else {
+        if (geoOriginLatInputEl && !geoOriginLatInputEl.value) geoOriginLatInputEl.value = '';
+        if (geoOriginLonInputEl && !geoOriginLonInputEl.value) geoOriginLonInputEl.value = '';
+        if (geoBearingDegInputEl && !geoBearingDegInputEl.value) geoBearingDegInputEl.value = '0.0';
+      }
+
+      if (geoAnchorStatusEl) {
+        if (statusOverride) {
+          geoAnchorStatusEl.textContent = statusOverride;
+        } else if (anchor) {
+          const fixNote = lastGpsFix
+            ? ` • Live GPS ±${Number(lastGpsFix.accuracy || 0).toFixed(1)}m`
+            : '';
+          geoAnchorStatusEl.textContent = `Anchor locked: (${anchor.originLat.toFixed(6)}, ${anchor.originLon.toFixed(6)}) • Bearing ${anchor.storeBearingDeg.toFixed(1)}°${fixNote}`;
+        } else if (lastGpsFix) {
+          geoAnchorStatusEl.textContent = `GPS fix ready (±${Number(lastGpsFix.accuracy || 0).toFixed(1)}m). Click "Use Current GPS" to calibrate Entrance (0.0, 2.65).`;
+        } else {
+          geoAnchorStatusEl.textContent = 'No Geo-Anchor saved yet. Wait for GPS fix or enter Entrance coordinates manually.';
+        }
+      }
+    }
+
+    function openGeoAnchorPanel(statusOverride = null) {
+      if (!geoAnchorPanelEl) return;
+      geoAnchorPanelEl.classList.add('is-open');
+      geoAnchorPanelEl.setAttribute('aria-hidden', 'false');
+      btnCalibrateEntrance?.setAttribute('aria-expanded', 'true');
+      syncGeoAnchorPanelFields(pdr.getGeoAnchor(), statusOverride);
+    }
+
+    function closeGeoAnchorPanel() {
+      if (!geoAnchorPanelEl) return;
+      pendingCalibrateOnNextGpsFix = false;
+      geoAnchorPanelEl.classList.remove('is-open');
+      geoAnchorPanelEl.setAttribute('aria-hidden', 'true');
+      btnCalibrateEntrance?.setAttribute('aria-expanded', 'false');
+    }
+
+    function getActiveCompassHeadingDeg() {
+      if (Number.isFinite(lastCompassDeg)) return lastCompassDeg;
+      if (pdr.headingSource === 'abs_sensor' || pdr.headingSource === 'compass') {
+        const bearing = pdr.getGeoAnchor()?.storeBearingDeg ?? 0;
+        return storeYawToCompassDeg(pdr.heading, bearing);
+      }
+      if (lastGpsFix && Number.isFinite(lastGpsFix.heading)) {
+        return lastGpsFix.heading;
+      }
+      return null;
+    }
+
+    function handleIncomingGpsFix(rawSample) {
+      if (!rawSample || typeof rawSample !== 'object') return null;
+      const lat = Number(rawSample.lat ?? rawSample.latitude);
+      const lon = Number(rawSample.lon ?? rawSample.longitude);
+      const accuracy = Number(rawSample.accuracy);
+      const heading = rawSample.heading === null || rawSample.heading === undefined
+        ? null
+        : Number(rawSample.heading);
+      const speed = rawSample.speed === null || rawSample.speed === undefined
+        ? null
+        : Number(rawSample.speed);
+      const timestamp = Number.isFinite(Number(rawSample.timestamp))
+        ? Number(rawSample.timestamp)
+        : Date.now();
+
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+
+      lastGpsFix = {
+        lat,
+        lon,
+        accuracy: Number.isFinite(accuracy) ? accuracy : null,
+        heading: Number.isFinite(heading) ? heading : null,
+        speed: Number.isFinite(speed) ? speed : null,
+        timestamp,
+      };
+
+      if (pendingCalibrateOnNextGpsFix) {
+        pendingCalibrateOnNextGpsFix = false;
+        const calibrated = calibrateEntranceFromGps(lastGpsFix);
+        if (calibrated) {
+          syncGeoAnchorPanelFields(calibrated, `Calibrated Entrance from GPS (±${Number(lastGpsFix.accuracy || 0).toFixed(1)}m).`);
+        }
+      }
+
+      const res = pdr.processGpsUpdate({
+        lat,
+        lon,
+        accuracy: Number.isFinite(accuracy) ? accuracy : 999,
+        heading: Number.isFinite(heading) ? heading : null,
+        speed: Number.isFinite(speed) ? speed : null,
+        timestamp,
+      });
+
+      if (res?.applied) {
+        if (!isWalkingInputActive()) {
+          man.x = res.state.x;
+          man.z = res.state.z;
+          man.vx = 0;
+          man.vz = 0;
+          if (res.state.headingSource === 'gps' && Number.isFinite(res.state.heading)) {
+            man.yaw = res.state.heading;
+          }
+        }
+        locState.x = man.x;
+        locState.y = man.y;
+        locState.z = man.z;
+        locState.floor = man.floor;
+        locState.heading = res.state.heading;
+        locState.headingSource = res.state.headingSource;
+        locState.source = res.state.source;
+        locState.driftMeters = res.state.driftMeters;
+        forceAimRecheck = true;
+      } else if (res?.reason === 'low_accuracy') {
+        locState.source = res.state.source;
+      }
+
+      syncShopperMarkerAndHud();
+      minimap?.markDirty?.();
+      if (geoAnchorPanelEl?.classList.contains('is-open')) {
+        syncGeoAnchorPanelFields(pdr.getGeoAnchor());
+      }
+      return res;
+    }
+
+    function handleGpsWatchError(err) {
+      const code = Number(err?.code);
+      if (code === 1) {
+        pdr.setGpsStatus('denied', null);
+        if (gpsWatchId !== null && navigator.geolocation?.clearWatch) {
+          try { navigator.geolocation.clearWatch(gpsWatchId); } catch (_e) { }
+          gpsWatchId = null;
+        }
+        if (pendingCalibrateOnNextGpsFix) {
+          pendingCalibrateOnNextGpsFix = false;
+          openGeoAnchorPanel('GPS permission denied — enter Entrance Lat/Lon manually or use QR/Visual re-anchor.');
+        }
+        if (typeof showCartToast === 'function') {
+          showCartToast('GPS permission denied — continuing with IMU & Visual/QR positioning.', 3200, true);
+        }
+      } else if (code === 2 || code === 3) {
+        pdr.setGpsStatus('degraded', lastGpsFix?.accuracy ?? null);
+        if (pendingCalibrateOnNextGpsFix && geoAnchorPanelEl?.classList.contains('is-open')) {
+          syncGeoAnchorPanelFields(pdr.getGeoAnchor(), 'Waiting for GPS fix / manual entry (signal degraded or timed out).');
+        }
+      } else {
+        pdr.setGpsStatus('unavailable', null);
+      }
+      syncShopperMarkerAndHud();
+      minimap?.markDirty?.();
+    }
+
+    function startGpsWatch() {
+      if (warnIfInsecureContext()) {
+        pdr.setGpsStatus('unavailable', null);
+        syncShopperMarkerAndHud();
+        return false;
+      }
+      if (!navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
+        pdr.setGpsStatus('unavailable', null);
+        syncShopperMarkerAndHud();
+        return false;
+      }
+      if (gpsWatchId !== null) {
+        return true;
+      }
+      if (pdr.gpsStatus === 'idle' || pdr.gpsStatus === 'unavailable') {
+        pdr.setGpsStatus('searching', lastGpsFix?.accuracy ?? null);
+      }
+      try {
+        gpsWatchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            if (!pos?.coords) return;
+            handleIncomingGpsFix({
+              lat: pos.coords.latitude,
+              lon: pos.coords.longitude,
+              accuracy: pos.coords.accuracy,
+              heading: pos.coords.heading,
+              speed: pos.coords.speed,
+              timestamp: pos.timestamp,
+            });
+          },
+          handleGpsWatchError,
+          { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
+        );
+        syncShopperMarkerAndHud();
+        return true;
+      } catch (_err) {
+        pdr.setGpsStatus('unavailable', null);
+        syncShopperMarkerAndHud();
+        return false;
+      }
+    }
+
+    function stopGpsWatch() {
+      if (gpsWatchId !== null && navigator.geolocation?.clearWatch) {
+        try { navigator.geolocation.clearWatch(gpsWatchId); } catch (_e) { }
+      }
+      gpsWatchId = null;
+      if (pdr.gpsStatus !== 'denied' && pdr.gpsStatus !== 'unavailable') {
+        pdr.setGpsStatus('idle', null);
+      }
+      syncShopperMarkerAndHud();
+    }
+
+    function applyManualGeoAnchor(rawAnchor) {
+      const normalized = normalizeGeoAnchor({
+        ...rawAnchor,
+        anchorX: DEFAULT_ENTRANCE_ANCHOR.x,
+        anchorZ: DEFAULT_ENTRANCE_ANCHOR.z,
+        floor: 1,
+        calibratedAt: Date.now(),
+      });
+      if (!normalized) return null;
+      const saved = writeGeoAnchor(normalized);
+      pdr.setGeoAnchor(saved);
+      syncGeoAnchorPanelFields(saved);
+      if (lastGpsFix) {
+        handleIncomingGpsFix(lastGpsFix);
+      }
+      syncShopperMarkerAndHud();
+      minimap?.markDirty?.();
+      return saved;
+    }
+
+    function resetGeoAnchor() {
+      clearGeoAnchor();
+      pdr.setGeoAnchor(null);
+      if (geoOriginLatInputEl) geoOriginLatInputEl.value = '';
+      if (geoOriginLonInputEl) geoOriginLonInputEl.value = '';
+      if (geoBearingDegInputEl) geoBearingDegInputEl.value = '0.0';
+      syncGeoAnchorPanelFields(null, 'Geo-Anchor cleared. Wait for GPS fix or enter Entrance coordinates.');
+      syncShopperMarkerAndHud();
+      minimap?.markDirty?.();
+    }
+
+    function calibrateEntranceFromGps(gpsFixOverride = null) {
+      const fix = gpsFixOverride && Number.isFinite(Number(gpsFixOverride.lat ?? gpsFixOverride.latitude))
+        ? {
+            lat: Number(gpsFixOverride.lat ?? gpsFixOverride.latitude),
+            lon: Number(gpsFixOverride.lon ?? gpsFixOverride.longitude),
+            accuracy: Number.isFinite(Number(gpsFixOverride.accuracy)) ? Number(gpsFixOverride.accuracy) : 3.5,
+            heading: gpsFixOverride.heading !== undefined && gpsFixOverride.heading !== null && Number.isFinite(Number(gpsFixOverride.heading))
+              ? Number(gpsFixOverride.heading)
+              : null,
+            speed: Number.isFinite(Number(gpsFixOverride.speed)) ? Number(gpsFixOverride.speed) : 0,
+            timestamp: Number.isFinite(Number(gpsFixOverride.timestamp)) ? Number(gpsFixOverride.timestamp) : Date.now(),
+          }
+        : lastGpsFix;
+
+      if (!fix) return null;
+      lastGpsFix = fix;
+
+      const existingAnchor = pdr.getGeoAnchor();
+      const compassHeadingDeg = Number.isFinite(fix.heading)
+        ? fix.heading
+        : getActiveCompassHeadingDeg();
+      const fallbackBearing = Number.isFinite(Number(geoBearingDegInputEl?.value))
+        ? Number(geoBearingDegInputEl.value)
+        : (existingAnchor?.storeBearingDeg ?? 0);
+
+      const calibrated = calibrateEntranceGeoAnchor({
+        lat: fix.lat,
+        lon: fix.lon,
+        compassHeadingDeg,
+        currentStoreYaw: 0.0,
+        storeBearingDeg: fallbackBearing,
+        anchorX: DEFAULT_ENTRANCE_ANCHOR.x,
+        anchorZ: DEFAULT_ENTRANCE_ANCHOR.z,
+        floor: 1,
+      });
+      if (!calibrated) return null;
+
+      const saved = writeGeoAnchor(calibrated);
+      pdr.setGeoAnchor(saved);
+      if (Number.isFinite(fix.accuracy)) {
+        pdr.setGpsStatus(fix.accuracy <= pdr.maxUsableGpsAccuracyMeters ? 'locked' : 'degraded', fix.accuracy);
+      }
+
+      const entranceYaw = 0.0;
+      const entranceX = DEFAULT_ENTRANCE_ANCHOR.x;
+      const entranceZ = DEFAULT_ENTRANCE_ANCHOR.z;
+      const entranceY = 0.0;
+
+      activeSku = null;
+      forceAimRecheck = true;
+      man.crouching = false;
+      man.eyeHeight = EYE_STAND;
+      man.floor = 1;
+      man.x = entranceX;
+      man.y = entranceY;
+      man.z = entranceZ;
+      man.yaw = entranceYaw;
+      man.vx = 0;
+      man.vy = 0;
+      man.vz = 0;
+      man.jumpVy = 0;
+      man.grounded = true;
+      stairDbg.camY = entranceY + man.eyeHeight;
+
+      pdr.reanchor({
+        floor: 1,
+        x: entranceX,
+        y: entranceY,
+        z: entranceZ,
+        heading: entranceYaw,
+        source: 'gps',
+      });
+
+      locState.x = entranceX;
+      locState.y = entranceY;
+      locState.z = entranceZ;
+      locState.floor = 1;
+      locState.heading = entranceYaw;
+      locState.headingSource = 'gps';
+      locState.source = 'gps';
+      locState.driftMeters = 0.0;
+      locState.stepCount = 0;
+      walkDistAccum = 0.0;
+
+      document.getElementById('btnFloor1')?.classList.toggle('active', true);
+      document.getElementById('btnFloor2')?.classList.toggle('active', false);
+      const charFloorBadgeEl = document.getElementById('charFloorBadge');
+      if (charFloorBadgeEl) charFloorBadgeEl.textContent = 'Floor 1';
+
+      syncGeoAnchorPanelFields(saved, `Entrance calibrated: (${saved.originLat.toFixed(6)}, ${saved.originLon.toFixed(6)}) • Bearing ${saved.storeBearingDeg.toFixed(1)}°`);
+      syncShopperMarkerAndHud();
+      minimap?.markDirty?.();
+      if (typeof updateChecklistNavigation === 'function') updateChecklistNavigation();
+      if (typeof showCartToast === 'function') {
+        showCartToast(`Store Entrance GPS calibrated (Bearing ${saved.storeBearingDeg.toFixed(0)}°)`, 2800);
+      }
+      return saved;
+    }
+
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      const trackCompassSample = (ev) => {
+        const info = extractCompassHeadingFromDeviceOrientation(ev);
+        if (info && info.absolute && Number.isFinite(info.compassDeg)) {
+          lastCompassDeg = info.compassDeg;
+        }
+      };
+      if ('ondeviceorientationabsolute' in window) {
+        window.addEventListener('deviceorientationabsolute', trackCompassSample);
+      }
+      window.addEventListener('deviceorientation', trackCompassSample);
+    }
+
+    syncGeoAnchorPanelFields(initialGeoAnchor);
+    syncShopperMarkerAndHud();
+    updateSensorToggleButtonUi();
+
     if (btnImuToggle) {
       btnImuToggle.addEventListener('click', async () => {
         if (!pdr.active) {
-          await pdr.requestSensorPermission();
-          pdr.reset({ x: locState.x, y: locState.y, z: locState.z, heading: locState.heading });
+          // Invoke iOS permission requests synchronously inside the click gesture before any await.
+          const permPromise = pdr.requestSensorPermission(window);
+          warnIfInsecureContext();
+          startGpsWatch();
+          await permPromise;
+          pdr.syncPose({
+            floor: man.floor,
+            x: man.x,
+            y: man.y,
+            z: man.z,
+            heading: man.yaw,
+          });
           pdr.start();
-          btnImuToggle.textContent = pdr.mode === 'anchor_only' ? 'Step Sensor: On (Anchor)' : 'Step Sensor: On';
-          btnImuToggle.classList.add('active');
+          updateSensorToggleButtonUi();
+          syncShopperMarkerAndHud();
         } else {
           pdr.pause();
-          btnImuToggle.textContent = pdr.mode === 'anchor_only' ? 'Step Sensor: Off (Anchor)' : 'Step Sensor: Off';
-          btnImuToggle.classList.remove('active');
+          stopGpsWatch();
+          updateSensorToggleButtonUi();
+          syncShopperMarkerAndHud();
         }
       });
     }
+
+    if (btnCalibrateEntrance) {
+      btnCalibrateEntrance.addEventListener('click', async () => {
+        // Trigger iOS sensor permission synchronously inside user gesture if sensors are not yet active.
+        const permPromise = !pdr.active ? pdr.requestSensorPermission(window) : null;
+        warnIfInsecureContext();
+
+        if (lastGpsFix) {
+          if (permPromise) {
+            await permPromise;
+            if (!pdr.active) {
+              pdr.start();
+              updateSensorToggleButtonUi();
+            }
+          }
+          startGpsWatch();
+          calibrateEntranceFromGps(lastGpsFix);
+          openGeoAnchorPanel();
+          return;
+        }
+
+        pendingCalibrateOnNextGpsFix = true;
+        openGeoAnchorPanel('Waiting for GPS fix / manual entry...');
+        startGpsWatch();
+        if (navigator.geolocation && typeof navigator.geolocation.getCurrentPosition === 'function') {
+          try {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => {
+                if (!pos?.coords) return;
+                handleIncomingGpsFix({
+                  lat: pos.coords.latitude,
+                  lon: pos.coords.longitude,
+                  accuracy: pos.coords.accuracy,
+                  heading: pos.coords.heading,
+                  speed: pos.coords.speed,
+                  timestamp: pos.timestamp,
+                });
+              },
+              handleGpsWatchError,
+              { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
+            );
+          } catch (_e) { }
+        }
+        if (permPromise) {
+          await permPromise;
+          if (!pdr.active) {
+            pdr.start();
+            updateSensorToggleButtonUi();
+          }
+        }
+      });
+    }
+
+    geoAnchorCloseBtnEl?.addEventListener('click', closeGeoAnchorPanel);
+    geoAnchorUseGpsBtnEl?.addEventListener('click', () => {
+      if (lastGpsFix) {
+        calibrateEntranceFromGps(lastGpsFix);
+      } else {
+        pendingCalibrateOnNextGpsFix = true;
+        startGpsWatch();
+        syncGeoAnchorPanelFields(pdr.getGeoAnchor(), 'Waiting for GPS fix / manual entry...');
+      }
+    });
+    geoAnchorSaveBtnEl?.addEventListener('click', () => {
+      const lat = Number(geoOriginLatInputEl?.value);
+      const lon = Number(geoOriginLonInputEl?.value);
+      const bearing = Number(geoBearingDegInputEl?.value || 0);
+      const saved = applyManualGeoAnchor({
+        originLat: lat,
+        originLon: lon,
+        storeBearingDeg: Number.isFinite(bearing) ? bearing : 0,
+      });
+      if (!saved) {
+        if (geoAnchorStatusEl) {
+          geoAnchorStatusEl.textContent = 'Invalid coordinates — Lat must be [-90, 90] and Lon [-180, 180].';
+        }
+        return;
+      }
+      pendingCalibrateOnNextGpsFix = false;
+      if (typeof showCartToast === 'function') {
+        showCartToast('Store Geo-Anchor saved', 2200);
+      }
+    });
+    geoAnchorResetBtnEl?.addEventListener('click', () => {
+      pendingCalibrateOnNextGpsFix = false;
+      resetGeoAnchor();
+      if (typeof showCartToast === 'function') {
+        showCartToast('Store Geo-Anchor reset', 2000);
+      }
+    });
 
     const explicitSessionId = urlParams.get('session_id');
     const wsOverride = urlParams.get('ws');
@@ -890,15 +1610,16 @@
     }
 
     window.focusFloor = (fl) => {
-      document.getElementById('btnFloor1')?.classList.toggle('active', fl === 1);
-      document.getElementById('btnFloor2')?.classList.toggle('active', fl === 2);
+      const targetFl = Number(fl) === 2 ? 2 : 1;
+      document.getElementById('btnFloor1')?.classList.toggle('active', targetFl === 1);
+      document.getElementById('btnFloor2')?.classList.toggle('active', targetFl === 2);
       activeSku = null;
       forceAimRecheck = true;
       man.vx = 0; man.vz = 0;
-      if (fl === 1) {
+      if (targetFl === 1) {
         man.floor = 1; man.y = 0.0;
         if (collidesEnv(man.x, 0.0, man.z, man.x, man.z)) { man.x = 1.7; man.z = 1.9; }
-      } else if (fl === 2) {
+      } else {
         man.floor = 2; man.y = 3.20;
         if (man.x < -2.7 && man.z > -1.6 && man.z < 1.6) { man.x = 1.7; man.z = 1.9; }
         else if (collidesEnv(man.x, 3.20, man.z, man.x, man.z)) { man.x = 1.7; man.z = 1.9; }
@@ -907,8 +1628,12 @@
       locState.x = man.x;
       locState.y = man.y;
       locState.z = man.z;
+      locState.floor = man.floor;
       locState.heading = man.yaw;
+      pdr.setFloor(targetFl);
+      pdr.syncPose({ floor: targetFl, x: man.x, y: man.y, z: man.z, heading: man.yaw });
       syncShopperMarkerAndHud();
+      minimap?.markDirty?.();
       updateChecklistNavigation();
     };
 
@@ -2047,12 +2772,14 @@
         locState.x = Number(pos.x);
         locState.y = Number(pos.y);
         locState.z = Number(pos.z);
+        locState.floor = man.floor;
         locState.heading = man.yaw;
+        locState.headingSource = 'visual';
         locState.source = 'ocr';
         locState.driftMeters = 0.0;
         locState.stepCount = 0;
         walkDistAccum = 0.0;
-        pdr.reset({ x: locState.x, y: locState.y, z: locState.z, heading: man.yaw });
+        pdr.reanchor({ floor: man.floor, x: locState.x, y: locState.y, z: locState.z, heading: man.yaw, source: 'ocr' });
         syncShopperMarkerAndHud();
         sendWsLocationUpdate({
           source: 'ocr',
@@ -2108,6 +2835,7 @@
       const dd = document.getElementById('searchDd');
       if (dd) dd.style.display = 'none';
       closeTopPopovers();
+      if (geoAnchorPanelEl?.classList.contains('is-open')) closeGeoAnchorPanel();
       if (document.getElementById('adminModal')?.style.display === 'flex') window.closeAdminModal();
       if (document.getElementById('qrModal')?.style.display === 'flex') window.closeQrModal();
       if (document.getElementById('ocrModal')?.style.display === 'flex') window.closeOcrModal();
@@ -2161,6 +2889,7 @@
     });
 
     let povDragging = false;
+    let povDraggingTurned = false;
     let povPointerId = null;
     let lastLook = { x: 0, y: 0 };
     renderer.domElement.addEventListener('pointermove', (e) => {
@@ -2171,7 +2900,10 @@
         const dx = e.clientX - lastLook.x;
         const dy = e.clientY - lastLook.y;
         lastLook = { x: e.clientX, y: e.clientY };
-        man.yaw -= dx * 0.005;
+        if (Math.abs(dx) > 0) {
+          man.yaw = normalizeAngle(man.yaw - dx * 0.005);
+          povDraggingTurned = true;
+        }
         man.pitch = Math.max(-0.55, Math.min(0.45, man.pitch - dy * 0.004));
       }
     });
@@ -4199,7 +4931,7 @@
       closeListScannerModal();
     });
 
-    // Visual Scene & Multi-Cue Location Re-anchor Modal & Drift Reset
+    // Visual Scene, QR & Multi-Cue Location Re-anchor Modal & Drift Reset
     const reanchorBtnEl = document.getElementById('reanchorBtn');
     const reanchorModalEl = document.getElementById('reanchorModal');
     const reanchorCloseBtnEl = document.getElementById('reanchorCloseBtn');
@@ -4211,6 +4943,8 @@
     const reanchorCanvasEl = document.getElementById('reanchorCanvas');
     const reanchorPreviewEl = document.getElementById('reanchorPreview');
     const reanchorStatusEl = document.getElementById('reanchorStatus');
+    const reanchorQrScanPillEl = document.getElementById('reanchorQrScanPill');
+    const reanchorQrChipsEl = document.getElementById('reanchorQrChips');
     const reanchorRawTextEl = document.getElementById('reanchorRawText');
     const reanchorMatchBtnEl = document.getElementById('reanchorMatchBtn');
     const reanchorCandidatesEl = document.getElementById('reanchorCandidates');
@@ -4225,6 +4959,150 @@
     let reanchorOcrToken = 0;
     let reanchorLastVisualQuery = null;
     let visualViewpointIndex = null;
+    let reanchorQrScanTimer = null;
+    let reanchorQrScanInFlight = false;
+    let qrBarcodeDetector = null;
+    let qrBarcodeDetectorChecked = false;
+
+    const qrAnchors = {
+      'QR-ENTRANCE': { floor: 1, x: 0.0, y: 0.0, z: 2.65, yaw: 0.0, label: 'Floor 1 • Store Entrance' },
+      'QR-F1-AISLE-A': { floor: 1, x: -2.0, y: 0.0, z: 0.0, yaw: 0.0, label: 'Floor 1 • Aisle A–B (Fresh Produce)' },
+      'QR-F1-CENTER': { floor: 1, x: 0.0, y: 0.0, z: 0.0, yaw: 0.0, label: 'Floor 1 • Center Aisle' },
+      'QR-F1-CHECKOUT': { floor: 1, x: 0.0, y: 0.0, z: -2.05, yaw: 0.0, label: 'Floor 1 • Checkout Station' },
+      'QR-F2-AISLE-B': { floor: 2, x: -1.70, y: 3.28, z: 0.0, yaw: 0.0, label: 'Floor 2 • Aisle A–B (Packaged Goods)' },
+      'QR-F2-STAIRS': { floor: 2, x: -3.40, y: 3.28, z: -1.65, yaw: -1.5708, label: 'Floor 2 • West Stairwell' },
+    };
+
+    function parseQrPayload(raw) {
+      const txt = String(raw || '').trim();
+      if (!txt) throw new Error('QR payload is empty.');
+      if (txt.startsWith('{')) {
+        const obj = JSON.parse(txt);
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+          throw new Error('Invalid QR JSON payload.');
+        }
+        const hasAnchorId = typeof obj.anchor_id === 'string' && /^[A-Za-z0-9_-]{3,64}$/.test(obj.anchor_id);
+        const hasPose = Number.isFinite(Number(obj.floor)) && Number.isFinite(Number(obj.x)) && Number.isFinite(Number(obj.z));
+        if (!hasAnchorId && !hasPose) {
+          throw new Error('Invalid anchor_id or pose in QR JSON payload.');
+        }
+        if (obj.anchor_id !== undefined && !hasAnchorId) {
+          throw new Error('Invalid anchor_id in QR JSON payload.');
+        }
+        const res = {
+          store_id: obj.store_id || null,
+          anchor_id: hasAnchorId ? obj.anchor_id : null,
+          anchor_type: obj.anchor_type || (hasAnchorId && obj.anchor_id.includes('ENTRANCE') ? 'entrance' : 'aisle'),
+        };
+        if (hasPose) {
+          const fl = Number(obj.floor) === 2 ? 2 : 1;
+          let px = Number(obj.x);
+          let pz = Number(obj.z);
+          if (typeof snapToNearestWalkable === 'function' && typeof navGrids !== 'undefined') {
+            const snapped = snapToNearestWalkable(fl, px, pz);
+            if (snapped) {
+              px = snapped.x;
+              pz = snapped.z;
+            }
+          }
+          const py = Number.isFinite(Number(obj.y)) ? Number(obj.y) : (fl === 2 ? 3.28 : 0.0);
+          const yaw = Number.isFinite(Number(obj.yaw)) ? normalizeAngle(Number(obj.yaw)) : 0.0;
+          res.pose = {
+            floor: fl,
+            x: px,
+            y: py,
+            z: pz,
+            yaw,
+            label: typeof obj.label === 'string' && obj.label.trim()
+              ? obj.label.trim()
+              : (res.anchor_id || `Floor ${fl} • Custom QR Pose`),
+          };
+        } else if (res.anchor_id && qrAnchors[res.anchor_id]) {
+          res.pose = { ...qrAnchors[res.anchor_id] };
+        }
+        return res;
+      }
+      if (!/^[A-Za-z0-9_-]{3,64}$/.test(txt)) throw new Error('Invalid QR code format.');
+      return {
+        store_id: null,
+        anchor_id: txt,
+        anchor_type: txt.includes('ENTRANCE') ? 'entrance' : 'aisle',
+        pose: qrAnchors[txt] ? { ...qrAnchors[txt] } : undefined,
+      };
+    }
+
+    function tryResolveQrHypothesis(rawText) {
+      const txt = String(rawText || '').trim();
+      if (!txt) return null;
+      try {
+        const parsed = parseQrPayload(txt);
+        const pose = parsed.pose || (parsed.anchor_id ? qrAnchors[parsed.anchor_id] : null);
+        if (!pose) return null;
+        const floor = Number(pose.floor) === 2 ? 2 : 1;
+        let x = Number(pose.x);
+        let z = Number(pose.z);
+        if (typeof snapToNearestWalkable === 'function') {
+          const snapped = snapToNearestWalkable(floor, x, z);
+          if (snapped) {
+            x = snapped.x;
+            z = snapped.z;
+          }
+        }
+        const y = Number.isFinite(Number(pose.y)) ? Number(pose.y) : (FLOOR_SURFACE_Y[floor] ?? (floor === 2 ? 3.28 : 0.0));
+        const yaw = Number.isFinite(Number(pose.yaw)) ? normalizeAngle(Number(pose.yaw)) : 0.0;
+        const label = pose.label || parsed.anchor_id || `Floor ${floor} • QR Anchor`;
+        return {
+          id: `QR_${parsed.anchor_id || `${floor}_${x.toFixed(2)}_${z.toFixed(2)}`}`,
+          kind: 'qr',
+          hypothesisKind: 'pose',
+          floor,
+          rack: null,
+          side: null,
+          category: 'QR Anchor',
+          label,
+          x,
+          y,
+          z,
+          yaw,
+          pitch: -0.04,
+          visualScore: 0,
+          ocrBoost: 1.0,
+          score: 1.0,
+          badge: 'QR Match',
+          source: 'qr',
+          anchorId: parsed.anchor_id || null,
+          meta: null,
+        };
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function getQrBarcodeDetector() {
+      if (qrBarcodeDetectorChecked) return qrBarcodeDetector;
+      qrBarcodeDetectorChecked = true;
+      try {
+        if (typeof window !== 'undefined' && 'BarcodeDetector' in window) {
+          qrBarcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        }
+      } catch (_err) {
+        qrBarcodeDetector = null;
+      }
+      return qrBarcodeDetector;
+    }
+
+    function setReanchorQrScanState(scanState, label) {
+      if (!reanchorQrScanPillEl) return;
+      reanchorQrScanPillEl.dataset.scanState = scanState;
+      reanchorQrScanPillEl.textContent = label;
+    }
+
+    function syncActiveQrChip(anchorId = null) {
+      if (!reanchorQrChipsEl) return;
+      reanchorQrChipsEl.querySelectorAll('.reanchor-qr-chip').forEach((chip) => {
+        chip.classList.toggle('is-active', Boolean(anchorId && chip.dataset.qrId === anchorId));
+      });
+    }
 
     const RACK_ZONE_META = {
       1: {
@@ -5111,6 +5989,31 @@
 
     async function localizeSceneFromImage(imgSource, opts = {}) {
       const t0 = performance.now();
+      const detector = (!opts.skipQr && imgSource) ? getQrBarcodeDetector() : null;
+      let detectedQrText = '';
+      if (detector) {
+        try {
+          const barcodes = await detector.detect(imgSource);
+          if (Array.isArray(barcodes) && barcodes.length > 0 && barcodes[0]?.rawValue) {
+            detectedQrText = String(barcodes[0].rawValue).trim();
+            const qrHyp = tryResolveQrHypothesis(detectedQrText);
+            if (qrHyp) {
+              setReanchorQrScanState('detected', 'QR Detected');
+              syncActiveQrChip(qrHyp.anchorId);
+              return {
+                hypotheses: [qrHyp],
+                cues: extractSceneOcrCues(detectedQrText),
+                rawText: detectedQrText,
+                queryDescriptor: null,
+                elapsedMs: Number((performance.now() - t0).toFixed(1)),
+              };
+            }
+          }
+        } catch (_qrErr) {
+          // Fallback silently to visual descriptor + OCR
+        }
+      }
+
       const viewpoints = getVisualViewpointIndex();
       let queryDesc = opts.queryDescriptor || null;
       if (!queryDesc && imgSource) {
@@ -5123,6 +6026,8 @@
       let rawText = '';
       if (opts.rawText !== undefined) {
         rawText = String(opts.rawText || '').trim();
+      } else if (detectedQrText) {
+        rawText = detectedQrText;
       } else if (!opts.skipOcr && imgSource) {
         const OCR_TIMEOUT_MS = 7000;
         let timeoutId = null;
@@ -5146,14 +6051,18 @@
         }
       }
 
+      const qrFromText = rawText ? tryResolveQrHypothesis(rawText) : null;
       const ranked = buildAndRankHypotheses({
         queryDesc,
         rawText,
         viewpoints,
       });
+      const hypotheses = qrFromText
+        ? [qrFromText, ...ranked.hypotheses.filter((h) => h.id !== qrFromText.id)].slice(0, 5)
+        : ranked.hypotheses;
 
       return {
-        hypotheses: ranked.hypotheses,
+        hypotheses,
         cues: ranked.cues,
         rawText: ranked.rawText,
         queryDescriptor: queryDesc,
@@ -5174,7 +6083,56 @@
       }
     }
 
+    function stopReanchorQrScanLoop() {
+      if (reanchorQrScanTimer !== null) {
+        clearTimeout(reanchorQrScanTimer);
+        reanchorQrScanTimer = null;
+      }
+      reanchorQrScanInFlight = false;
+    }
+
+    function scheduleReanchorQrScan() {
+      stopReanchorQrScanLoop();
+      const detector = getQrBarcodeDetector();
+      if (!detector || !reanchorModalOpen || !reanchorStream) return;
+
+      const tick = async () => {
+        if (!reanchorModalOpen || !reanchorStream || !reanchorVideoEl) return;
+        if (reanchorVideoEl.readyState >= 2 && reanchorVideoEl.videoWidth > 0 && !reanchorQrScanInFlight) {
+          reanchorQrScanInFlight = true;
+          try {
+            const codes = await detector.detect(reanchorVideoEl);
+            if (Array.isArray(codes) && codes.length > 0 && codes[0]?.rawValue && reanchorModalOpen) {
+              const rawVal = String(codes[0].rawValue).trim();
+              if (rawVal) {
+                if (reanchorRawTextEl) reanchorRawTextEl.value = rawVal;
+                setReanchorQrScanState('detected', 'QR Detected');
+                renderReanchorCandidates(rawVal);
+                const qrHyp = tryResolveQrHypothesis(rawVal);
+                if (qrHyp) {
+                  syncActiveQrChip(qrHyp.anchorId);
+                  stopReanchorQrScanLoop();
+                  reanchorQrScanInFlight = false;
+                  return;
+                }
+              }
+            }
+          } catch (_err) {
+            // Continue live scan on transient frame decode error
+          } finally {
+            reanchorQrScanInFlight = false;
+          }
+        }
+        if (reanchorModalOpen && reanchorStream) {
+          reanchorQrScanTimer = setTimeout(tick, 250);
+        }
+      };
+
+      reanchorQrScanTimer = setTimeout(tick, 250);
+    }
+
     function stopReanchorCamera() {
+      stopReanchorQrScanLoop();
       if (reanchorVideoEl) {
         reanchorVideoEl.srcObject = null;
         reanchorVideoEl.style.display = 'none';
@@ -5197,7 +6155,13 @@
       }
       reanchorModalOpen = true;
       reanchorModalEl.style.display = 'flex';
-      setReanchorStatus('Upload or capture any store scene (aisle, rack, stairwell, or shelf label) to localize your position.', '#cbd5e1');
+      syncActiveQrChip(null);
+      if (getQrBarcodeDetector()) {
+        setReanchorQrScanState('idle', 'QR Scan: Ready');
+      } else {
+        setReanchorQrScanState('unsupported', 'QR: Manual / Quick Chips');
+      }
+      setReanchorStatus('Upload or capture any store scene, scan a QR code, or pick a Quick QR Anchor below.', '#cbd5e1');
     }
 
     function closeReanchorModal() {
@@ -5234,9 +6198,10 @@
       if (reanchorConfirmBtnEl) reanchorConfirmBtnEl.disabled = true;
       if (!reanchorCandidatesEl) return;
 
-      if (!rackCatalog.length) {
-        reanchorCandidatesEl.innerHTML = '<div class="reanchor-empty" style="color:#fbbf24;">Store catalog is still loading... Please wait a moment and click Match Label.</div>';
-        setReanchorStatus('Catalog loading — click Match Label once store finishes loading.', '#fbbf24');
+      const hasQrHypothesis = Array.isArray(hypotheses) && hypotheses.some((h) => h?.source === 'qr' || h?.badge === 'QR Match');
+      if (!rackCatalog.length && !hasQrHypothesis) {
+        reanchorCandidatesEl.innerHTML = '<div class="reanchor-empty" style="color:#fbbf24;">Store catalog is still loading... Please wait a moment and click Match Label (or select a QR Anchor above).</div>';
+        setReanchorStatus('Catalog loading — QR Anchors work immediately, or wait for catalog.', '#fbbf24');
         return;
       }
 
@@ -5245,7 +6210,7 @@
           reanchorCandidatesEl.innerHTML = `<div class="reanchor-empty">${escapeHtml(opts.emptyPrompt)}</div>`;
         } else {
           reanchorCandidatesEl.innerHTML = '<div class="reanchor-empty" style="color:#f87171;">No matching location or shelf label found. Upload a clearer store photo or edit text above and click Match Label.</div>';
-          setReanchorStatus('No location match found — upload a clearer photo or enter text cues.', '#fbbf24');
+          setReanchorStatus('No location match found — upload a clearer photo, scan QR, or enter text cues.', '#fbbf24');
         }
         return;
       }
@@ -5255,9 +6220,11 @@
         const pct = Math.round(Math.max(0, Math.min(1, Number(hyp.score || 0))) * 100);
         const selectedCls = idx === 0 ? ' is-selected' : '';
         const badgeLabel = hyp.badge || 'Visual Match';
-        const badgeCls = badgeLabel === 'Visual + OCR'
-          ? 'reanchor-badge-fusion'
-          : (badgeLabel === 'Label Match' ? 'reanchor-badge-label' : 'reanchor-badge-visual');
+        const badgeCls = badgeLabel === 'QR Match' || hyp.source === 'qr'
+          ? 'reanchor-badge-qr'
+          : (badgeLabel === 'Visual + OCR'
+            ? 'reanchor-badge-fusion'
+            : (badgeLabel === 'Label Match' ? 'reanchor-badge-label' : 'reanchor-badge-visual'));
 
         let priceBadgesHtml = '';
         let metaText = '';
@@ -5268,8 +6235,12 @@
           metaText = `Floor ${m.floor} • ${m.rack} (${m.side || ''}) • S${m.shelf} • ${m.category || priceTxt}`;
         } else {
           const parts = [`Floor ${hyp.floor}`];
+          if (hyp.anchorId) parts.push(hyp.anchorId);
           if (hyp.rack) parts.push(`${hyp.rack}${hyp.side ? ` (${hyp.side})` : ''}`);
-          if (hyp.category) parts.push(hyp.category);
+          if (hyp.category && hyp.category !== 'QR Anchor') parts.push(hyp.category);
+          if (Number.isFinite(Number(hyp.x)) && Number.isFinite(Number(hyp.z))) {
+            parts.push(`(${Number(hyp.x).toFixed(2)}m, ${Number(hyp.z).toFixed(2)}m)`);
+          }
           metaText = parts.join(' • ');
         }
 
@@ -5307,13 +6278,32 @@
 
     function renderReanchorCandidates(rawText) {
       const txt = String(rawText || '').trim();
+      const qrHyp = txt ? tryResolveQrHypothesis(txt) : null;
+      if (qrHyp) {
+        syncActiveQrChip(qrHyp.anchorId);
+        if (getQrBarcodeDetector() || reanchorQrScanPillEl?.dataset.scanState !== 'unsupported') {
+          setReanchorQrScanState('detected', 'QR Matched');
+        }
+        let combined = [qrHyp];
+        if (rackCatalog.length > 0 && reanchorLastVisualQuery) {
+          const { hypotheses: visHyps } = buildAndRankHypotheses({
+            queryDesc: reanchorLastVisualQuery,
+            rawText: txt,
+          });
+          combined = [qrHyp, ...visHyps.filter((h) => h.id !== qrHyp.id)].slice(0, 5);
+        }
+        displayReanchorHypotheses(combined);
+        return;
+      }
+
+      syncActiveQrChip(null);
       if (!rackCatalog.length) {
         displayReanchorHypotheses([], {});
         return;
       }
       if (!txt && !reanchorLastVisualQuery) {
         displayReanchorHypotheses([], {
-          emptyPrompt: 'Upload or capture a store photo, or enter signage / shelf label text above and click Match Label.',
+          emptyPrompt: 'Upload or capture a store photo, pick a Quick QR Anchor, or enter signage / shelf label text above.',
         });
         return;
       }
@@ -5423,13 +6413,15 @@
       locState.x = anchorX;
       locState.y = anchorY;
       locState.z = anchorZ;
+      locState.floor = targetFloor;
       locState.heading = yaw;
+      locState.headingSource = locSource === 'qr' ? 'qr' : 'visual';
       locState.source = locSource;
       locState.driftMeters = 0.0;
       locState.stepCount = 0;
       walkDistAccum = 0.0;
 
-      pdr.reset({ x: anchorX, y: anchorY, z: anchorZ, heading: yaw });
+      pdr.reanchor({ floor: targetFloor, x: anchorX, y: anchorY, z: anchorZ, heading: yaw, source: locSource });
       syncShopperMarkerAndHud();
       sendWsLocationUpdate({
         source: locSource,
@@ -5553,13 +6545,15 @@
       locState.x = anchorX;
       locState.y = anchorY;
       locState.z = anchorZ;
+      locState.floor = targetFloor;
       locState.heading = facingYaw;
+      locState.headingSource = 'visual';
       locState.source = 'ocr';
       locState.driftMeters = 0.0;
       locState.stepCount = 0;
       walkDistAccum = 0.0;
 
-      pdr.reset({ x: anchorX, y: anchorY, z: anchorZ, heading: facingYaw });
+      pdr.reanchor({ floor: targetFloor, x: anchorX, y: anchorY, z: anchorZ, heading: facingYaw, source: 'ocr' });
       syncShopperMarkerAndHud();
       sendWsLocationUpdate({
         source: 'ocr',
@@ -5610,14 +6604,19 @@
     });
 
     reanchorCamStartBtnEl?.addEventListener('click', async () => {
+      if (warnIfInsecureContext()) {
+        if (reanchorCaptureBtnEl) reanchorCaptureBtnEl.disabled = true;
+        setReanchorStatus('HTTPS required for live camera. Use Quick QR Anchors, Upload Photo, or text cues.', '#fbbf24');
+        return;
+      }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         if (reanchorCaptureBtnEl) reanchorCaptureBtnEl.disabled = true;
-        setReanchorStatus('Camera unavailable in this browser. Upload a store photo or type text cues below.', '#fbbf24');
+        setReanchorStatus('Camera unavailable in this browser. Upload a store photo, pick a QR anchor, or type text cues below.', '#fbbf24');
         return;
       }
       setReanchorStatus('Requesting camera access...', '#fbbf24');
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
         if (!reanchorModalOpen) {
           stream.getTracks().forEach((t) => t.stop());
           return;
@@ -5629,12 +6628,32 @@
           reanchorVideoEl.style.display = 'block';
         }
         if (reanchorCaptureBtnEl) reanchorCaptureBtnEl.disabled = false;
-        setReanchorStatus('Camera active — point at an aisle, sign, or shelf and click Capture Photo.', '#34d399');
+        if (getQrBarcodeDetector()) {
+          setReanchorQrScanState('scanning', 'QR Scan: Scanning...');
+          scheduleReanchorQrScan();
+          setReanchorStatus('Camera active — auto-scanning for QR codes, or click Capture Photo for visual/OCR matching.', '#34d399');
+        } else {
+          setReanchorQrScanState('unsupported', 'QR: Manual / Quick Chips');
+          setReanchorStatus('Camera active — point at an aisle, sign, or shelf and click Capture Photo (or use Quick QR Anchors).', '#34d399');
+        }
       } catch (_err) {
         stopReanchorCamera();
-        setReanchorStatus('Camera permission denied or unavailable. Upload a store photo or type text cues below.', '#fbbf24');
+        setReanchorStatus('Camera permission denied or unavailable. Upload a store photo, pick a QR anchor, or type text cues below.', '#fbbf24');
       }
     });
+
+    if (reanchorQrChipsEl) {
+      reanchorQrChipsEl.querySelectorAll('.reanchor-qr-chip[data-qr-id]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const qrId = chip.dataset.qrId;
+          if (!qrId) return;
+          if (reanchorRawTextEl) reanchorRawTextEl.value = qrId;
+          syncActiveQrChip(qrId);
+          setReanchorQrScanState('detected', 'QR Selected');
+          renderReanchorCandidates(qrId);
+        });
+      });
+    }
 
     reanchorCaptureBtnEl?.addEventListener('click', () => {
       if (!reanchorVideoEl || !reanchorCanvasEl || !reanchorVideoEl.srcObject || reanchorVideoEl.videoWidth === 0) {
@@ -5912,6 +6931,7 @@
       crowdRerouted: false,
       waypointCount: 0,
     };
+    minimapAuxReady = true;
 
     function resolveApiUrl(path) {
       const apiBase = urlParams.get('api');
@@ -6167,6 +7187,40 @@
       if (bestC < 0) return null;
       return { c: bestC, r: bestR, x: cellX(bestC), z: cellZ(bestR), exactWalkable: false };
     }
+
+    pdr.setWalkableClampFn(({ floor, x, z }) => {
+      const fl = Number(floor) === 2 ? 2 : 1;
+      const sb = getEffectiveStairBounds();
+      const inStairCorridor =
+        Number.isFinite(x) &&
+        Number.isFinite(z) &&
+        x >= sb.minX - 0.14 &&
+        x <= sb.maxX + 0.14 &&
+        z >= sb.minZ - 0.65 &&
+        z <= sb.maxZ + 0.65;
+      const manOnStairs =
+        (man.y > 0.04 && man.y < 3.16) ||
+        (man.x >= sb.minX - 0.15 &&
+          man.x <= sb.maxX + 0.15 &&
+          man.z >= sb.minZ - 0.70 &&
+          man.z <= sb.maxZ + 0.70);
+
+      if (inStairCorridor && manOnStairs) {
+        return {
+          x: Math.max(sb.minX + 0.04, Math.min(sb.maxX - 0.04, x)),
+          z: Math.max(sb.minZ - 0.65, Math.min(sb.maxZ + 0.65, z)),
+        };
+      }
+
+      const snapped = snapToNearestWalkable(fl, x, z);
+      if (snapped) {
+        return { x: snapped.x, z: snapped.z };
+      }
+      return {
+        x: Math.max(NAV_MIN_X, Math.min(NAV_MAX_X, x)),
+        z: Math.max(NAV_MIN_Z, Math.min(NAV_MAX_Z, z)),
+      };
+    });
 
     function buildCrowdCostGrid(floor) {
       const fl = Number(floor) === 2 ? 2 : 1;
@@ -7489,67 +8543,101 @@
     // QR Onboarding & Payload Decoder (WALK-001) & Programmatic Highlight (WALK-002)
     let qrStream = null;
     let qrModalOpen = false;
-    function parseQrPayload(raw) {
-      const txt = String(raw || '').trim();
-      if (!txt) throw new Error('QR payload is empty.');
-      if (txt.startsWith('{')) {
-        const obj = JSON.parse(txt);
-        if (!obj.anchor_id || !/^[A-Za-z0-9_-]{3,64}$/.test(obj.anchor_id)) {
-          throw new Error('Invalid anchor_id in QR JSON payload.');
-        }
-        return { store_id: obj.store_id || null, anchor_id: obj.anchor_id, anchor_type: obj.anchor_type || 'aisle' };
-      }
-      if (!/^[A-Za-z0-9_-]{3,64}$/.test(txt)) throw new Error('Invalid QR code format.');
-      return { store_id: null, anchor_id: txt, anchor_type: txt.includes('ENTRANCE') ? 'entrance' : 'aisle' };
-    }
-    const qrAnchors = {
-      'QR-ENTRANCE': { floor: 1, x: 0.0, y: 0.0, z: 3.3, yaw: 0.0, label: 'Entrance' },
-      'QR-F1-AISLE-A': { floor: 1, x: -3.25, y: 0.0, z: 0.0, yaw: 0.0, label: 'Floor 1 Aisle A' },
-      'QR-F2-AISLE-B': { floor: 2, x: -1.70, y: 3.20, z: 0.0, yaw: 0.0, label: 'Floor 2 Aisle B' },
-    };
     function applyQrAnchor(raw) {
       const statusEl = document.getElementById('qrCamStatus');
       try {
+        ensureNavGrids();
         const parsed = parseQrPayload(raw);
-        const anchor = qrAnchors[parsed.anchor_id];
-        if (!anchor) throw new Error(`Unknown QR anchor: ${parsed.anchor_id}`);
-        man.floor = anchor.floor; man.x = anchor.x; man.y = anchor.y; man.z = anchor.z; man.yaw = anchor.yaw;
-        man.vx = 0; man.vz = 0;
-        locState.x = anchor.x;
-        locState.y = anchor.y;
-        locState.z = anchor.z;
-        locState.heading = anchor.yaw;
+        const anchor = parsed.pose || (parsed.anchor_id ? qrAnchors[parsed.anchor_id] : null);
+        if (!anchor) throw new Error(`Unknown QR anchor: ${parsed.anchor_id || raw}`);
+        const targetFloor = Number(anchor.floor) === 2 ? 2 : 1;
+        const snapped = snapToNearestWalkable(targetFloor, Number(anchor.x), Number(anchor.z));
+        const anchorX = snapped ? snapped.x : Number(anchor.x);
+        const anchorZ = snapped ? snapped.z : Number(anchor.z);
+        const anchorY = Number.isFinite(Number(anchor.y))
+          ? Number(anchor.y)
+          : (FLOOR_SURFACE_Y[targetFloor] ?? (targetFloor === 2 ? 3.28 : 0.0));
+        const anchorYaw = Number.isFinite(Number(anchor.yaw)) ? normalizeAngle(Number(anchor.yaw)) : 0.0;
+
+        activeSku = null;
+        forceAimRecheck = true;
+        man.crouching = false;
+        man.eyeHeight = EYE_STAND;
+        man.floor = targetFloor;
+        man.x = anchorX;
+        man.y = anchorY;
+        man.z = anchorZ;
+        man.yaw = anchorYaw;
+        man.vx = 0;
+        man.vy = 0;
+        man.vz = 0;
+        man.jumpVy = 0;
+        man.grounded = true;
+        stairDbg.camY = anchorY + man.eyeHeight;
+
+        locState.x = anchorX;
+        locState.y = anchorY;
+        locState.z = anchorZ;
+        locState.floor = targetFloor;
+        locState.heading = anchorYaw;
+        locState.headingSource = 'qr';
         locState.source = 'qr';
         locState.driftMeters = 0.0;
         locState.stepCount = 0;
         walkDistAccum = 0.0;
-        pdr.reset({ x: anchor.x, y: anchor.y, z: anchor.z, heading: anchor.yaw });
+
+        pdr.reanchor({
+          floor: targetFloor,
+          x: anchorX,
+          y: anchorY,
+          z: anchorZ,
+          heading: anchorYaw,
+          source: 'qr',
+        });
         syncShopperMarkerAndHud();
         sendWsLocationUpdate({
           source: 'qr',
-          qr_code_id: parsed.anchor_id,
-          heading: anchor.yaw,
+          qr_code_id: parsed.anchor_id || 'CUSTOM_QR',
+          x: anchorX,
+          y: anchorY,
+          z: anchorZ,
+          heading: anchorYaw,
+          drift_meters: 0,
+          step_count: 0,
         });
-        document.getElementById('btnFloor1').classList.toggle('active', anchor.floor === 1);
-        document.getElementById('btnFloor2').classList.toggle('active', anchor.floor === 2);
-        document.getElementById('loadStatus').textContent = `QR Active: ${anchor.label} (${parsed.anchor_id})`;
+        document.getElementById('btnFloor1')?.classList.toggle('active', targetFloor === 1);
+        document.getElementById('btnFloor2')?.classList.toggle('active', targetFloor === 2);
+        const charFloorBadgeEl = document.getElementById('charFloorBadge');
+        if (charFloorBadgeEl) charFloorBadgeEl.textContent = `Floor ${targetFloor}`;
+        const loadStatusEl = document.getElementById('loadStatus');
+        if (loadStatusEl) {
+          loadStatusEl.textContent = `QR Active: ${anchor.label || parsed.anchor_id || 'Anchor'}${parsed.anchor_id ? ` (${parsed.anchor_id})` : ''}`;
+        }
+        minimap?.markDirty?.();
+        updateChecklistNavigation();
         closeQrModal();
         return parsed;
       } catch (err) {
-        statusEl.textContent = err.message;
-        statusEl.style.color = '#f87171';
+        if (statusEl) {
+          statusEl.textContent = err.message;
+          statusEl.style.color = '#f87171';
+        }
         return null;
       }
     }
     window.openQrModal = async () => {
       const modal = document.getElementById('qrModal');
+      if (!modal) {
+        openReanchorModal();
+        return;
+      }
       const statusEl = document.getElementById('qrCamStatus');
       const video = document.getElementById('qrVideo');
       qrModalOpen = true;
       modal.style.display = 'flex';
-      statusEl.style.color = '#fbbf24';
+      if (statusEl) statusEl.style.color = '#fbbf24';
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.textContent = 'Camera unavailable in this browser. Enter or pick a QR anchor below.';
+        if (statusEl) statusEl.textContent = 'Camera unavailable in this browser. Enter or pick a QR anchor below.';
         return;
       }
       try {
@@ -7560,18 +8648,23 @@
         }
         if (qrStream) qrStream.getTracks().forEach(t => t.stop());
         qrStream = stream;
-        video.srcObject = qrStream;
-        video.style.display = 'block';
-        statusEl.textContent = 'Camera active — point at store QR or pick an anchor below.';
-        statusEl.style.color = '#34d399';
+        if (video) {
+          video.srcObject = qrStream;
+          video.style.display = 'block';
+        }
+        if (statusEl) {
+          statusEl.textContent = 'Camera active — point at store QR or pick an anchor below.';
+          statusEl.style.color = '#34d399';
+        }
       } catch (_e) {
-        video.style.display = 'none';
-        statusEl.textContent = 'Camera permission denied/unavailable. Use manual QR input or quick anchors below.';
+        if (video) video.style.display = 'none';
+        if (statusEl) statusEl.textContent = 'Camera permission denied/unavailable. Use manual QR input or quick anchors below.';
       }
     };
     window.closeQrModal = () => {
       qrModalOpen = false;
-      document.getElementById('qrModal').style.display = 'none';
+      const modal = document.getElementById('qrModal');
+      if (modal) modal.style.display = 'none';
       const video = document.getElementById('qrVideo');
       if (video) video.srcObject = null;
       if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
@@ -7844,12 +8937,37 @@
     window.storePilot = {
       parseQrPayload,
       applyQrAnchor,
+      qrAnchors,
       addToShoppingList,
       highlightShelf,
       focusAisle: (r) => highlightShelf(r, 1),
       getShoppingList: () => [...shoppingList],
       pdr,
-      getLocalizationState: () => ({ ...locState }),
+      getLocalizationState: () => {
+        const pdrState = pdr.getState();
+        return {
+          ...locState,
+          floor: man.floor,
+          headingSource: pdrState.headingSource,
+          gpsStatus: pdrState.gpsStatus,
+          accuracyMeters: pdrState.accuracyMeters,
+          geoAnchor: pdr.getGeoAnchor(),
+          pdrState,
+        };
+      },
+      getGeoAnchor: () => pdr.getGeoAnchor(),
+      setGeoAnchor: (anchor) => applyManualGeoAnchor(anchor),
+      clearGeoAnchor: () => resetGeoAnchor(),
+      calibrateEntranceFromGps,
+      processGpsUpdate: (sample) => handleIncomingGpsFix(sample),
+      getGpsState: () => ({
+        gpsStatus: pdr.gpsStatus,
+        accuracyMeters: pdr.accuracyMeters,
+        lastGpsFix: lastGpsFix ? { ...lastGpsFix } : null,
+        geoAnchor: pdr.getGeoAnchor(),
+      }),
+      openGeoAnchorPanel,
+      closeGeoAnchorPanel,
       getMovementState: () => ({
         x: man.x,
         y: man.y,
@@ -8041,7 +9159,9 @@
             locState.x = man.x;
             locState.y = man.y;
             locState.z = man.z;
+            locState.floor = man.floor;
             locState.heading = man.yaw;
+            pdr.syncPose({ floor: man.floor, x: man.x, y: man.y, z: man.z, heading: man.yaw });
             syncShopperMarkerAndHud();
             document.getElementById('btnFloor1').classList.toggle('active', p.floor === 1);
             document.getElementById('btnFloor2').classList.toggle('active', p.floor === 2);
@@ -8428,6 +9548,7 @@
     function animate() {
       requestAnimationFrame(animate);
       if (!storeReady) {
+        refreshMinimapFromState();
         clock.getDelta();
         return;
       }
@@ -8518,10 +9639,27 @@
       }
       const typing = isTextInputFocused();
       const mcInput = mobileControls.getInput();
+      let manualTurned = povDraggingTurned;
+      povDraggingTurned = false;
       if (!typing) {
-        if (keys['KeyQ'] || keys['ArrowLeft']) man.yaw += turnSpd;
-        if (keys['ArrowRight']) man.yaw -= turnSpd;
-        if (Math.abs(mcInput.turn) > 1e-4) man.yaw -= mcInput.turn * turnSpd;
+        if (keys['KeyQ'] || keys['ArrowLeft']) {
+          man.yaw += turnSpd;
+          manualTurned = true;
+        }
+        if (keys['ArrowRight']) {
+          man.yaw -= turnSpd;
+          manualTurned = true;
+        }
+        if (Math.abs(mcInput.turn) > 1e-4) {
+          man.yaw -= mcInput.turn * turnSpd;
+          manualTurned = true;
+        }
+      }
+      if (manualTurned) {
+        man.yaw = normalizeAngle(man.yaw);
+        pdr.syncPose({ heading: man.yaw, headingSource: 'manual' });
+        locState.heading = man.yaw;
+        locState.headingSource = 'manual';
       }
 
       let fwd = 0, strafe = 0;
@@ -8545,6 +9683,7 @@
         locState.x = man.x;
         locState.y = man.y;
         locState.z = man.z;
+        locState.floor = man.floor;
         locState.heading = man.yaw;
         locState.source = 'imu';
         locState.driftMeters = Number((locState.driftMeters + moveDist).toFixed(4));
@@ -8553,12 +9692,18 @@
           walkDistAccum -= STRIDE_METERS;
           locState.stepCount += 1;
         }
+        pdr.syncPose({ floor: man.floor, x: man.x, y: man.y, z: man.z, heading: man.yaw, source: 'imu' });
         syncShopperMarkerAndHud();
         maybeSendThrottledImuWs();
       } else {
-        locState.heading = man.yaw;
-        shopperLiveMarker.position.set(locState.x, locState.y + 0.04, locState.z);
-        shopperLiveMarker.rotation.y = locState.heading;
+        const ps = pdr.getState();
+        if (!manualTurned && Number.isFinite(ps.heading)) {
+          man.yaw = ps.heading;
+          locState.heading = ps.heading;
+          locState.headingSource = ps.headingSource;
+        }
+        locState.floor = man.floor;
+        syncShopperMarkerAndHud();
       }
       const tColMs = performance.now() - tCol0;
 
@@ -8668,26 +9813,7 @@
         flushHeatmapSnapshot();
       }
 
-      if (minimap) {
-        try {
-          minimap.update({
-            floor: man.floor,
-            x: man.x,
-            z: man.z,
-            yaw: man.yaw,
-            stairBounds,
-            routeActive: routeState.active,
-            crowdRerouted: Boolean(routeState.crowdRerouted),
-            routeData: routeState.routeData,
-            polylinePoints: routeState.polylinePoints,
-            baselinePolylinePoints: routeState.baselinePolylinePoints,
-            checklistItems: Array.from(shoppingChecklist.values()),
-            npcMarkers: npcManager ? npcManager.getMinimapMarkers() : [],
-          });
-        } catch (mmErr) {
-          console.warn('[Minimap] update failed:', mmErr);
-        }
-      }
+      refreshMinimapFromState();
       const tPhysMs = performance.now() - tPhys0;
 
       const tRen0 = performance.now();
@@ -8774,7 +9900,9 @@
       locState.x = man.x;
       locState.y = man.y;
       locState.z = man.z;
+      locState.floor = man.floor;
       locState.heading = man.yaw;
+      pdr.syncPose({ floor: man.floor, x: man.x, y: man.y, z: man.z, heading: man.yaw });
       syncShopperMarkerAndHud();
       document.getElementById('btnFloor1').classList.toggle('active', floor === 1);
       document.getElementById('btnFloor2').classList.toggle('active', floor === 2);
